@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed BDD Test Cases - WEB-101</title>
+    <style>
+        :root {
+            --primary: #0052CC;
+            --success: #36B37E;
+            --warning: #FFAB00;
+            --danger: #FF5630;
+            --bg: #F4F5F7;
+            --card-bg: #FFFFFF;
+            --text: #172B4D;
+            --text-light: #6B778C;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 10px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: 1px solid #DFE1E6;
+            background: #FAFBFC;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover { background: #EBECF0; }
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Language Display Logic */
+        body.mode-en .t-vi, body.mode-en .t-vi-block { display: none !important; }
+        body.mode-en .t-en { display: inline !important; }
+        body.mode-en .t-en-block { display: block !important; }
+        
+        body.mode-vi .t-en, body.mode-vi .t-en-block { display: none !important; }
+        body.mode-vi .t-vi { display: inline !important; }
+        body.mode-vi .t-vi-block { display: block !important; }
+
+        body.mode-bilingual .t-vi { display: inline; font-style: italic; color: var(--text-light); }
+        body.mode-bilingual .t-vi-block { display: block; font-style: italic; color: var(--text-light); margin-top: 4px; }
+        body.mode-bilingual .t-en { display: inline; }
+        body.mode-bilingual .t-en-block { display: block; }
+
+        .container { max-width: 1400px; margin: 30px auto; padding: 0 20px; }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 10px 0; color: var(--primary); }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { border: 1px solid #DFE1E6; padding: 12px; text-align: left; vertical-align: top; }
+        th { background: #FAFBFC; font-weight: 600; }
+        
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #EBECF0;
+            margin-bottom: 4px;
+        }
+        .pill.p1 { background: #FFEBE6; color: #BF2600; }
+        .pill.p2 { background: #FFFAE6; color: #FF8B00; }
+        .pill.p3 { background: #E6FCFF; color: #008DA6; }
+        .pill.tech-bva { background: #EAE6FF; color: #403294; }
+        .pill.tech-ecp { background: #E3FCEF; color: #006644; }
+        
+        .gherkin-keyword { font-weight: bold; color: var(--primary); }
+        .touchpoint { font-family: monospace; background: #f0f0f0; padding: 2px 4px; border-radius: 3px; font-size: 12px; }
+
+    </style>
+</head>
+<body class="mode-en">
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn" onclick="setLang('vi')">🇻🇳 Tiếng Việt</button>
+        <button class="lang-btn" onclick="setLang('bilingual')">🌐 Song ngữ</button>
+        <button class="lang-btn active" onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+
+    <div class="container">
+        <div class="card header">
+            <h1>
+                <span class="t-en">Detailed BDD Test Case Specification</span>
+                <span class="t-vi-block">Định Nghĩa Kịch Bản Test Case BDD Chi Tiết</span>
+            </h1>
+            <div>
+                <strong>Story:</strong> WEB-101 (Registration) | 
+                <strong>Status:</strong> <span style="color:var(--success); font-weight:bold;">READY</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>
+                <span class="t-en">Test Case Matrix (BDD)</span>
+                <span class="t-vi-block">Ma Trận Kịch Bản Test Case (BDD)</span>
+            </h2>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Priority & Technique</th>
+                    <th>
+                        <span class="t-en">Title & Pre-condition</span>
+                        <span class="t-vi-block">Tiêu Đề & Tiền Quyết</span>
+                    </th>
+                    <th>
+                        <span class="t-en">Gherkin Steps</span>
+                        <span class="t-vi-block">Các Bước Gherkin</span>
+                    </th>
+                    <th>Touchpoints & Test Data</th>
+                    <th>
+                        <span class="t-en">Expected Result</span>
+                        <span class="t-vi-block">Kết Quả Mong Đợi</span>
+                    </th>
+                </tr>
+                
+                <tr>
+                    <td><strong>TC-001</strong><br>(TS-001)</td>
+                    <td>
+                        <span class="pill p1">P1 - Critical</span><br>
+                        <span class="pill tech-ecp">Happy Path</span>
+                    </td>
+                    <td>
+                        <strong>
+                            <span class="t-en">Successful Registration & Auto-login</span>
+                            <span class="t-vi-block">Đăng ký thành công & Auto-login</span>
+                        </strong><br><br>
+                        <span class="t-en-block"><em>Given:</em> User is on Signup page</span>
+                        <span class="t-vi-block"><em>Given:</em> User đang ở trang Đăng ký</span>
+                    </td>
+                    <td>
+                        <span class="gherkin-keyword">Given</span> User is on Signup page<br>
+                        <span class="gherkin-keyword">When</span> User enters valid details (Name, Email, Pass, Zip, Mobile)<br>
+                        <span class="gherkin-keyword">And</span> clicks Signup<br>
+                        <span class="gherkin-keyword">Then</span> "ACCOUNT CREATED" is displayed<br>
+                        <span class="gherkin-keyword">And</span> User is auto-logged in
+                    </td>
+                    <td>
+                        <span class="touchpoint">Input: Name</span><br>
+                        <span class="touchpoint">Input: Email</span><br>
+                        <span class="touchpoint">Input: Pass</span><br>
+                        <span class="touchpoint">Button: Signup</span><br><br>
+                        <code>name: John Doe</code><br>
+                        <code>email: john@qa.com</code><br>
+                        <code>pass: Pass@1234</code>
+                    </td>
+                    <td>
+                        <span class="t-en-block">Registration is successful, user redirected to Home.</span>
+                        <span class="t-vi-block">Đăng ký thành công, tự động chuyển về trang Home.</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>TC-002</strong><br>(TS-002)</td>
+                    <td>
+                        <span class="pill p2">P2 - High</span><br>
+                        <span class="pill tech-ecp">ECP (Invalid)</span>
+                    </td>
+                    <td>
+                        <strong>
+                            <span class="t-en">Error on duplicate email</span>
+                            <span class="t-vi-block">Báo lỗi khi sử dụng Email đã tồn tại</span>
+                        </strong><br><br>
+                        <span class="t-en-block"><em>Given:</em> Account exist@qa.com already exists in DB</span>
+                        <span class="t-vi-block"><em>Given:</em> Email exist@qa.com đã có trong DB</span>
+                    </td>
+                    <td>
+                        <span class="gherkin-keyword">Given</span> Account exist@qa.com exists<br>
+                        <span class="gherkin-keyword">When</span> User registers with exist@qa.com<br>
+                        <span class="gherkin-keyword">And</span> clicks Signup<br>
+                        <span class="gherkin-keyword">Then</span> validation error is displayed
+                    </td>
+                    <td>
+                        <span class="touchpoint">Input: Email</span><br>
+                        <span class="touchpoint">API: POST /register</span><br><br>
+                        <code>email: exist@qa.com</code>
+                    </td>
+                    <td>
+                        <span class="t-en-block">System blocks registration and shows "Email Address already exist!".</span>
+                        <span class="t-vi-block">Hệ thống chặn đăng ký và hiện lỗi "Email Address already exist!".</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>TC-003</strong><br>(TS-005)</td>
+                    <td>
+                        <span class="pill p2">P2 - High</span><br>
+                        <span class="pill tech-bva">BVA (Min-1)</span>
+                    </td>
+                    <td>
+                        <strong>
+                            <span class="t-en">Error on password less than 8 chars</span>
+                            <span class="t-vi-block">Báo lỗi khi Password dưới 8 ký tự</span>
+                        </strong><br><br>
+                        <span class="t-en-block"><em>Given:</em> User is on Signup page</span>
+                        <span class="t-vi-block"><em>Given:</em> User đang ở trang Đăng ký</span>
+                    </td>
+                    <td>
+                        <span class="gherkin-keyword">Given</span> User is on Signup page<br>
+                        <span class="gherkin-keyword">When</span> User enters a 7-character password<br>
+                        <span class="gherkin-keyword">And</span> clicks Signup<br>
+                        <span class="gherkin-keyword">Then</span> password length error is displayed
+                    </td>
+                    <td>
+                        <span class="touchpoint">Input: Password</span><br>
+                        <span class="touchpoint">Text: ErrorMsg</span><br><br>
+                        <code>pass: Pass123</code> <em>(7 chars)</em>
+                    </td>
+                    <td>
+                        <span class="t-en-block">Error "Password must contain at least 8 characters" is displayed.</span>
+                        <span class="t-vi-block">Báo lỗi "Password must contain at least 8 characters".</span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td><strong>TC-004</strong><br>(TS-008)</td>
+                    <td>
+                        <span class="pill p2">P2 - High</span><br>
+                        <span class="pill tech-bva">BVA (Max+1)</span>
+                    </td>
+                    <td>
+                        <strong>
+                            <span class="t-en">Error when name exceeds 50 characters</span>
+                            <span class="t-vi-block">Báo lỗi khi tên vượt quá 50 ký tự</span>
+                        </strong><br><br>
+                        <span class="t-en-block"><em>Given:</em> User is on Signup page</span>
+                        <span class="t-vi-block"><em>Given:</em> User đang ở trang Đăng ký</span>
+                    </td>
+                    <td>
+                        <span class="gherkin-keyword">Given</span> User is on Signup page<br>
+                        <span class="gherkin-keyword">When</span> User enters a 51-character Name<br>
+                        <span class="gherkin-keyword">And</span> clicks Signup<br>
+                        <span class="gherkin-keyword">Then</span> name length error is displayed
+                    </td>
+                    <td>
+                        <span class="touchpoint">Input: Name</span><br>
+                        <span class="touchpoint">Text: ErrorMsg</span><br><br>
+                        <code>name: AAAAA...</code> <em>(51 chars)</em>
+                    </td>
+                    <td>
+                        <span class="t-en-block">Error regarding name length constraint is displayed.</span>
+                        <span class="t-vi-block">Báo lỗi giới hạn độ dài Tên.</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>TC-005</strong><br>(TS-006)</td>
+                    <td>
+                        <span class="pill p3">Medium</span><br>
+                        <span class="pill tech-ecp">ECP (Invalid)</span>
+                    </td>
+                    <td>
+                        <strong>
+                            <span class="t-en">Error on Zip Code containing letters</span>
+                            <span class="t-vi-block">Báo lỗi khi Zip Code chứa chữ cái</span>
+                        </strong><br><br>
+                        <span class="t-en-block"><em>Given:</em> User is on Signup page</span>
+                        <span class="t-vi-block"><em>Given:</em> User đang ở trang Đăng ký</span>
+                    </td>
+                    <td>
+                        <span class="gherkin-keyword">Given</span> User is on Signup page<br>
+                        <span class="gherkin-keyword">When</span> User enters Zip Code containing letters<br>
+                        <span class="gherkin-keyword">And</span> clicks Signup<br>
+                        <span class="gherkin-keyword">Then</span> numeric error is displayed
+                    </td>
+                    <td>
+                        <span class="touchpoint">Input: Zip Code</span><br>
+                        <span class="touchpoint">Text: ErrorMsg</span><br><br>
+                        <code>zip: 1000A</code>
+                    </td>
+                    <td>
+                        <span class="t-en-block">Error stating Zip Code must be numeric is displayed.</span>
+                        <span class="t-vi-block">Báo lỗi Zip Code chỉ được nhập số.</span>
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.body.className = 'mode-' + lang;
+            localStorage.setItem('preferredLang', lang);
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            if(lang === 'vi') document.querySelectorAll('.lang-btn')[0].classList.add('active');
+            else if(lang === 'bilingual') document.querySelectorAll('.lang-btn')[1].classList.add('active');
+            else if(lang === 'en') document.querySelectorAll('.lang-btn')[2].classList.add('active');
+        }
+
+        const saved = localStorage.getItem('preferredLang');
+        if (saved) setLang(saved);
+    </script>
+</body>
+</html>

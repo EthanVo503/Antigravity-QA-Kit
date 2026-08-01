@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEB-101 — Manual Test Suite | Antigravity QA Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117; --bg-card: #161b22; --bg-card2: #1c2128; --bg-hover: #21262d;
+    --border: #30363d; --border-light: #21262d;
+    --text-primary: #e6edf3; --text-secondary: #8b949e; --text-muted: #656d76;
+    --accent-blue: #388bfd; --accent-purple: #a5a0ff; --accent-green: #3fb950;
+    --accent-yellow: #d29922; --accent-orange: #f0883e; --accent-red: #f85149;
+    --accent-teal: #39d353;
+    --p1: #f85149; --p2: #f0883e; --p3: #d29922; --p4: #8b949e;
+    --pass-bg: rgba(63,185,80,.12); --pass-border: rgba(63,185,80,.3);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
+
+  /* ===== LANGUAGE SWITCHER ===== */
+  .lang-bar {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(13,17,23,.96);
+    border-bottom: 1px solid rgba(56,139,253,.25);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 48px; gap: 16px;
+  }
+  .lang-bar-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .lang-bar-label::before { content: '🌐'; }
+  .lang-btns { display: flex; gap: 4px; }
+  .lang-btn {
+    background: var(--bg-card2); border: 1px solid var(--border);
+    color: var(--text-secondary); font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 600; padding: 5px 14px;
+    border-radius: 20px; cursor: pointer;
+    transition: all .2s; display: flex; align-items: center; gap: 6px;
+  }
+  .lang-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .lang-btn.active {
+    background: linear-gradient(135deg, #388bfd22, #a5a0ff22);
+    border-color: var(--accent-blue); color: var(--accent-blue);
+  }
+  .lang-indicator {
+    font-size: 11px; color: var(--text-muted);
+    margin-left: auto;
+  }
+  .lang-indicator span { color: var(--accent-blue); font-weight: 600; }
+
+  /* ===== BILINGUAL CONTENT RULES ===== */
+  /* DEFAULT = Bilingual: show VI, show EN (muted) */
+  .t-vi { display: inline; }
+  .t-en {
+    display: block; font-size: .88em; font-style: italic;
+    color: var(--text-muted); margin-top: 2px;
+    border-left: 2px solid var(--border); padding-left: 8px;
+  }
+  .t-en-inline {
+    display: inline; font-style: italic; color: var(--text-muted);
+    font-size: .9em;
+  }
+  /* Hide inline separator by default */
+  .t-sep { display: none; }
+
+  /* VI ONLY */
+  body.mode-vi .t-en, body.mode-vi .t-en-inline { display: none; }
+  body.mode-vi .t-sep { display: none; }
+
+  /* EN ONLY */
+  body.mode-en .t-vi { display: none; }
+  body.mode-en .t-en { display: block; font-style: normal; color: var(--text-primary); border-left: none; padding-left: 0; margin-top: 0; }
+  body.mode-en .t-en-inline { display: inline; font-style: normal; color: var(--text-primary); font-size: 1em; }
+  body.mode-en .t-sep { display: none; }
+
+  /* BILINGUAL */
+  body.mode-bilingual .t-vi { display: inline; }
+  body.mode-bilingual .t-en { display: block; }
+
+  /* ===== PAGE HEADER ===== */
+  .page-header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a1f2e 100%);
+    border-bottom: 1px solid var(--border); padding: 28px 48px;
+    position: relative; overflow: hidden;
+  }
+  .page-header::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(56,139,253,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .logo-badge {
+    background: linear-gradient(135deg, #388bfd, #a5a0ff); color: white;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 5px 12px; border-radius: 20px; text-transform: uppercase;
+  }
+  .breadcrumb { font-size: 13px; color: var(--text-muted); }
+  .breadcrumb span { color: var(--text-secondary); }
+  .header-title {
+    font-size: 30px; font-weight: 800;
+    background: linear-gradient(135deg, #e6edf3, #388bfd);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 6px;
+  }
+  .header-subtitle { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+  .header-meta { display: flex; gap: 20px; flex-wrap: wrap; }
+  .meta-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+  .meta-item .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  /* ===== CONTAINER ===== */
+  .container { max-width: 1400px; margin: 0 auto; padding: 28px 48px; }
+
+  /* ===== KPI ===== */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .kpi-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; transition: border-color .2s, transform .2s; position: relative; overflow: hidden;
+  }
+  .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--kpi-color, #388bfd); }
+  .kpi-card:hover { border-color: var(--kpi-color, #388bfd); transform: translateY(-2px); }
+  .kpi-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  .kpi-value { font-size: 34px; font-weight: 800; color: var(--kpi-color, #388bfd); line-height: 1; margin-bottom: 3px; }
+  .kpi-sub { font-size: 11px; color: var(--text-muted); }
+
+  /* ===== COVERAGE BANNER ===== */
+  .coverage-banner {
+    background: linear-gradient(135deg, rgba(63,185,80,.1), rgba(63,185,80,.05));
+    border: 1px solid rgba(63,185,80,.3); border-radius: 12px;
+    padding: 18px 24px; display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+  }
+  .coverage-icon { font-size: 28px; }
+  .coverage-text strong { display: block; font-size: 15px; font-weight: 700; color: var(--accent-green); margin-bottom: 3px; }
+  .coverage-text span { font-size: 12px; color: var(--text-secondary); }
+  .coverage-pills { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; border: 1px solid currentColor; }
+  .pill-green { color: var(--accent-green); background: rgba(63,185,80,.1); }
+  .pill-blue { color: var(--accent-blue); background: rgba(56,139,253,.1); }
+  .pill-purple { color: var(--accent-purple); background: rgba(165,160,255,.1); }
+  .pill-orange { color: var(--accent-orange); background: rgba(240,136,62,.1); }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; margin-top: 36px; }
+  .section-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .section-title { font-size: 17px; font-weight: 700; color: var(--text-primary); }
+  .section-count { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: var(--bg-card2); color: var(--text-secondary); border: 1px solid var(--border); margin-left: auto; }
+
+  /* ===== TEST CASE CARDS ===== */
+  .tc-list { display: flex; flex-direction: column; gap: 14px; }
+  .tc-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+  .tc-card:hover { border-color: #388bfd44; box-shadow: 0 4px 24px rgba(56,139,253,.08); }
+  .tc-header { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: var(--bg-card2); border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+  .tc-id { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 9px; color: var(--accent-blue); flex-shrink: 0; }
+  .tc-title { font-size: 13px; font-weight: 600; color: var(--text-primary); flex: 1; }
+  .tc-badges { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+  .badge { font-size: 10px; font-weight: 700; letter-spacing: .4px; padding: 2px 7px; border-radius: 4px; }
+  .badge-p1 { background: rgba(248,81,73,.2); color: var(--p1); border: 1px solid rgba(248,81,73,.3); }
+  .badge-p2 { background: rgba(240,136,62,.2); color: var(--p2); border: 1px solid rgba(240,136,62,.3); }
+  .badge-p3 { background: rgba(210,153,34,.2); color: var(--p3); border: 1px solid rgba(210,153,34,.3); }
+  .badge-tag { background: rgba(56,139,253,.15); color: var(--accent-blue); border: 1px solid rgba(56,139,253,.25); }
+  .badge-tech { background: rgba(165,160,255,.15); color: var(--accent-purple); border: 1px solid rgba(165,160,255,.25); }
+  .tc-chevron { color: var(--text-muted); font-size: 14px; transition: transform .3s; flex-shrink: 0; }
+  .tc-card.open .tc-chevron { transform: rotate(180deg); }
+  .tc-body { display: none; padding: 18px; }
+  .tc-card.open .tc-body { display: block; }
+  .tc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .tc-field { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .tc-field.full { grid-column: 1 / -1; }
+  .field-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+  .field-value { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+  .field-value code { font-family: 'JetBrains Mono', monospace; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 11px; color: var(--accent-teal); }
+  .steps-title { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .step-list { list-style: none; }
+  .step-item { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border-light); }
+  .step-item:last-child { border-bottom: none; }
+  .step-num { width: 22px; height: 22px; background: var(--bg-card2); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--accent-blue); flex-shrink: 0; margin-top: 2px; }
+  .step-text { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+  .expected-box { margin-top: 14px; background: var(--pass-bg); border: 1px solid var(--pass-border); border-radius: 8px; padding: 12px 14px; }
+  .expected-box .field-label { color: var(--accent-green); }
+  .expected-item { display: flex; align-items: flex-start; gap: 7px; margin-top: 5px; font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+  .expected-item::before { content: '✓'; color: var(--accent-green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .subtable { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+  .subtable th { background: var(--bg-card2); color: var(--text-secondary); font-weight: 600; padding: 7px 10px; text-align: left; border: 1px solid var(--border); font-size: 11px; }
+  .subtable td { padding: 7px 10px; border: 1px solid var(--border); color: var(--text-secondary); }
+  .subtable tr:hover td { background: var(--bg-hover); }
+  .matrix-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .matrix-table th { background: var(--bg-card2); color: var(--text-secondary); font-weight: 600; padding: 9px 12px; text-align: left; border: 1px solid var(--border); white-space: nowrap; }
+  .matrix-table td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+  .matrix-table tr:hover td { background: var(--bg-hover); }
+
+  /* ===== TOOLBAR ===== */
+  .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .btn-toggle { background: var(--bg-card2); border: 1px solid var(--border); color: var(--text-secondary); font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; padding: 5px 14px; border-radius: 6px; cursor: pointer; transition: border-color .2s, color .2s; }
+  .btn-toggle:hover { border-color: #388bfd; color: var(--accent-blue); }
+
+  /* ===== FOOTER ===== */
+  .page-footer { border-top: 1px solid var(--border); padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; color: var(--text-muted); font-size: 11px; margin-top: 40px; flex-wrap: wrap; gap: 8px; }
+  .footer-brand { font-weight: 700; background: linear-gradient(135deg, #388bfd, #a5a0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  @media print { .tc-body { display: block !important; } .tc-chevron { display: none; } .btn-toggle { display: none; } .lang-bar { display: none; } }
+</style>
+</head>
+<body class="mode-bilingual">
+
+<!-- ===== LANGUAGE SWITCHER BAR ===== -->
+<div class="lang-bar">
+  <div class="lang-bar-label">Output Language</div>
+  <div class="lang-btns">
+    <button class="lang-btn" id="btn-vi" onclick="setLang('vi')">🇻🇳 Tiếng Việt</button>
+    <button class="lang-btn active" id="btn-bilingual" onclick="setLang('bilingual')">🌐 Song ngữ / Bilingual</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+  </div>
+  <div class="lang-indicator">Current: <span id="lang-current">Bilingual (VI + EN)</span></div>
+</div>
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="page-header">
+  <div class="header-top">
+    <span class="logo-badge">Antigravity QA Kit</span>
+    <span class="breadcrumb">
+      <span class="t-vi">Kiểm thử Thủ công</span><span class="t-en-inline"> Manual Testing Track</span>
+      · <span>Phase 2 · S06 Test Cases</span>
+    </span>
+  </div>
+  <div class="header-title">WEB-101 — Manual Test Suite</div>
+  <div class="header-subtitle">
+    <span class="t-vi">Với tư cách Khách hàng, tôi muốn tạo tài khoản mới để mua sản phẩm và quản lý đơn hàng.</span>
+    <span class="t-en">As a Visitor, I want to create a new account so that I can purchase products and manage my orders.</span>
+  </div>
+  <div class="header-meta">
+    <div class="meta-item"><div class="dot" style="background:#388bfd"></div>
+      <span class="t-vi">Epic: Quản lý Khách hàng</span><span class="t-en-inline"> Epic: Customer Management</span></div>
+    <div class="meta-item"><div class="dot" style="background:#f0883e"></div>
+      <span class="t-vi">Ưu tiên: Cao</span><span class="t-en-inline"> Priority: High</span></div>
+    <div class="meta-item"><div class="dot" style="background:#8b949e"></div>
+      <span class="t-vi">Story Points: 5</span></div>
+    <div class="meta-item"><div class="dot" style="background:#3fb950"></div>
+      <span class="t-vi">Luồng: Kiểm thử Thủ công — M1 Toàn diện</span><span class="t-en-inline"> Track: Manual Testing — M1 Comprehensive</span></div>
+    <div class="meta-item"><div class="dot" style="background:#a5a0ff"></div>
+      <span class="t-vi">Ngày tạo: 2026-08-01</span><span class="t-en-inline"> Generated: 2026-08-01</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== KPI CARDS ===== -->
+  <div class="kpi-grid">
+    <div class="kpi-card" style="--kpi-color:#388bfd">
+      <div class="kpi-label"><span class="t-vi">Tổng Test Cases</span><span class="t-en">Total Test Cases</span></div>
+      <div class="kpi-value">16</div>
+      <div class="kpi-sub"><span class="t-vi">bao gồm 3 sub-cases</span><span class="t-en">incl. 3 sub-cases</span></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#f85149">
+      <div class="kpi-label"><span class="t-vi">P1 — Nghiêm trọng</span><span class="t-en">P1 — Critical</span></div>
+      <div class="kpi-value">4</div>
+      <div class="kpi-sub"><span class="t-vi">Smoke tests</span></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#f0883e">
+      <div class="kpi-label"><span class="t-vi">P2 — Cao</span><span class="t-en">P2 — High</span></div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-sub"><span class="t-vi">Regression tests</span></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#d29922">
+      <div class="kpi-label"><span class="t-vi">P3 — Trung bình</span><span class="t-en">P3 — Medium</span></div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-sub"><span class="t-vi">Bảo mật</span><span class="t-en">Security tests</span></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#3fb950">
+      <div class="kpi-label"><span class="t-vi">Bao phủ Yêu cầu</span><span class="t-en">Req. Coverage</span></div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-sub">AC + BR + VAL</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#a5a0ff">
+      <div class="kpi-label"><span class="t-vi">Kịch bản</span><span class="t-en">Scenarios</span></div>
+      <div class="kpi-value">14</div>
+      <div class="kpi-sub">TS-001 → TS-014</div>
+    </div>
+  </div>
+
+  <!-- ===== COVERAGE BANNER ===== -->
+  <div class="coverage-banner">
+    <div class="coverage-icon">🛡️</div>
+    <div class="coverage-text">
+      <strong>
+        <span class="t-vi">🟢 Bao phủ 100% Yêu cầu — ĐẠT</span>
+        <span class="t-en">🟢 100% Requirement Coverage — PASSED</span>
+      </strong>
+      <span>
+        <span class="t-vi">Toàn bộ AC, BR, Validation Rules và Yêu cầu Ngầm định từ WEB-101 đều được test cases bao phủ.</span>
+        <span class="t-en">All AC, BR, Validation Rules, and Implicit Requirements from WEB-101 are covered by test cases.</span>
+      </span>
+    </div>
+    <div class="coverage-pills">
+      <span class="pill pill-green">AC-01 ✓</span><span class="pill pill-green">AC-02 ✓</span>
+      <span class="pill pill-green">AC-03 ✓</span><span class="pill pill-green">AC-04 ✓</span>
+      <span class="pill pill-blue">BR-01…BR-06 ✓</span>
+      <span class="pill pill-purple">VAL-Name ✓</span><span class="pill pill-purple">VAL-Email ✓</span>
+      <span class="pill pill-purple">VAL-Password ✓</span><span class="pill pill-purple">VAL-Zip ✓</span>
+      <span class="pill pill-purple">VAL-Mobile ✓</span>
+      <span class="pill pill-orange">SEC-01 ✓</span><span class="pill pill-orange">SEC-02 ✓</span>
+    </div>
+  </div>
+
+  <!-- ===== SCENARIO MATRIX ===== -->
+  <div class="section-header" style="margin-top:0">
+    <div class="section-icon" style="background:rgba(56,139,253,.1)">📋</div>
+    <div class="section-title">
+      <span class="t-vi">Ma trận Bao phủ Kịch bản</span>
+      <span class="t-en">Scenario Coverage Matrix</span>
+    </div>
+  </div>
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>Scenario ID</th>
+        <th><span class="t-vi">Ưu tiên</span><span class="t-en">Priority</span></th>
+        <th><span class="t-vi">Module</span></th>
+        <th><span class="t-vi">Tiêu đề Kịch bản</span><span class="t-en">Scenario Title</span></th>
+        <th><span class="t-vi">Loại</span><span class="t-en">Type</span></th>
+        <th><span class="t-vi">Bao phủ</span><span class="t-en">Covers</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="pill pill-blue">TS-001</span></td><td><span class="badge badge-p1">P1</span></td><td><span class="t-vi">Luồng Đăng ký</span><span class="t-en">Registration Flow</span></td><td><span class="t-vi">Đăng ký thành công với đầy đủ thông tin hợp lệ</span><span class="t-en">Register successfully with all valid information</span></td><td><span class="t-vi">Happy Path</span></td><td>AC-01, BR-06</td></tr>
+      <tr><td><span class="pill pill-blue">TS-002</span></td><td><span class="badge badge-p1">P1</span></td><td><span class="t-vi">Email trùng lặp</span><span class="t-en">Duplicate Email</span></td><td><span class="t-vi">Đăng ký với email đã tồn tại trong hệ thống</span><span class="t-en">Register with email already existing in the system</span></td><td><span class="t-vi">Luồng Phủ định</span><span class="t-en">Negative Path</span></td><td>AC-02, BR-01</td></tr>
+      <tr><td><span class="pill pill-blue">TS-003</span></td><td><span class="badge badge-p1">P1</span></td><td><span class="t-vi">Xác thực Email</span><span class="t-en">Email Validation</span></td><td><span class="t-vi">Đăng ký với email sai định dạng</span><span class="t-en">Register with invalid email format</span></td><td><span class="t-vi">Luồng Phủ định</span><span class="t-en">Negative Path</span></td><td>AC-03, BR-02</td></tr>
+      <tr><td><span class="pill pill-blue">TS-004</span></td><td><span class="badge badge-p1">P1</span></td><td><span class="t-vi">Trường bắt buộc</span><span class="t-en">Required Fields</span></td><td><span class="t-vi">Bỏ trống tất cả trường bắt buộc ở Step 1</span><span class="t-en">Leave all mandatory fields empty at Step 1</span></td><td><span class="t-vi">Luồng Phủ định</span><span class="t-en">Negative Path</span></td><td>AC-04, BR-04</td></tr>
+      <tr><td><span class="pill pill-blue">TS-005</span></td><td><span class="badge badge-p2">P2</span></td><td><span class="t-vi">BVA trường Name</span><span class="t-en">Name Field BVA</span></td><td><span class="t-vi">Trường Name — Kiểm thử giá trị biên (1, 2, 50, 51 ký tự)</span><span class="t-en">Name field — Boundary value testing (1, 2, 50, 51 chars)</span></td><td><span class="t-vi">Trường hợp biên</span><span class="t-en">Edge Case / BVA</span></td><td>VAL-Name</td></tr>
+      <tr><td><span class="pill pill-blue">TS-006</span></td><td><span class="badge badge-p2">P2</span></td><td><span class="t-vi">BVA Password</span><span class="t-en">Password BVA</span></td><td><span class="t-vi">Trường Password — Kiểm thử giá trị biên (7, 8 ký tự)</span><span class="t-en">Password field — Boundary value testing (7, 8 chars)</span></td><td><span class="t-vi">Trường hợp biên</span><span class="t-en">Edge Case / BVA</span></td><td>VAL-Password, BR-03</td></tr>
+      <tr><td><span class="pill pill-blue">TS-007</span></td><td><span class="badge badge-p2">P2</span></td><td><span class="t-vi">ECP Zip Code</span></td><td><span class="t-vi">Nhập ký tự chữ cái vào trường Zip Code</span><span class="t-en">Enter alphabetic characters in Zip Code field</span></td><td><span class="t-vi">ECP Phủ định</span><span class="t-en">Negative / ECP</span></td><td>VAL-ZipCode</td></tr>
+      <tr><td><span class="pill pill-blue">TS-008</span></td><td><span class="badge badge-p2">P2</span></td><td><span class="t-vi">ECP Mobile</span></td><td><span class="t-vi">Nhập ký tự chữ cái vào trường Mobile Number</span><span class="t-en">Enter alphabetic characters in Mobile Number field</span></td><td><span class="t-vi">ECP Phủ định</span><span class="t-en">Negative / ECP</span></td><td>VAL-Mobile</td></tr>
+      <tr><td><span class="pill pill-blue">TS-009</span></td><td><span class="badge badge-p2">P2</span></td><td><span class="t-vi">Trường bắt buộc Step 2</span><span class="t-en">Required Fields Step 2</span></td><td><span class="t-vi">Bỏ trống từng trường bắt buộc riêng lẻ ở Step 2</span><span class="t-en">Leave each mandatory field empty individually at Step 2</span></td><td><span class="t-vi">Bảng Quyết định</span><span class="t-en">Decision Table</span></td><td>AC-04, BR-04</td></tr>
+      <tr><td><span class="pill pill-blue">TS-010</span></td><td><span class="badge badge-p3">P3</span></td><td><span class="t-vi">Bảo mật</span><span class="t-en">Security</span></td><td><span class="t-vi">Inject XSS payload vào trường Name</span><span class="t-en">Inject XSS payload into Name field</span></td><td><span class="t-vi">Bảo mật</span><span class="t-en">Security</span></td><td>SEC-02</td></tr>
+      <tr><td><span class="pill pill-blue">TS-011</span></td><td><span class="badge badge-p3">P3</span></td><td><span class="t-vi">Auto Login</span></td><td><span class="t-vi">Xác nhận user được tự động đăng nhập sau đăng ký</span><span class="t-en">Confirm user is auto-logged in after registration</span></td><td><span class="t-vi">Happy Path</span></td><td>BR-06, IMP-02</td></tr>
+      <tr><td><span class="pill pill-blue">TS-012</span></td><td><span class="badge badge-p3">P3</span></td><td><span class="t-vi">Bảo mật</span><span class="t-en">Security</span></td><td><span class="t-vi">Inject SQL Injection vào trường Email</span><span class="t-en">Inject SQL Injection payload into Email field</span></td><td><span class="t-vi">Bảo mật</span><span class="t-en">Security</span></td><td>SEC-01</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===== P1 ===== -->
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(248,81,73,.1)">🔴</div>
+    <div class="section-title">
+      <span class="t-vi">P1 — Nghiêm trọng / Smoke Tests</span>
+      <span class="t-en">P1 — Critical / Smoke Tests</span>
+    </div>
+    <div class="section-count">4 <span class="t-vi">Test Cases</span></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn-toggle" onclick="toggleGroup('p1',true)"><span class="t-vi">Mở rộng tất cả</span><span class="t-en">Expand All</span></button>
+    <button class="btn-toggle" onclick="toggleGroup('p1',false)"><span class="t-vi">Thu gọn tất cả</span><span class="t-en">Collapse All</span></button>
+  </div>
+  <div class="tc-list" id="group-p1">
+
+    <!-- TC-001 -->
+    <div class="tc-card open" data-group="p1">
+      <div class="tc-header" onclick="toggleCard(this)">
+        <span class="tc-id">TC-001</span>
+        <span class="tc-title">
+          <span class="t-vi">Đăng ký thành công với toàn bộ thông tin hợp lệ</span>
+          <span class="t-en">Successful registration with all valid information</span>
+        </span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1 <span class="t-vi">NGHIÊM TRỌNG</span><span class="t-en">CRITICAL</span></span>
+          <span class="badge badge-tag">@Smoke</span>
+          <span class="badge badge-tech">Happy Path</span>
+        </div>
+        <span class="tc-chevron">▼</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div class="tc-field">
+            <div class="field-label"><span class="t-vi">Kịch bản liên kết</span><span class="t-en">Linked Scenario</span></div>
+            <div class="field-value"><span class="pill pill-blue">TS-001</span></div>
+          </div>
+          <div class="tc-field">
+            <div class="field-label"><span class="t-vi">Bao phủ</span><span class="t-en">Covers</span></div>
+            <div class="field-value">AC-01, BR-06, User Flow Step 1–13</div>
+          </div>
+          <div class="tc-field full">
+            <div class="field-label"><span class="t-vi">Điều kiện tiên quyết</span><span class="t-en">Pre-condition</span></div>
+            <div class="field-value">
+              <span class="t-vi">Chưa có tài khoản nào với email <code>newuser_001@vovu.qa</code> trong hệ thống. Môi trường QA sẵn sàng.</span>
+              <span class="t-en">No account exists with email <code>newuser_001@vovu.qa</code> in the system. QA Environment ready.</span>
+            </div>
+          </div>
+          <div class="tc-field full">
+            <div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div>
+            <div class="field-value">Name: <code>Vo Thanh Ethan</code> &nbsp;|&nbsp; Email: <code>newuser_001@vovu.qa</code> &nbsp;|&nbsp; Password: <code>Pass@1234</code> &nbsp;|&nbsp; Zip: <code>70000</code> &nbsp;|&nbsp; Mobile: <code>0901234567</code></div>
+          </div>
+        </div>
+        <div class="steps-title"><span class="t-vi">Các bước kiểm thử</span><span class="t-en">Test Steps</span></div>
+        <ol class="step-list">
+          <li class="step-item"><span class="step-num">1</span><span class="step-text"><span class="t-vi">Mở trình duyệt, truy cập trang <strong>Signup / Login</strong></span><span class="t-en">Open browser, navigate to the <strong>Signup / Login</strong> page</span></span></li>
+          <li class="step-item"><span class="step-num">2</span><span class="step-text"><span class="t-vi">Nhập trường Name: <code>Vo Thanh Ethan</code></span><span class="t-en">Enter Name: <code>Vo Thanh Ethan</code></span></span></li>
+          <li class="step-item"><span class="step-num">3</span><span class="step-text"><span class="t-vi">Nhập trường Email: <code>newuser_001@vovu.qa</code></span><span class="t-en">Enter Email: <code>newuser_001@vovu.qa</code></span></span></li>
+          <li class="step-item"><span class="step-num">4</span><span class="step-text"><span class="t-vi">Click nút <strong>Signup</strong></span><span class="t-en">Click the <strong>Signup</strong> button</span></span></li>
+          <li class="step-item"><span class="step-num">5</span><span class="step-text"><span class="t-vi">Hệ thống chuyển sang trang <strong>Account Information</strong></span><span class="t-en">System navigates to the <strong>Account Information</strong> page</span></span></li>
+          <li class="step-item"><span class="step-num">6</span><span class="step-text"><span class="t-vi">Nhập trường Password: <code>Pass@1234</code></span><span class="t-en">Enter Password: <code>Pass@1234</code></span></span></li>
+          <li class="step-item"><span class="step-num">7</span><span class="step-text"><span class="t-vi">Nhập trường Zip Code: <code>70000</code></span><span class="t-en">Enter Zip Code: <code>70000</code></span></span></li>
+          <li class="step-item"><span class="step-num">8</span><span class="step-text"><span class="t-vi">Nhập trường Mobile Number: <code>0901234567</code></span><span class="t-en">Enter Mobile Number: <code>0901234567</code></span></span></li>
+          <li class="step-item"><span class="step-num">9</span><span class="step-text"><span class="t-vi">Click nút <strong>Create Account</strong></span><span class="t-en">Click the <strong>Create Account</strong> button</span></span></li>
+          <li class="step-item"><span class="step-num">10</span><span class="step-text"><span class="t-vi">Quan sát thông báo hiển thị trên màn hình</span><span class="t-en">Observe the message displayed on screen</span></span></li>
+          <li class="step-item"><span class="step-num">11</span><span class="step-text"><span class="t-vi">Click nút <strong>Continue</strong></span><span class="t-en">Click the <strong>Continue</strong> button</span></span></li>
+        </ol>
+        <div class="expected-box">
+          <div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div>
+          <div class="expected-item"><span class="t-vi">Bước 5: Chuyển sang trang Account Information thành công (không báo lỗi)</span><span class="t-en">Step 5: Successfully navigates to Account Information page (no error displayed)</span></div>
+          <div class="expected-item"><span class="t-vi">Bước 10: Banner <code>ACCOUNT CREATED!</code> xuất hiện rõ ràng</span><span class="t-en">Step 10: Banner <code>ACCOUNT CREATED!</code> is clearly displayed</span></div>
+          <div class="expected-item"><span class="t-vi">Bước 11: Hệ thống tự động đăng nhập (auto-login), redirect về <strong>Home page</strong></span><span class="t-en">Step 11: System auto-logs user in and redirects to <strong>Home page</strong></span></div>
+          <div class="expected-item"><span class="t-vi">Navigation bar hiển thị tên user <code>Vo Thanh Ethan</code> — trạng thái đã logged in</span><span class="t-en">Navigation bar displays user name <code>Vo Thanh Ethan</code> — logged in state</span></div>
+          <div class="expected-item"><span class="t-vi">Nút Login / Signup KHÔNG còn hiển thị trên header</span><span class="t-en">Login / Signup buttons are NO LONGER visible in the header</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TC-002 -->
+    <div class="tc-card" data-group="p1">
+      <div class="tc-header" onclick="toggleCard(this)">
+        <span class="tc-id">TC-002</span>
+        <span class="tc-title">
+          <span class="t-vi">Đăng ký với email đã tồn tại trong hệ thống</span>
+          <span class="t-en">Register with an email already existing in the system</span>
+        </span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1 <span class="t-vi">NGHIÊM TRỌNG</span><span class="t-en">CRITICAL</span></span>
+          <span class="badge badge-tag">@Smoke</span><span class="badge badge-tag">@Negative</span>
+          <span class="badge badge-tech">Error Guessing</span>
+        </div>
+        <span class="tc-chevron">▼</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div class="tc-field"><div class="field-label"><span class="t-vi">Kịch bản liên kết</span><span class="t-en">Linked Scenario</span></div><div class="field-value"><span class="pill pill-blue">TS-002</span></div></div>
+          <div class="tc-field"><div class="field-label"><span class="t-vi">Bao phủ</span><span class="t-en">Covers</span></div><div class="field-value">AC-02, BR-01</div></div>
+          <div class="tc-field full"><div class="field-label"><span class="t-vi">Điều kiện tiên quyết</span><span class="t-en">Pre-condition</span></div><div class="field-value"><span class="t-vi">Đã có tài khoản với email <code>existing_user@vovu.qa</code> trong DB trước khi chạy test.</span><span class="t-en">An account with email <code>existing_user@vovu.qa</code> already exists in the DB before running the test.</span></div></div>
+          <div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Name: <code>Test User</code> &nbsp;|&nbsp; Email: <code>existing_user@vovu.qa</code></div></div>
+        </div>
+        <div class="steps-title"><span class="t-vi">Các bước kiểm thử</span><span class="t-en">Test Steps</span></div>
+        <ol class="step-list">
+          <li class="step-item"><span class="step-num">1</span><span class="step-text"><span class="t-vi">Mở trang <strong>Signup / Login</strong></span><span class="t-en">Open the <strong>Signup / Login</strong> page</span></span></li>
+          <li class="step-item"><span class="step-num">2</span><span class="step-text"><span class="t-vi">Nhập Name: <code>Test User</code></span><span class="t-en">Enter Name: <code>Test User</code></span></span></li>
+          <li class="step-item"><span class="step-num">3</span><span class="step-text"><span class="t-vi">Nhập Email: <code>existing_user@vovu.qa</code> (email đã tồn tại)</span><span class="t-en">Enter Email: <code>existing_user@vovu.qa</code> (already existing email)</span></span></li>
+          <li class="step-item"><span class="step-num">4</span><span class="step-text"><span class="t-vi">Click nút <strong>Signup</strong></span><span class="t-en">Click the <strong>Signup</strong> button</span></span></li>
+        </ol>
+        <div class="expected-box">
+          <div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div>
+          <div class="expected-item"><span class="t-vi">Hệ thống KHÔNG chuyển sang trang Account Information</span><span class="t-en">System does NOT navigate to Account Information page</span></div>
+          <div class="expected-item"><span class="t-vi">Thông báo lỗi: <code>Email Address already exist!</code> hiển thị tại trang hiện tại</span><span class="t-en">Error message: <code>Email Address already exist!</code> is displayed on the current page</span></div>
+          <div class="expected-item"><span class="t-vi">Form KHÔNG bị reset — trường Name và Email giữ nguyên giá trị đã nhập</span><span class="t-en">Form is NOT reset — Name and Email fields retain their entered values</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TC-003 -->
+    <div class="tc-card" data-group="p1">
+      <div class="tc-header" onclick="toggleCard(this)">
+        <span class="tc-id">TC-003</span>
+        <span class="tc-title">
+          <span class="t-vi">Đăng ký với email sai định dạng</span>
+          <span class="t-en">Register with invalid email format</span>
+        </span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1 <span class="t-vi">NGHIÊM TRỌNG</span><span class="t-en">CRITICAL</span></span>
+          <span class="badge badge-tag">@Smoke</span><span class="badge badge-tag">@Negative</span>
+          <span class="badge badge-tech">ECP Invalid</span>
+        </div>
+        <span class="tc-chevron">▼</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div class="tc-field"><div class="field-label"><span class="t-vi">Kịch bản</span><span class="t-en">Scenario</span></div><div class="field-value"><span class="pill pill-blue">TS-003</span></div></div>
+          <div class="tc-field"><div class="field-label"><span class="t-vi">Bao phủ</span><span class="t-en">Covers</span></div><div class="field-value">AC-03, BR-02</div></div>
+          <div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Name: <code>Test User</code> &nbsp;|&nbsp; Email: <code>notanemail</code> (<span class="t-vi">thiếu @ và domain — ECP Invalid Class</span><span class="t-en">missing @ and domain — ECP Invalid Class</span>)</div></div>
+        </div>
+        <div class="steps-title"><span class="t-vi">Các bước kiểm thử</span><span class="t-en">Test Steps</span></div>
+        <ol class="step-list">
+          <li class="step-item"><span class="step-num">1</span><span class="step-text"><span class="t-vi">Mở trang Signup / Login</span><span class="t-en">Open Signup / Login page</span></span></li>
+          <li class="step-item"><span class="step-num">2</span><span class="step-text"><span class="t-vi">Nhập Name: <code>Test User</code></span><span class="t-en">Enter Name: <code>Test User</code></span></span></li>
+          <li class="step-item"><span class="step-num">3</span><span class="step-text"><span class="t-vi">Nhập Email: <code>notanemail</code> (không có ký tự @ và domain)</span><span class="t-en">Enter Email: <code>notanemail</code> (no @ character and no domain)</span></span></li>
+          <li class="step-item"><span class="step-num">4</span><span class="step-text"><span class="t-vi">Click nút <strong>Signup</strong></span><span class="t-en">Click the <strong>Signup</strong> button</span></span></li>
+        </ol>
+        <div class="expected-box">
+          <div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div>
+          <div class="expected-item"><span class="t-vi">Hệ thống KHÔNG chuyển sang trang Account Information</span><span class="t-en">System does NOT navigate to Account Information</span></div>
+          <div class="expected-item"><span class="t-vi">Validation message xuất hiện tại trường Email (ví dụ: <em>"Please enter a valid email address"</em>)</span><span class="t-en">Validation message appears on Email field (e.g., <em>"Please enter a valid email address"</em>)</span></div>
+          <div class="expected-item"><span class="t-vi">Form giữ nguyên giá trị đã nhập</span><span class="t-en">Form retains previously entered values</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TC-004 -->
+    <div class="tc-card" data-group="p1">
+      <div class="tc-header" onclick="toggleCard(this)">
+        <span class="tc-id">TC-004</span>
+        <span class="tc-title">
+          <span class="t-vi">Submit form với tất cả trường bắt buộc bỏ trống (Step 1)</span>
+          <span class="t-en">Submit form with all mandatory fields empty (Step 1)</span>
+        </span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1 <span class="t-vi">NGHIÊM TRỌNG</span><span class="t-en">CRITICAL</span></span>
+          <span class="badge badge-tag">@Smoke</span><span class="badge badge-tag">@Negative</span>
+          <span class="badge badge-tech">Decision Table</span>
+        </div>
+        <span class="tc-chevron">▼</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div class="tc-field"><div class="field-label"><span class="t-vi">Kịch bản</span><span class="t-en">Scenario</span></div><div class="field-value"><span class="pill pill-blue">TS-004</span></div></div>
+          <div class="tc-field"><div class="field-label"><span class="t-vi">Bao phủ</span><span class="t-en">Covers</span></div><div class="field-value">AC-04, BR-04</div></div>
+          <div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Name: <em>(<span class="t-vi">trống</span><span class="t-en">empty</span>)</em> &nbsp;|&nbsp; Email: <em>(<span class="t-vi">trống</span><span class="t-en">empty</span>)</em></div></div>
+        </div>
+        <div class="steps-title"><span class="t-vi">Các bước kiểm thử</span><span class="t-en">Test Steps</span></div>
+        <ol class="step-list">
+          <li class="step-item"><span class="step-num">1</span><span class="step-text"><span class="t-vi">Mở trang Signup / Login</span><span class="t-en">Open Signup / Login page</span></span></li>
+          <li class="step-item"><span class="step-num">2</span><span class="step-text"><span class="t-vi">Bỏ trống cả 2 trường Name và Email (không nhập gì)</span><span class="t-en">Leave both Name and Email fields empty (do not type anything)</span></span></li>
+          <li class="step-item"><span class="step-num">3</span><span class="step-text"><span class="t-vi">Click nút <strong>Signup</strong></span><span class="t-en">Click the <strong>Signup</strong> button</span></span></li>
+        </ol>
+        <div class="expected-box">
+          <div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div>
+          <div class="expected-item"><span class="t-vi">Hệ thống KHÔNG chuyển trang</span><span class="t-en">System does NOT navigate to another page</span></div>
+          <div class="expected-item"><span class="t-vi">Validation message bắt buộc xuất hiện tại trường <strong>Name</strong></span><span class="t-en">Required field validation message appears for <strong>Name</strong></span></div>
+          <div class="expected-item"><span class="t-vi">Validation message bắt buộc xuất hiện tại trường <strong>Email</strong></span><span class="t-en">Required field validation message appears for <strong>Email</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /group-p1 -->
+
+  <!-- ===== P2 ===== -->
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(240,136,62,.1)">🟠</div>
+    <div class="section-title">
+      <span class="t-vi">P2 — Cao / Regression Tests</span>
+      <span class="t-en">P2 — High / Regression Tests</span>
+    </div>
+    <div class="section-count">8 <span class="t-vi">Test Cases</span></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn-toggle" onclick="toggleGroup('p2',true)"><span class="t-vi">Mở rộng tất cả</span><span class="t-en">Expand All</span></button>
+    <button class="btn-toggle" onclick="toggleGroup('p2',false)"><span class="t-vi">Thu gọn tất cả</span><span class="t-en">Collapse All</span></button>
+  </div>
+  <div class="tc-list" id="group-p2">
+
+    <!-- TC-005 to TC-008: BVA Name -->
+    <div class="tc-card" data-group="p2"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-005</span><span class="tc-title"><span class="t-vi">Name — 1 ký tự (BVA: min-1, dưới mức tối thiểu)</span><span class="t-en">Name — 1 character (BVA: min-1, below minimum)</span></span><div class="tc-badges"><span class="badge badge-p2">P2 <span class="t-vi">CAO</span><span class="t-en">HIGH</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">BVA min-1</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field"><div class="field-label"><span class="t-vi">Kỹ thuật</span><span class="t-en">Technique</span></div><div class="field-value"><span class="t-vi">BVA (min-1) — Biên: 2 ký tự; Test: 1 ký tự</span><span class="t-en">BVA (min-1) — Boundary: 2 chars; Test: 1 char</span></div></div><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Name: <code>A</code> (<span class="t-vi">1 ký tự — dưới mức tối thiểu</span><span class="t-en">1 character — below minimum</span>) &nbsp;|&nbsp; Email: <code>bva_name_001@vovu.qa</code></div></div></div>
+    <div class="steps-title"><span class="t-vi">Các bước kiểm thử</span><span class="t-en">Test Steps</span></div><ol class="step-list"><li class="step-item"><span class="step-num">1</span><span class="step-text"><span class="t-vi">Mở trang Signup</span><span class="t-en">Open Signup page</span></span></li><li class="step-item"><span class="step-num">2</span><span class="step-text"><span class="t-vi">Nhập Name: <code>A</code> (1 ký tự)</span><span class="t-en">Enter Name: <code>A</code> (1 character)</span></span></li><li class="step-item"><span class="step-num">3</span><span class="step-text"><span class="t-vi">Nhập Email: <code>bva_name_001@vovu.qa</code> và click Signup</span><span class="t-en">Enter Email: <code>bva_name_001@vovu.qa</code> and click Signup</span></span></li></ol>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Validation error: <em>"Name must be at least 2 characters"</em></span><span class="t-en">Validation error: <em>"Name must be at least 2 characters"</em></span></div><div class="expected-item"><span class="t-vi">Hệ thống KHÔNG chuyển sang Account Information</span><span class="t-en">System does NOT navigate to Account Information</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p2"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-006</span><span class="tc-title"><span class="t-vi">Name — 2 ký tự (BVA: min, đúng mức tối thiểu)</span><span class="t-en">Name — 2 characters (BVA: min, exact minimum)</span></span><div class="tc-badges"><span class="badge badge-p2">P2 <span class="t-vi">CAO</span><span class="t-en">HIGH</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">BVA min</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Name: <code>Ab</code> (<span class="t-vi">2 ký tự — đúng mức tối thiểu</span><span class="t-en">2 characters — exact minimum</span>) &nbsp;|&nbsp; Email: <code>bva_name_002@vovu.qa</code></div></div></div>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Hệ thống CHẤP NHẬN và chuyển sang trang Account Information thành công</span><span class="t-en">System ACCEPTS and navigates to Account Information page successfully</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p2"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-007</span><span class="tc-title"><span class="t-vi">Name — 50 ký tự (BVA: max, đúng mức tối đa)</span><span class="t-en">Name — 50 characters (BVA: max, exact maximum)</span></span><div class="tc-badges"><span class="badge badge-p2">P2 <span class="t-vi">CAO</span><span class="t-en">HIGH</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">BVA max</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Name: <code>Abcdefghij Abcdefghij Abcdefghij Abcdefghij Ab</code> (<span class="t-vi">50 ký tự</span><span class="t-en">50 chars</span>) &nbsp;|&nbsp; Email: <code>bva_name_003@vovu.qa</code></div></div></div>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Hệ thống CHẤP NHẬN và chuyển sang Account Information thành công</span><span class="t-en">System ACCEPTS and navigates to Account Information successfully</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p2"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-008</span><span class="tc-title"><span class="t-vi">Name — 51 ký tự (BVA: max+1, vượt mức tối đa)</span><span class="t-en">Name — 51 characters (BVA: max+1, exceeds maximum)</span></span><div class="tc-badges"><span class="badge badge-p2">P2 <span class="t-vi">CAO</span><span class="t-en">HIGH</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">BVA max+1</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value"><span class="t-vi">Name: 51 ký tự bất kỳ</span><span class="t-en">Name: any 51 characters</span> &nbsp;|&nbsp; Email: <code>bva_name_004@vovu.qa</code></div></div></div>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Validation error: <em>"Name must not exceed 50 characters"</em> hoặc input tự cắt ký tự thứ 51</span><span class="t-en">Validation error: <em>"Name must not exceed 50 characters"</em> or input auto-truncates at character 51</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p2"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-009</span><span class="tc-title"><span class="t-vi">Password — 7 ký tự (BVA: min-1, dưới mức tối thiểu)</span><span class="t-en">Password — 7 characters (BVA: min-1, below minimum)</span></span><div class="tc-badges"><span class="badge badge-p2">P2 <span class="t-vi">CAO</span><span class="t-en">HIGH</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">BVA min-1</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field full"><div class="field-label"><span class="t-vi">Điều kiện tiên quyết</span><span class="t-en">Pre-condition</span></div><div class="field-value"><span class="t-vi">User đã hoàn thành Step 1, đang ở trang Account Information.</span><span class="t-en">User has completed Step 1 and is on the Account Information page.</span></div></div><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Password: <code>Pass123</code> (<span class="t-vi">7 ký tự — min-1</span><span class="t-en">7 chars — min-1</span>) &nbsp;|&nbsp; Zip: <code>70000</code> &nbsp;|&nbsp; Mobile: <code>0901234567</code></div></div></div>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Validation error tại Password: <em>"Password must be at least 8 characters"</em></span><span class="t-en">Validation error on Password: <em>"Password must be at least 8 characters"</em></span></div><div class="expected-item"><span class="t-vi">Hệ thống KHÔNG tạo tài khoản</span><span class="t-en">System does NOT create the account</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p2"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-010</span><span class="tc-title"><span class="t-vi">Password — 8 ký tự (BVA: min, đúng mức tối thiểu)</span><span class="t-en">Password — 8 characters (BVA: min, exact minimum)</span></span><div class="tc-badges"><span class="badge badge-p2">P2 <span class="t-vi">CAO</span><span class="t-en">HIGH</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">BVA min</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Password: <code>Pass1234</code> (<span class="t-vi">8 ký tự — min</span><span class="t-en">8 chars — min</span>) &nbsp;|&nbsp; Zip: <code>70000</code> &nbsp;|&nbsp; Mobile: <code>0901234567</code></div></div></div>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Hệ thống CHẤP NHẬN password và tạo tài khoản thành công</span><span class="t-en">System ACCEPTS the password and creates the account successfully</span></div><div class="expected-item"><span class="t-vi">Banner <code>ACCOUNT CREATED!</code> xuất hiện</span><span class="t-en">Banner <code>ACCOUNT CREATED!</code> is displayed</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p2"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-011</span><span class="tc-title"><span class="t-vi">Zip Code — Nhập ký tự chữ cái (ECP: Invalid Class)</span><span class="t-en">Zip Code — Enter alphabetic characters (ECP: Invalid Class)</span></span><div class="tc-badges"><span class="badge badge-p2">P2 <span class="t-vi">CAO</span><span class="t-en">HIGH</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">ECP Invalid</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Password: <code>Pass1234</code> &nbsp;|&nbsp; Zip Code: <code>ABCDE</code> (<span class="t-vi">chữ cái — ECP Invalid Class</span><span class="t-en">alphabetic — ECP Invalid Class</span>) &nbsp;|&nbsp; Mobile: <code>0901234567</code></div></div></div>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Validation error tại Zip Code: <em>"Zip Code must be numeric only"</em></span><span class="t-en">Validation error on Zip Code: <em>"Zip Code must be numeric only"</em></span></div><div class="expected-item"><span class="t-vi">Hệ thống KHÔNG tạo tài khoản</span><span class="t-en">System does NOT create the account</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p2"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-016</span><span class="tc-title"><span class="t-vi">Bỏ trống từng trường bắt buộc riêng lẻ tại Step 2 (Decision Table)</span><span class="t-en">Leave each mandatory field empty at Step 2 (Decision Table)</span></span><div class="tc-badges"><span class="badge badge-p2">P2 <span class="t-vi">CAO</span><span class="t-en">HIGH</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">Decision Table</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body">
+      <div class="tc-grid"><div class="tc-field full"><div class="field-label"><span class="t-vi">Điều kiện tiên quyết</span><span class="t-en">Pre-condition</span></div><div class="field-value"><span class="t-vi">User đã hoàn thành Step 1 hợp lệ, đang ở trang Account Information.</span><span class="t-en">User has completed valid Step 1 and is on the Account Information page.</span></div></div></div>
+      <div class="steps-title"><span class="t-vi">Bảng Quyết định — Sub-Cases</span><span class="t-en">Decision Table — Sub-Cases</span></div>
+      <table class="subtable"><thead><tr><th>Sub-Case</th><th>Password</th><th>Zip Code</th><th>Mobile</th><th><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Validation</span></th></tr></thead><tbody>
+        <tr><td><strong>TC-016a</strong></td><td><em>(<span class="t-vi">trống</span><span class="t-en">empty</span>)</em></td><td>70000</td><td>0901234567</td><td><span class="t-vi">Validation error trường Password</span><span class="t-en">Validation error on Password field</span></td></tr>
+        <tr><td><strong>TC-016b</strong></td><td>Pass@1234</td><td><em>(<span class="t-vi">trống</span><span class="t-en">empty</span>)</em></td><td>0901234567</td><td><span class="t-vi">Validation error trường Zip Code</span><span class="t-en">Validation error on Zip Code field</span></td></tr>
+        <tr><td><strong>TC-016c</strong></td><td>Pass@1234</td><td>70000</td><td><em>(<span class="t-vi">trống</span><span class="t-en">empty</span>)</em></td><td><span class="t-vi">Validation error trường Mobile</span><span class="t-en">Validation error on Mobile field</span></td></tr>
+      </tbody></table>
+      <div class="expected-box" style="margin-top:14px"><div class="field-label"><span class="t-vi">Kết quả mong đợi (Chung)</span><span class="t-en">Expected Results (Common)</span></div>
+        <div class="expected-item"><span class="t-vi">Chỉ trường để trống hiển thị validation error — các trường khác KHÔNG hiển thị lỗi</span><span class="t-en">Only the empty field shows a validation error — other fields do NOT show errors</span></div>
+        <div class="expected-item"><span class="t-vi">Hệ thống KHÔNG tạo tài khoản trong tất cả 3 sub-cases</span><span class="t-en">System does NOT create the account in all 3 sub-cases</span></div>
+      </div>
+    </div></div>
+  </div><!-- /group-p2 -->
+
+  <!-- ===== P3 ===== -->
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(210,153,34,.1)">🟡</div>
+    <div class="section-title">
+      <span class="t-vi">P3 — Trung bình / Bảo mật & Trường hợp Đặc biệt</span>
+      <span class="t-en">P3 — Medium / Security & Special Cases</span>
+    </div>
+    <div class="section-count">3 <span class="t-vi">Test Cases</span></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn-toggle" onclick="toggleGroup('p3',true)"><span class="t-vi">Mở rộng tất cả</span><span class="t-en">Expand All</span></button>
+    <button class="btn-toggle" onclick="toggleGroup('p3',false)"><span class="t-vi">Thu gọn tất cả</span><span class="t-en">Collapse All</span></button>
+  </div>
+  <div class="tc-list" id="group-p3">
+
+    <div class="tc-card" data-group="p3"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-013</span><span class="tc-title"><span class="t-vi">Xác nhận auto-login và redirect về Home page sau đăng ký</span><span class="t-en">Verify auto-login and redirect to Home page after registration</span></span><div class="tc-badges"><span class="badge badge-p3">P3 <span class="t-vi">TB</span><span class="t-en">MEDIUM</span></span><span class="badge badge-tag">@Regression</span><span class="badge badge-tech">Error Guessing</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field"><div class="field-label"><span class="t-vi">Kịch bản</span><span class="t-en">Scenario</span></div><div class="field-value"><span class="pill pill-blue">TS-011</span></div></div><div class="tc-field"><div class="field-label"><span class="t-vi">Bao phủ</span><span class="t-en">Covers</span></div><div class="field-value">BR-06, IMP-02</div></div><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử</span><span class="t-en">Test Data</span></div><div class="field-value">Name: <code>Auto Test</code> &nbsp;|&nbsp; Email: <code>autotest_001@vovu.qa</code> &nbsp;|&nbsp; Password: <code>Pass@1234</code> &nbsp;|&nbsp; Zip: <code>70000</code> &nbsp;|&nbsp; Mobile: <code>0901234567</code></div></div></div>
+    <div class="steps-title"><span class="t-vi">Các bước kiểm thử</span><span class="t-en">Test Steps</span></div><ol class="step-list"><li class="step-item"><span class="step-num">1</span><span class="step-text"><span class="t-vi">Hoàn thành toàn bộ quy trình đăng ký với dữ liệu hợp lệ</span><span class="t-en">Complete the full registration process with valid data</span></span></li><li class="step-item"><span class="step-num">2</span><span class="step-text"><span class="t-vi">Click nút <strong>Continue</strong> sau khi thấy <code>ACCOUNT CREATED!</code></span><span class="t-en">Click <strong>Continue</strong> button after seeing <code>ACCOUNT CREATED!</code></span></span></li><li class="step-item"><span class="step-num">3</span><span class="step-text"><span class="t-vi">Quan sát URL, navigation bar và trạng thái đăng nhập</span><span class="t-en">Observe the URL, navigation bar, and login state</span></span></li></ol>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Hệ thống redirect về <strong>Home page</strong> (KHÔNG phải trang Login)</span><span class="t-en">System redirects to <strong>Home page</strong> (NOT the Login page)</span></div><div class="expected-item"><span class="t-vi">Navigation bar hiển thị tên user <code>Auto Test</code> — trạng thái đã đăng nhập</span><span class="t-en">Navigation bar displays user name <code>Auto Test</code> — logged in state</span></div><div class="expected-item"><span class="t-vi">Nút Login / Signup KHÔNG còn hiển thị trên header</span><span class="t-en">Login / Signup buttons are NO LONGER visible in the header</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p3"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-014</span><span class="tc-title"><span class="t-vi">Bảo mật — SQL Injection payload vào trường Email</span><span class="t-en">Security — SQL Injection payload into Email field</span></span><div class="tc-badges"><span class="badge badge-p3">P3 <span class="t-vi">TB</span><span class="t-en">MEDIUM</span></span><span class="badge badge-tag">@Security</span><span class="badge badge-tech">Error Guessing</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field"><div class="field-label"><span class="t-vi">Bao phủ</span><span class="t-en">Covers</span></div><div class="field-value">SEC-01 — SQL Injection prevention</div></div><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử (Độc hại)</span><span class="t-en">Test Data (Malicious)</span></div><div class="field-value">Name: <code>Test SQLi</code> &nbsp;|&nbsp; Email: <code>' OR '1'='1--</code> (SQL Injection)</div></div></div>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Hệ thống trả về validation error format email — KHÔNG thực thi SQL query độc hại</span><span class="t-en">System returns email format validation error — does NOT execute the malicious SQL query</span></div><div class="expected-item"><span class="t-vi">Không có lỗi 500 Internal Server Error xuất hiện</span><span class="t-en">No 500 Internal Server Error is displayed</span></div><div class="expected-item"><span class="t-vi">HTTP Response phải là <code>400 Bad Request</code> — KHÔNG phải 200 hoặc 500</span><span class="t-en">HTTP Response must be <code>400 Bad Request</code> — NOT 200 or 500</span></div></div></div></div>
+
+    <div class="tc-card" data-group="p3"><div class="tc-header" onclick="toggleCard(this)"><span class="tc-id">TC-015</span><span class="tc-title"><span class="t-vi">Bảo mật — XSS payload vào trường Name</span><span class="t-en">Security — XSS payload into Name field</span></span><div class="tc-badges"><span class="badge badge-p3">P3 <span class="t-vi">TB</span><span class="t-en">MEDIUM</span></span><span class="badge badge-tag">@Security</span><span class="badge badge-tech">Error Guessing</span></div><span class="tc-chevron">▼</span></div>
+    <div class="tc-body"><div class="tc-grid"><div class="tc-field"><div class="field-label"><span class="t-vi">Bao phủ</span><span class="t-en">Covers</span></div><div class="field-value">SEC-02 — XSS prevention</div></div><div class="tc-field full"><div class="field-label"><span class="t-vi">Dữ liệu kiểm thử (Độc hại)</span><span class="t-en">Test Data (Malicious)</span></div><div class="field-value">Name: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> &nbsp;|&nbsp; Email: <code>xsstest@vovu.qa</code></div></div></div>
+    <div class="expected-box"><div class="field-label"><span class="t-vi">Kết quả mong đợi</span><span class="t-en">Expected Results</span></div><div class="expected-item"><span class="t-vi">Không có popup alert JavaScript nào xuất hiện (KHÔNG thực thi script)</span><span class="t-en">No JavaScript alert popup appears (script is NOT executed)</span></div><div class="expected-item"><span class="t-vi">Input được sanitize/escape — tên hiển thị dạng: <code>&amp;lt;script&amp;gt;...</code></span><span class="t-en">Input is sanitized/escaped — name displays as: <code>&amp;lt;script&amp;gt;...</code></span></div><div class="expected-item"><span class="t-vi">Không có lỗi server 500 xuất hiện</span><span class="t-en">No server 500 error appears</span></div></div></div></div>
+
+  </div><!-- /group-p3 -->
+</div><!-- /container -->
+
+<div class="page-footer">
+  <div><span class="t-vi">Tạo bởi</span><span class="t-en">Generated by</span> <span class="footer-brand">Antigravity QA Kit</span> · <span class="t-vi">Kiểm thử Thủ công</span><span class="t-en">Manual Testing Track</span> · WEB-101</div>
+  <div><span class="t-vi">Tổng</span><span class="t-en">Total</span>: 16 Test Cases · 4P1 · 8P2 · 3P3 · <span class="t-vi">Bao phủ</span><span class="t-en">Coverage</span>: 🟢 100%</div>
+  <div>2026-08-01 · Phase 2 <span class="t-vi">Hoàn tất</span><span class="t-en">Complete</span> · S01→S06</div>
+</div>
+
+<script>
+  /* ===== LANGUAGE SWITCHER ===== */
+  const LANG_LABELS = {
+    vi: 'Tiếng Việt',
+    en: 'English',
+    bilingual: 'Bilingual (VI + EN)'
+  };
+
+  function setLang(lang) {
+    // Remove all mode classes
+    document.body.classList.remove('mode-vi', 'mode-en', 'mode-bilingual');
+    document.body.classList.add('mode-' + lang);
+
+    // Update button states
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btn-' + lang).classList.add('active');
+
+    // Update indicator
+    document.getElementById('lang-current').textContent = LANG_LABELS[lang];
+
+    // Update html lang attribute
+    document.documentElement.lang = lang === 'en' ? 'en' : 'vi';
+
+    // Save to localStorage
+    try { localStorage.setItem('aqk-lang', lang); } catch(e) {}
+  }
+
+  /* ===== ACCORDION ===== */
+  function toggleCard(header) {
+    header.parentElement.classList.toggle('open');
+  }
+
+  function toggleGroup(group, open) {
+    document.querySelectorAll(`[data-group="${group}"]`).forEach(card => {
+      if (open) card.classList.add('open');
+      else card.classList.remove('open');
+    });
+  }
+
+  /* ===== INIT ===== */
+  document.addEventListener('DOMContentLoaded', () => {
+    // Restore saved language
+    let saved = 'bilingual';
+    try { saved = localStorage.getItem('aqk-lang') || 'bilingual'; } catch(e) {}
+    setLang(saved);
+  });
+</script>
+</body>
+</html>

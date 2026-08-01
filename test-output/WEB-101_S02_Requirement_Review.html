@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requirement Review - WEB-101</title>
+    <style>
+        :root {
+            --primary: #0052CC;
+            --success: #36B37E;
+            --warning: #FFAB00;
+            --danger: #FF5630;
+            --bg: #F4F5F7;
+            --card-bg: #FFFFFF;
+            --text: #172B4D;
+            --text-light: #6B778C;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 10px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: 1px solid #DFE1E6;
+            background: #FAFBFC;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover { background: #EBECF0; }
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Language Display Logic */
+        body.mode-en .t-vi, body.mode-en .t-vi-block { display: none !important; }
+        body.mode-en .t-en { display: inline !important; }
+        body.mode-en .t-en-block { display: block !important; }
+        
+        body.mode-vi .t-en, body.mode-vi .t-en-block { display: none !important; }
+        body.mode-vi .t-vi { display: inline !important; }
+        body.mode-vi .t-vi-block { display: block !important; }
+
+        body.mode-bilingual .t-vi { display: inline; font-style: italic; color: var(--text-light); }
+        body.mode-bilingual .t-vi-block { display: block; font-style: italic; color: var(--text-light); margin-top: 4px; }
+        body.mode-bilingual .t-en { display: inline; }
+        body.mode-bilingual .t-en-block { display: block; }
+
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 10px 0; color: var(--primary); }
+        
+        .verdict-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            background: #FFF0B3;
+            color: #FF8B00;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .kpi-card {
+            background: #fff;
+            border: 1px solid #DFE1E6;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .kpi-card.warning { border-left-color: var(--warning); }
+        .kpi-card.danger { border-left-color: var(--danger); }
+
+        .kpi-title { font-size: 14px; color: var(--text-light); text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+        .kpi-value { font-size: 18px; font-weight: 500; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #DFE1E6; padding: 12px; text-align: left; }
+        th { background: #FAFBFC; font-weight: 600; }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #EBECF0;
+        }
+        .pill.high { background: #FFEBE6; color: #BF2600; }
+        .pill.medium { background: #FFF0B3; color: #FF8B00; }
+
+    </style>
+</head>
+<body class="mode-en">
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn" onclick="setLang('vi')">🇻🇳 Tiếng Việt</button>
+        <button class="lang-btn" onclick="setLang('bilingual')">🌐 Song ngữ</button>
+        <button class="lang-btn active" onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+
+    <div class="container">
+        <div class="card header">
+            <h1>
+                <span class="t-en">Requirement Review & Gap Analysis</span>
+                <span class="t-vi-block">Rà soát Yêu cầu & Phân tích Lỗ hổng</span>
+            </h1>
+            <div>
+                <strong>Story:</strong> WEB-101 (Registration) | 
+                <strong>Status:</strong> <span class="verdict-badge">🟡 NEEDS CLARIFICATION</span>
+            </div>
+            <p style="margin-top: 15px;">
+                <span class="t-en-block">The requirement is fundamentally clear on the happy path, but lacks critical data constraints and edge-case behaviors (rate limiting). Needs clarification before finalizing Test Plan.</span>
+                <span class="t-vi-block">Yêu cầu cơ bản rõ ràng ở luồng chính, nhưng đang thiếu các ràng buộc dữ liệu và hành vi ngoại lệ (rate limiting). Cần làm rõ trước khi chốt Test Plan.</span>
+            </p>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card warning">
+                <div class="kpi-title">
+                    <span class="t-en">Data Gap</span>
+                    <span class="t-vi-block">Lỗ hổng Dữ liệu</span>
+                </div>
+                <div class="kpi-value">
+                    <span class="t-en-block">Missing max character limits for Password, Zip, Mobile. Missing rules for Zero prefix or negative numbers on Zip.</span>
+                    <span class="t-vi-block">Thiếu giới hạn ký tự tối đa cho Password, Zip, Mobile. Thiếu quy tắc cho số 0 ở đầu hoặc số âm.</span>
+                </div>
+            </div>
+            <div class="kpi-card danger">
+                <div class="kpi-title">
+                    <span class="t-en">Security Gap</span>
+                    <span class="t-vi-block">Lỗ hổng Bảo mật</span>
+                </div>
+                <div class="kpi-value">
+                    <span class="t-en-block">Password encryption algorithm not specified. No rate limiting or CAPTCHA mentioned.</span>
+                    <span class="t-vi-block">Thuật toán mã hóa mật khẩu không được chỉ định. Không đề cập đến rate limiting hoặc CAPTCHA.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>
+                <span class="t-en">Direct Clarification Questions for BA</span>
+                <span class="t-vi-block">Câu Hỏi Xác Minh Cần Gửi BA</span>
+            </h2>
+            <table>
+                <tr>
+                    <th>
+                        <span class="t-en">ID</span>
+                        <span class="t-vi-block">Mã</span>
+                    </th>
+                    <th>
+                        <span class="t-en">Context & Question</span>
+                        <span class="t-vi-block">Ngữ cảnh & Câu hỏi</span>
+                    </th>
+                    <th>
+                        <span class="t-en">Impact</span>
+                        <span class="t-vi-block">Ảnh hưởng</span>
+                    </th>
+                </tr>
+                <tr>
+                    <td>Q1</td>
+                    <td>
+                        <strong>
+                            <span class="t-en">Data Validation constraints are incomplete.</span>
+                            <span class="t-vi-block">Ràng buộc Data Validation chưa hoàn chỉnh.</span>
+                        </strong><br>
+                        <span class="t-en-block">What are the strict MAX character limits for Password, Zip Code, and Mobile Number fields?</span>
+                        <span class="t-vi-block">Giới hạn ký tự TỐI ĐA chính xác cho các trường Mật khẩu, Zip Code và SĐT là bao nhiêu?</span>
+                    </td>
+                    <td><span class="pill medium">Medium</span></td>
+                </tr>
+                <tr>
+                    <td>Q2</td>
+                    <td>
+                        <strong>
+                            <span class="t-en">Encryption required but not specified (BR-05).</span>
+                            <span class="t-vi-block">Có mã hóa nhưng không chỉ định thuật toán (BR-05).</span>
+                        </strong><br>
+                        <span class="t-en-block">Which specific hashing algorithm should be implemented (e.g., bcrypt, Argon2, PBKDF2)?</span>
+                        <span class="t-vi-block">Cần áp dụng chính xác thuật toán băm nào (VD: bcrypt, Argon2, PBKDF2)?</span>
+                    </td>
+                    <td><span class="pill high">High</span></td>
+                </tr>
+                <tr>
+                    <td>Q3</td>
+                    <td>
+                        <strong>
+                            <span class="t-en">Public registration endpoint risks abuse.</span>
+                            <span class="t-vi-block">API đăng ký công khai có rủi ro bị lạm dụng.</span>
+                        </strong><br>
+                        <span class="t-en-block">Do we need any anti-spam or bot protection mechanism (like CAPTCHA or API rate limiting)?</span>
+                        <span class="t-vi-block">Chúng ta có cần cơ chế chống spam/bot nào (như CAPTCHA hay Rate Limiting) không?</span>
+                    </td>
+                    <td><span class="pill high">High</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.body.className = 'mode-' + lang;
+            localStorage.setItem('preferredLang', lang);
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            if(lang === 'vi') document.querySelectorAll('.lang-btn')[0].classList.add('active');
+            else if(lang === 'bilingual') document.querySelectorAll('.lang-btn')[1].classList.add('active');
+            else if(lang === 'en') document.querySelectorAll('.lang-btn')[2].classList.add('active');
+        }
+
+        // Load preference
+        const saved = localStorage.getItem('preferredLang');
+        if (saved) setLang(saved);
+    </script>
+</body>
+</html>
