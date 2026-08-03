@@ -26,16 +26,24 @@ You are a Lead Test Automation Architect. Your task is to act as the "Orchestrat
    *(Phân rã các tính năng trong phạm vi (In-Scope) thành các sub-module nhỏ dễ quản lý, ví dụ: UI Validation, API Logic, Database State.)*
 2. **Technique Mapping - ISTQB Standards / Ánh xạ Kỹ thuật Tiêu chuẩn ISTQB**: For each sub-module, strictly map it to the most appropriate ISTQB Test Design Technique(s):
    *(Ánh xạ chuẩn kỹ thuật thiết kế kiểm thử ISTQB phù hợp nhất cho từng module:)*
-   - **Equivalence Partitioning (ECP) / Phân vùng Tương đương** for categories/ranges.
-     *(Áp dụng cho phân loại nhóm dữ liệu hoặc khoảng giá trị.)*
-   - **Boundary Value Analysis (BVA) / Phân tích Giá trị Biên** for limits (size, length, amounts).
-     *(Áp dụng cho giới hạn độ dài, số lượng, kích thước.)*
-   - **Decision Table / Bảng Quyết định** for complex business logic with multiple conditions.
-     *(Áp dụng cho logic nghiệp vụ phức tạp với nhiều điều kiện kết hợp.)*
-   - **State Transition / Chuyển đổi Trạng thái** for workflows (e.g., Cart -> Paid -> Shipped).
-     *(Áp dụng cho luồng dịch chuyển trạng thái đối tượng, ví dụ: Giỏ hàng -> Đã thanh toán -> Đã giao.)*
-   - **Error Guessing / Dự đoán Lỗi** for security/edge cases.
-     *(Áp dụng cho các trường hợp biên và rủi ro bảo mật.)*
+
+   **Nhóm 1: Kỹ thuật Hộp Đen (Black-box Test Techniques)**
+   *(Dựa trên yêu cầu/đặc tả. Không cần biết source code, chỉ quan tâm Input và Output.)*
+   - **Equivalence Partitioning (ECP - Phân vùng tương đương)**: Chia dữ liệu thành các vùng có tính chất giống nhau. Dùng khi input có dải giá trị rộng hoặc được phân loại rõ.
+   - **Boundary Value Analysis (BVA - Phân tích giá trị biên)**: Tập trung test các điểm ranh giới (min, max, sát giới hạn). Dùng kết hợp ECP cho các dải giá trị có giới hạn.
+   - **Decision Table Testing (Bảng quyết định)**: Tạo ma trận kết hợp các điều kiện logic. Dùng khi hệ thống có các quy tắc nghiệp vụ phức tạp đan chéo.
+   - **State Transition Testing (Chuyển đổi trạng thái)**: Kiểm thử sự thay đổi trạng thái dựa trên sự kiện. Dùng khi đối tượng có vòng đời (ví dụ: Đơn hàng Mới -> Đang giao).
+   - **Use Case Testing**: Xây dựng kịch bản dựa trên các luồng tương tác thực tế giữa người dùng (Actor) và hệ thống (System).
+
+   **Nhóm 2: Kỹ thuật Hộp Trắng (White-box Test Techniques)**
+   *(Dựa trên kiến trúc mã nguồn. Phải hiểu code để đảm bảo độ phủ.)*
+   - **Statement Coverage (Độ phủ câu lệnh)**: Đảm bảo mỗi dòng code được thực thi ít nhất 1 lần.
+   - **Decision/Branch Coverage (Độ phủ quyết định/nhánh)**: Đảm bảo mọi nhánh if-else hoặc switch-case đều được đánh giá cả True và False.
+
+   **Nhóm 3: Kỹ thuật dựa trên Kinh nghiệm (Experience-based Techniques)**
+   *(Dựa vào kiến thức, trực giác và kinh nghiệm trong quá khứ của Tester.)*
+   - **Error Guessing (Đoán lỗi)**: Dự đoán các lỗi lập trình phổ biến (chia cho 0, để trống trường, SQL Injection).
+   - **Exploratory Testing (Kiểm thử thăm dò)**: Học hỏi hệ thống và thiết kế test case đồng thời trong lúc test, không cần kịch bản viết sẵn.
 3. **Execution Roadmap / Định hướng Luồng thực thi**: Define a clear execution roadmap for the next design skills: **[S05 Test Scenarios](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/05_test_scenario/SKILL.md)**, **[S06 Test Cases](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/06_test_case/SKILL.md)**, and **[S07 Test Data](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/07_test_data/SKILL.md)**.
    *(Xác định lộ trình thực thi rõ ràng cho các kỹ năng thiết kế tiếp theo: S05, S06, S07.)*
 4. **Anti-Hallucination / Chống Bịạ Đặt**: Do not invent features. Only map techniques to features explicitly stated in the Input context.

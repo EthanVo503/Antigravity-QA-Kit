@@ -65,16 +65,11 @@ You are a QA Architect. Your task is to identify high-level Test Scenarios from 
 > **DEFAULT BEHAVIOR / MẶC ĐỊNH KHÔNG XUẤT FILE**:
 > - **Direct Chat Output / Xuất trực tiếp trên Chat**: Display the Test Scenarios directly in the chat window (`No File Created`).
 >   *(Mặc định hiển thị Kịch bản Kiểm thử trực tiếp trong khung chat, không tạo file.)*
-> - **If File Export Requested / Nếu được yêu cầu xuất file**: Format the output according to the requested file format:
->   *(Định dạng kết quả theo định dạng file được yêu cầu:)*
->   - **Markdown (`.md`)**: GitHub alert blocks, status badges (`🟢 PASS`, `⚡ HIGH RISK`), Scenario Summary Metrics, and Scenario tables with clear Execution Steps.
->     *(Khối cảnh báo GitHub, huy hiệu trạng thái, Bảng thống kê kịch bản và bảng chi tiết.)*
->   - **HTML (`.html`)**: Responsive CSS HTML report with scenario coverage & priority KPI cards. **REQUIRED**: Include a sticky Language Switcher (🇻🇳 Tiếng Việt | 🌐 Song ngữ | 🇬🇧 English) and strictly enforce the **HTML Export CSS Mandatory Rule** from `AGENTS.md`. Default mode: `English`.
->     *(Báo cáo HTML CSS. **BẮT BUỘC**: Tuân thủ Quy tắc CSS HTML trong `AGENTS.md`. Ngôn ngữ mặc định: Tiếng Anh.)*
->   - **Excel (`.xlsx`)**: Structured grid table with explicit headers (`Scenario_ID`, `Priority_Level`, `Tags`, `Module`, `Scenario_Title`, `Execution_Steps`, `Type`, `Traceability`).
->     *(Bảng dữ liệu lưới với tiêu đề cột rõ ràng.)*
->   - **CSV (`.csv`)**: RFC-4180 compliant CSV string for import into Jira/TestRail.
->     *(Định dạng CSV chuẩn để nhập vào Jira/TestRail.)*
+> - **If File Export Requested / Nếu được yêu cầu xuất file**: The Agent **MUST strictly enforce Global Rule 03: EXPORT FORMAT RULES** (`03_EXPORT_FORMAT_RULES.md`).
+>   *(Nếu được yêu cầu xuất file, Agent BẮT BUỘC phải tuân thủ nghiêm ngặt Global Rule 03: `03_EXPORT_FORMAT_RULES.md`.)*
+>   - **CRITICAL**: DO NOT truncate, summarize, or sample the output. 100% of the scenarios and 100% of the columns MUST be exported.
+>     *(TUYỆT ĐỐI KHÔNG ĐƯỢC cắt xén hay tóm tắt. Bắt buộc xuất đủ 100% kịch bản và 100% số cột.)*
+>   - **Supported Formats**: Markdown (`.md`), HTML (`.html`), Excel (`.xlsx`), CSV (`.csv`). HTML exports must apply the mandatory CSS from Rule 03.
 
 > [!IMPORTANT]
 > **OUTPUT LANGUAGE SELECTION / LỰA CHỌN NGÔN NGỮ ĐẦU RA**:

@@ -56,16 +56,11 @@ For every Scenario (from S05), generate explicit Test Cases applying these rules
 > **DEFAULT BEHAVIOR / MẶC ĐỊNH KHÔNG XUẤT FILE**:
 > - **Direct Chat Output / Xuất trực tiếp trên Chat**: Display the Detailed Test Cases directly in the chat window (`No File Created`).
 >   *(Mặc định hiển thị Test Case chi tiết trực tiếp trong khung chat, không tạo file.)*
-> - **If File Export Requested / Nếu được yêu cầu xuất file**: Format the output according to the requested file format:
->   *(Định dạng kết quả theo định dạng file được yêu cầu:)*
->   - **Markdown (`.md`)**: GitHub alert blocks, status badges (`🟢 PASS`, `⚡ HIGH RISK`), and Test Case tables.
->     *(Khối cảnh báo GitHub, huy hiệu trạng thái, Bảng chi tiết Test Case.)*
->   - **HTML (`.html`)**: Responsive CSS HTML report with test case KPI summary cards and soft status pills. **REQUIRED**: Include a sticky Language Switcher (🇻🇳 Tiếng Việt | 🌐 Song ngữ | 🇬🇧 English) and strictly enforce the **HTML Export CSS Mandatory Rule** from `AGENTS.md`. Default mode: `English`.
->     *(Báo cáo HTML CSS. **BẮT BUỘC**: Tuân thủ Quy tắc CSS HTML trong `AGENTS.md`. Ngôn ngữ mặc định: Tiếng Anh.)*
->   - **Excel (`.xlsx`)**: Structured grid table with explicit headers (`TC_ID`, `Scenario_ID`, `Priority_Level`, `Technique`, `Title`, `Precondition`, `Gherkin_Steps`, `Interaction_Points`, `Test_Data`, `Expected_Result`).
->     *(Bảng dữ liệu lưới với tiêu đề cột rõ ràng.)*
->   - **CSV (`.csv`)**: RFC-4180 compliant CSV string for import into Jira Xray/TestRail.
->     *(Định dạng CSV chuẩn để nhập vào Jira Xray/TestRail.)*
+> - **If File Export Requested / Nếu được yêu cầu xuất file**: The Agent **MUST strictly enforce Global Rule 03: EXPORT FORMAT RULES** (`03_EXPORT_FORMAT_RULES.md`).
+>   *(Nếu được yêu cầu xuất file, Agent BẮT BUỘC phải tuân thủ nghiêm ngặt Global Rule 03: `03_EXPORT_FORMAT_RULES.md`.)*
+>   - **CRITICAL**: DO NOT truncate, summarize, or sample the output. 100% of the test cases (all 10 columns) MUST be exported in full detail.
+>     *(TUYỆT ĐỐI KHÔNG ĐƯỢC cắt xén hay tóm tắt. Bắt buộc xuất đủ 100% test case với đầy đủ 10 cột dữ liệu chi tiết.)*
+>   - **Supported Formats**: Markdown (`.md`), HTML (`.html`), Excel (`.xlsx`), CSV (`.csv`). HTML exports must apply the mandatory CSS from Rule 03.
 
 > [!IMPORTANT]
 > **OUTPUT LANGUAGE SELECTION / LỰA CHỌN NGÔN NGỮ ĐẦU RA**:

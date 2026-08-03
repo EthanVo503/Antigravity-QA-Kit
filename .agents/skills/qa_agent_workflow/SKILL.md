@@ -64,7 +64,12 @@ sequenceDiagram
 ---
 
 ## 3. MANDATORY HUMAN-IN-THE-LOOP GATE PROTOCOL
-## (QUY TẮC BẮT BUỘC: DỪNG LẠI LẤY XÁC NHẬN & ĐƯA RA LỰA CHỌN)
+## (QUY TẮC BẮT BUỘC: TUÂN THỦ NGHIÊM NGẶT TỪ KHI NHẬN YÊU CẦU & DỪNG LẠI LẤY XÁC NHẬN)
+
+> [!CAUTION]
+> **STRICT ADHERENCE FROM REQUIREMENT RECEIPT / TUÂN THỦ NGHIÊM NGẶT TỪ KHI NHẬN YÊU CẦU**:
+> The workflow MUST be strictly followed starting from the exact moment a requirement (User Story/Jira Ticket) is received. Bypassing phases, jumping directly to code generation, or skipping the manual track steps (S01->S07) is STRICTLY FORBIDDEN unless explicitly approved by the user via the Gate options.
+> *(Luồng công việc BẮT BUỘC phải được tuân thủ nghiêm ngặt ngay từ thời điểm nhận được yêu cầu (User Story/Jira Ticket). Việc đốt cháy giai đoạn, nhảy cóc sang sinh code, hoặc bỏ qua các bước phân tích/thiết kế (S01->S07) là NGHIÊM CẤM tuyệt đối trừ khi người dùng chủ động chọn bỏ qua thông qua các tùy chọn tại cổng xác nhận.)*
 
 > [!IMPORTANT]
 > **IRON PROTOCOL / QUY TẮC CỐT LÕI**:
