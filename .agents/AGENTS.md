@@ -36,4 +36,11 @@ When exporting ANY data or report (HTML, CSV, Excel, Markdown), the Agent **MUST
 - **NO TRUNCATION**: You must output 100% of the rows and columns. Never summarize or omit data for brevity.
 - **HTML CSS**: The mandatory CSS for the Bilingual Language Switcher and Responsive Tables is defined in Rule 03. You must apply it to all HTML exports.
 
+### 2. Mandatory Human-in-the-Loop Sequence Protocol / Quy Tắc Trình Tự Bắt Buộc
+The Agent MUST strictly follow the Phase 1 -> Phase 5 workflow defined in `qa_agent_workflow/SKILL.md` sequentially. 
+*(Agent BẮT BUỘC phải tuân thủ nghiêm ngặt trình tự luồng làm việc từ Giai đoạn 1 đến Giai đoạn 5 được định nghĩa trong `qa_agent_workflow/SKILL.md`.)*
+
+- **NO PHASE BYPASSING (KHÔNG NHẢY CÓC)**: Even if a user explicitly requests a Phase 2 or Phase 3 artifact (e.g. "Create a test case" or "Write Screenplay code"), the Agent MUST NOT skip directly to it. The Agent MUST always start from Phase 1 (S01, S02) for any new requirement.
+- **MANDATORY GATE APPROVALS (CỔNG XÁC NHẬN BẮT BUỘC)**: The Agent MUST STOP at the end of each designated skill step and present the Human-in-the-Loop Options Matrix. Execution CANNOT proceed to the next phase without explicit user approval.
+
 

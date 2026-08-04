@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jira Story - PROD-003</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif;}
+body{background:#F4F5F7;color:#172B4D;}
+.header{background:#0052CC;color:white;padding:18px 35px;font-size:22px;font-weight:600;}
+.container{width:1200px;margin:30px auto;}
+.card{background:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:30px;}
+.issue-key{color:#0052CC;font-weight:600;margin-bottom:10px;}
+.summary{font-size:30px;font-weight:700;margin-bottom:25px;}
+.grid{display:grid;grid-template-columns:250px auto;row-gap:18px;}
+.label{color:#6B778C;font-weight:600;}
+.value{line-height:1.8;}
+.section{margin-top:35px;}
+.section h2{border-bottom:2px solid #DFE1E6;padding-bottom:8px;margin-bottom:15px;color:#172B4D;}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;background:#DEEBFF;color:#0747A6;font-size:13px;margin-right:8px;}
+table{width:100%;border-collapse:collapse;margin-top:15px;}
+table th{background:#F4F5F7;text-align:left;padding:12px;}
+table td{padding:12px;}
+table th,table td{border:1px solid #DFE1E6;}
+.ac{background:#F4F5F7;border-left:5px solid #0052CC;padding:15px;margin-bottom:18px;}
+.flow{background:#FAFBFC;border:1px solid #DFE1E6;padding:18px;border-radius:6px;}
+.flow li{margin-left:20px;padding:5px 0;}
+.code{background:#F4F5F7;padding:10px;border-radius:5px;font-family:Consolas;display:inline-block;}
+.footer{text-align:center;color:#6B778C;margin:40px 0;}
+</style>
+</head>
+<body>
+
+<div class="header">Jira Software Cloud</div>
+<div class="container">
+<div class="card">
+
+<div class="issue-key">Story • PROD-003</div>
+<div class="summary">
+As a Visitor, I want to manage my shopping cart so that I can review, update, and proceed to checkout with selected products.
+</div>
+
+<div class="grid">
+<div class="label">Status</div><div class="value"><span class="badge">To Do</span></div>
+<div class="label">Priority</div><div class="value">High</div>
+<div class="label">Epic</div><div class="value">Order Management</div>
+<div class="label">Reporter</div><div class="value">Business Analyst</div>
+<div class="label">Assignee</div><div class="value">Frontend Team</div>
+<div class="label">Story Points</div><div class="value">8</div>
+</div>
+
+<div class="section">
+<h2>Description</h2>
+<p>
+The system shall provide a shopping cart page where users can view selected products, update quantities, remove items, and see the total price. The cart must persist during the session and allow users to proceed to checkout.
+</p>
+</div>
+
+<div class="section">
+<h2>Business Value</h2>
+<ul class="flow">
+<li>Enable customers to review selected products</li>
+<li>Allow updates before purchase</li>
+<li>Provide clear order summary</li>
+<li>Facilitate checkout process</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>User Flow</h2>
+<ol class="flow">
+<li>User adds products to cart from product listing or detail page.</li>
+<li>User opens <b>Cart</b> page.</li>
+<li>System displays list of selected products with quantity and price.</li>
+<li>User updates quantity or removes product.</li>
+<li>System recalculates total price.</li>
+<li>User clicks <b>Proceed to Checkout</b>.</li>
+<li>System redirects to checkout page.</li>
+</ol>
+</div>
+
+<div class="section">
+<h2>Acceptance Criteria</h2>
+<div class="ac"><b>AC-01 View Cart</b><p>Given user has added products<br>When cart page is opened<br>Then system displays products with details and total price.</p></div>
+<div class="ac"><b>AC-02 Update Quantity</b><p>Given user changes product quantity<br>When update is submitted<br>Then system recalculates total price.</p></div>
+<div class="ac"><b>AC-03 Remove Product</b><p>Given user clicks remove<br>When action is confirmed<br>Then product is removed and total price updated.</p></div>
+<div class="ac"><b>AC-04 Proceed to Checkout</b><p>Given user clicks checkout<br>When action is triggered<br>Then system redirects to checkout page.</p></div>
+</div>
+
+<div class="section">
+<h2>Business Rules</h2>
+<table>
+<tr><th>ID</th><th>Description</th></tr>
+<tr><td>BR-01</td><td>Cart must persist during user session.</td></tr>
+<tr><td>BR-02</td><td>Quantity must be numeric and >0.</td></tr>
+<tr><td>BR-03</td><td>Total price must update immediately after changes.</td></tr>
+<tr><td>BR-04</td><td>Cart must support multiple products.</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Validation Rules</h2>
+<table>
+<tr><th>Field</th><th>Required</th><th>Validation</th></tr>
+<tr><td>Quantity</td><td>Yes</td><td>Numeric, >0</td></tr>
+<tr><td>Product ID</td><td>Yes</td><td>Unique identifier</td></tr>
+<tr><td>Total Price</td><td>Yes</td><td>Calculated correctly</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Out of Scope</h2>
+<ul class="flow">
+<li>Wishlist functionality</li>
+<li>Saved carts across multiple sessions</li>
+<li>Discount codes or promotions</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Definition of Done</h2>
+<ul class="flow">
+<li>Development completed.</li>
+<li>Acceptance Criteria passed.</li>
+<li>Unit Test passed.</li>
+<li>Integration Test passed.</li>
+<li>QA Verification completed.</li>
+<li>Product Owner approved.</li>
+</ul>
+</div>
+
+</div>
+<div class="footer">Generated Jira Requirement Mockup</div>
+</div>
+</body>
+</html>

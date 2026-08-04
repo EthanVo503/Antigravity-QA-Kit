@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jira Story - PROD-001</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif;}
+body{background:#F4F5F7;color:#172B4D;}
+.header{background:#0052CC;color:white;padding:18px 35px;font-size:22px;font-weight:600;}
+.container{width:1200px;margin:30px auto;}
+.card{background:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:30px;}
+.issue-key{color:#0052CC;font-weight:600;margin-bottom:10px;}
+.summary{font-size:30px;font-weight:700;margin-bottom:25px;}
+.grid{display:grid;grid-template-columns:250px auto;row-gap:18px;}
+.label{color:#6B778C;font-weight:600;}
+.value{line-height:1.8;}
+.section{margin-top:35px;}
+.section h2{border-bottom:2px solid #DFE1E6;padding-bottom:8px;margin-bottom:15px;color:#172B4D;}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;background:#DEEBFF;color:#0747A6;font-size:13px;margin-right:8px;}
+table{width:100%;border-collapse:collapse;margin-top:15px;}
+table th{background:#F4F5F7;text-align:left;padding:12px;}
+table td{padding:12px;}
+table th,table td{border:1px solid #DFE1E6;}
+.ac{background:#F4F5F7;border-left:5px solid #0052CC;padding:15px;margin-bottom:18px;}
+.flow{background:#FAFBFC;border:1px solid #DFE1E6;padding:18px;border-radius:6px;}
+.flow li{margin-left:20px;padding:5px 0;}
+.code{background:#F4F5F7;padding:10px;border-radius:5px;font-family:Consolas;display:inline-block;}
+.footer{text-align:center;color:#6B778C;margin:40px 0;}
+</style>
+</head>
+<body>
+
+<div class="header">Jira Software Cloud</div>
+<div class="container">
+<div class="card">
+
+<div class="issue-key">Story • PROD-001</div>
+<div class="summary">
+As a Visitor, I want to view all products with essential information so that I can browse and add items to my cart.
+</div>
+
+<div class="grid">
+<div class="label">Status</div><div class="value"><span class="badge">To Do</span></div>
+<div class="label">Priority</div><div class="value">High</div>
+<div class="label">Epic</div><div class="value">Product Catalog</div>
+<div class="label">Reporter</div><div class="value">Business Analyst</div>
+<div class="label">Assignee</div><div class="value">Frontend Team</div>
+<div class="label">Story Points</div><div class="value">5</div>
+</div>
+
+<div class="section">
+<h2>Description</h2>
+<p>
+The system shall display a product listing page showing all available products with basic details (image, name, price, and actions). The page must support pagination and responsive design.
+</p>
+</div>
+
+<div class="section">
+<h2>Business Value</h2>
+<ul class="flow">
+<li>Enable customers to discover products</li>
+<li>Allow quick add-to-cart actions</li>
+<li>Improve browsing experience</li>
+<li>Increase conversion rate</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>User Flow</h2>
+<ol class="flow">
+<li>User opens <b>All Products</b> page.</li>
+<li>System displays product cards (image, name, price, actions).</li>
+<li>User clicks <b>Add to Cart</b> → product added to cart.</li>
+<li>User clicks <b>View Product</b> → navigates to product detail page.</li>
+<li>User navigates pagination to see more products.</li>
+</ol>
+</div>
+
+<div class="section">
+<h2>Acceptance Criteria</h2>
+<div class="ac"><b>AC-01 Product Display</b><p>Given user is on All Products page<br>When page loads<br>Then system shall display product cards with image, name, price, and actions.</p></div>
+<div class="ac"><b>AC-02 Add to Cart</b><p>Given user clicks Add to Cart<br>When product is added<br>Then cart count updates and confirmation message appears.</p></div>
+<div class="ac"><b>AC-03 View Product</b><p>Given user clicks View Product<br>When action is triggered<br>Then system redirects to product detail page.</p></div>
+<div class="ac"><b>AC-04 Pagination</b><p>Given more than 12 products exist<br>When user navigates pages<br>Then system displays next set of products.</p></div>
+</div>
+
+<div class="section">
+<h2>Business Rules</h2>
+<table>
+<tr><th>ID</th><th>Description</th></tr>
+<tr><td>BR-01</td><td>Each product must have a unique ID.</td></tr>
+<tr><td>BR-02</td><td>Price must be displayed in local currency.</td></tr>
+<tr><td>BR-03</td><td>Pagination default is 12 products per page.</td></tr>
+<tr><td>BR-04</td><td>Add to Cart must update cart session immediately.</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Validation Rules</h2>
+<table>
+<tr><th>Field</th><th>Required</th><th>Validation</th></tr>
+<tr><td>Product Name</td><td>Yes</td><td>2–100 characters</td></tr>
+<tr><td>Price</td><td>Yes</td><td>Numeric, >0</td></tr>
+<tr><td>Image</td><td>Yes</td><td>Valid image format (jpg/png)</td></tr>
+<tr><td>Product ID</td><td>Yes</td><td>Unique identifier</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Out of Scope</h2>
+<ul class="flow">
+<li>Wishlist functionality</li>
+<li>Advanced filters (brand, rating)</li>
+<li>Product comparison</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Definition of Done</h2>
+<ul class="flow">
+<li>Development completed.</li>
+<li>Acceptance Criteria passed.</li>
+<li>Unit Test passed.</li>
+<li>Integration Test passed.</li>
+<li>QA Verification completed.</li>
+<li>Product Owner approved.</li>
+</ul>
+</div>
+
+</div>
+<div class="footer">Generated Jira Requirement Mockup</div>
+</div>
+</body>
+</html>
