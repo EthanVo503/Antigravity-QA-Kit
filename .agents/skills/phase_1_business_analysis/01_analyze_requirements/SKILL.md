@@ -13,6 +13,7 @@ You are an Expert Software Test Architect and Security Advocate. Your task is to
 ---
 
 ## INPUT / DỮ LIỆU ĐẦU VÀO
+- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md` and create or update the S01 Requirement Register in the active session.
 - Raw text, Markdown file, User Story, or PRD.
   *(Đoạn văn bản thô, file Markdown, User Story, hoặc PRD.)*
 - Architecture and Anti-Hallucination rules in `.agents/rules/`.
@@ -85,13 +86,13 @@ You are an Expert Software Test Architect and Security Advocate. Your task is to
 - **Option A (Manual Testing Track - Phase 1 & 2 Only) / (Luồng Kiểm thử Thủ công)**:
   - **Description / Mô tả**: Select the Manual Testing track. The system will execute Phase 1 and Phase 2 to create the test suite and synthetic test data, then complete without writing automation code.
     *(Chọn luồng Kiểm thử Thủ công. Hệ thống sẽ thực hiện Phase 1 và Phase 2 để tạo bộ kịch bản và dữ liệu giả lập, sau đó hoàn tất mà không viết code tự động hóa.)*
-  - **Next Steps / Các bước tiếp theo**: Agent records the Manual track -> Triggers **[Skill S02 Requirement Review](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/02_requirement_review/SKILL.md)** to review gaps and BA questions.
+  - **Next Steps / Các bước tiếp theo**: Agent records the Manual track -> triggers S02 (`../02_requirement_review/SKILL.md`) after this gate.
     *(Agent ghi nhận luồng Manual -> Kích hoạt Skill S02 để rà soát điểm thiếu sót.)*
 
-- **Option B (Automation Testing Track - Recommended) / (Luồng Kiểm thử Tự động - Khuyên dùng)**:
-  - **Description / Mô tả**: Select the end-to-end Automation Testing track. The system will execute from Phase 1 to Phase 5 (Analysis -> Test Plan -> BDD Design -> Screenplay Java Generation -> CI/CD -> Self-healing).
+- **Option B (Automation-ready Planning Track) / (Luồng Chuẩn bị Tự động hóa)**:
+  - **Description / Mô tả**: Select the S01--S07 planning and test-design track. It ends with a Phase 3 hand-off package; executable Phase 3--5 skills are not installed.
     *(Chọn luồng Kiểm thử Tự động trọn gói. Hệ thống sẽ thực hiện từ Phase 1 đến Phase 5.)*
-  - **Next Steps / Các bước tiếp theo**: Agent sets Automation mode -> Transitions to **[Skill S02 Requirement Review](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/02_requirement_review/SKILL.md)** and prepares infrastructure for Phase 3.
+  - **Next Steps / Các bước tiếp theo**: Agent sets Automation-ready Planning mode -> transitions to S02 (`../02_requirement_review/SKILL.md`) after this gate.
     *(Agent thiết lập chế độ Automation -> Chuyển sang Skill S02 và chuẩn bị cho Phase 3.)*
 
 - **Option C (Custom / Clarification Scope) / (Tùy chỉnh / Làm rõ Yêu cầu)**:
@@ -115,6 +116,9 @@ Provide the analysis in the following strict structure. Be concise and professio
 
 ### 1. Core Business Flows / Luồng Nghiệp Vụ Cốt Lõi
 *(List the main happy paths and primary user journeys.)*
+
+### 1a. Requirement Register
+*(Assign stable `REQ-*` / `NFR-*` IDs. Record source and status as `confirmed`, `assumption`, `open`, or `untestable`; do not invent IDs or facts.)*
 *(Danh sách các luồng Happy Path và hành trình người dùng chính.)*
 
 ### 2. Implicit Requirements / Yêu Cầu Ngầm Định
@@ -144,7 +148,7 @@ Please review the analysis above and select your preferred execution track, opti
 
 1. **Select Action / Execution Track (Chọn Hành Động / Luồng Thực Thi)**:
    - [ ] **Option A**: Manual Testing Track (Execute Phase 1 & Phase 2 only - Stop after S07 Test Data).
-   - [ ] **Option B (Recommended)**: Automation Testing Track (Execute Full Pipeline: Phase 1 to Phase 5).
+   - [ ] **Option B**: Automation-ready Planning Track (Execute S01--S07 and deliver a Phase 3 hand-off package).
    - [ ] **Option C**: Provide answers to Section 5 (Missing Information) to refine analysis.
    - [ ] **Option STOP**: Pause & stop workflow at this step (Save progress & exit).
 

@@ -9,6 +9,7 @@ This document specifies mandatory rules and skills for AI Agents operating withi
   - `01_MENTORING_AND_QUALITY_CHECK.md`: Mentoring Rules, Quality Check & Phase 3 AI Integration / *(Quy tắc Mentoring, Quality Check & Tích hợp AI Phase 3)*.
   - `02_QA_FRAMEWORK_PROJECT_RULES.md`: 6 Technical Core Rules for QA Framework / *(6 Quy tắc kỹ thuật nền tảng cho QA Framework)*.
   - `03_EXPORT_FORMAT_RULES.md`: Absolute No-Truncation & Format Rules / *(Quy tắc chống cắt xén dữ liệu & Định dạng xuất file)*.
+  - `04_SKILL_WORKFLOW_CONTRACT.md`: Shared gate, artifact, export, and hand-off contract for all QA skills.
   - `iron_rules.md`: Comprehensive Iron Rules summary & System Diagram / *(Tổng hợp Nguyên tắc thép & Sơ đồ hệ thống)*.
 - `.agents/skills/`:
   - `phase_1_business_analysis/`:
@@ -42,5 +43,6 @@ The Agent MUST strictly follow the Phase 1 -> Phase 5 workflow defined in `qa_ag
 
 - **NO PHASE BYPASSING (KHÔNG NHẢY CÓC)**: Even if a user explicitly requests a Phase 2 or Phase 3 artifact (e.g. "Create a test case" or "Write Screenplay code"), the Agent MUST NOT skip directly to it. The Agent MUST always start from Phase 1 (S01, S02) for any new requirement.
 - **MANDATORY GATE APPROVALS (CỔNG XÁC NHẬN BẮT BUỘC)**: The Agent MUST STOP at the end of each designated skill step and present the Human-in-the-Loop Options Matrix. Execution CANNOT proceed to the next phase without explicit user approval.
+- **SHARED ARTIFACT CONTRACT**: Read and apply `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md` before executing a QA skill.
 
 

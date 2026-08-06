@@ -13,11 +13,12 @@ You are a QA Architect. Your task is to identify high-level Test Scenarios from 
 ---
 
 ## INPUT / DỮ LIỆU ĐẦU VÀO
-1. The Test Design Master Overview & ISTQB Technique Matrix from **[Skill S04](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/04_test_design_overview/SKILL.md)**.
+- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md`; require the S01 Requirement Register and S04 Design Map before claiming coverage.
+1. The Test Design Master Overview & ISTQB Technique Matrix from S04 (`../04_test_design_overview/SKILL.md`).
    *(Bản Tổng quan Thiết kế & Ma trận Kỹ thuật ISTQB từ Skill S04.)*
-2. The final Test Plan & Strategy from **[Skill S03](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/03_test_planning/SKILL.md)**.
+2. The final Test Plan & Strategy from S03 (`../03_test_planning/SKILL.md`).
    *(Bản Kế hoạch & Chiến lược Kiểm thử cuối cùng từ Skill S03.)*
-3. The analyzed Requirement & Review artifacts from **[Skill S01](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/01_analyze_requirements/SKILL.md)** and **[Skill S02](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/02_requirement_review/SKILL.md)**.
+3. The analyzed Requirement & Review artifacts from S01 (`../../phase_1_business_analysis/01_analyze_requirements/SKILL.md`) and S02 (`../../phase_1_business_analysis/02_requirement_review/SKILL.md`).
    *(Tài liệu Yêu cầu chi tiết và Báo cáo Rà soát từ Skill S01 và S02.)*
 
 ---
@@ -27,7 +28,7 @@ You are a QA Architect. Your task is to identify high-level Test Scenarios from 
 1. **100% Requirement Coverage Guarantee / Đảm Bảo Bao Phủ 100% Yêu Cầu**:
    - Identify every requirement ID (`REQ-AUTH-01`, `REQ-PAY-02`, `NFR-SEC-01`) from S01/S02/S03/S04.
      *(Nhận diện mọi ID yêu cầu từ S01 đến S04.)*
-   - Ensure every requirement is mapped to at least 1 primary Test Scenario. Absolutely ZERO requirements are left uncovered.
+   - Map every `confirmed` requirement to at least one primary Test Scenario. Report `open`, `assumption`, and `untestable` requirements separately; do not claim 100% coverage while any remain unresolved.
      *(Đảm bảo 100% các yêu cầu đều có ít nhất 1 kịch bản kiểm thử tương ứng, tuyệt đối không bỏ sót bất kỳ điểm nghiệp vụ hay NFRs nào.)*
 2. **Total Scenario Metrics & Breakdown / Thống Kê Số Lượng Kịch Bản**:
    - Calculate and state the total count of test scenarios (`Total Scenarios: N`).
@@ -92,7 +93,7 @@ You are a QA Architect. Your task is to identify high-level Test Scenarios from 
 ## (CỔNG XÁC NHẬN BẮT BUỘC & CÁC PHƯƠNG ÁN LỰA CHỌN)
 
 > [!IMPORTANT]
-> **GATE ACTION**: Upon generating the Test Scenarios S05, the Agent MUST STOP and present execution strategy options with detailed descriptions and next steps. DO NOT proceed to **[S06 Test Case Specification](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/06_test_case/SKILL.md)** until an option is explicitly selected.
+> **GATE ACTION**: Upon generating the Test Scenarios S05, the Agent MUST STOP and present execution strategy options with detailed descriptions and next steps. Do not proceed to S06 (`../06_test_case/SKILL.md`) until an option is explicitly selected.
 > *(Sau khi tạo Kịch bản Kiểm thử S05, Agent BẮT BUỘC PHẢI DỪNG LẠI và hiển thị các phương án chiến lược. TUYỆT ĐỐI KHÔNG thực hiện tiếp sang S06 nếu chưa chọn phương án.)*
 
 ### Strategy Options Matrix / Ma Trận Lựa Chọn Chiến Lược:
@@ -100,7 +101,7 @@ You are a QA Architect. Your task is to identify high-level Test Scenarios from 
 - **Option A (Approved Scenario Suite & Steps - Recommended) / (Chấp Thuận Bộ Kịch Bản - Khuyên Dùng)**:
   - **Description / Mô tả**: Approve the high-level test scenarios suite (100% coverage), scenario count, priority ranking (P1-P4), and business execution steps.
     *(Chấp thuận bộ kịch bản kiểm thử cấp cao (Bao phủ 100% yêu cầu), thống kê số lượng, phân cấp ưu tiên và các bước thực hiện.)*
-  - **Next Steps / Các bước tiếp theo**: Agent saves the scenario list -> Triggers **[Skill S06 Detailed BDD Test Case Specification](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/06_test_case/SKILL.md)** to specialize them into BDD Gherkin syntax.
+  - **Next Steps / Các bước tiếp theo**: Agent retains the scenario list in the session -> continues with S06 (`../06_test_case/SKILL.md`) after approval.
     *(Agent lưu danh sách kịch bản -> Kích hoạt Skill S06 để chuyên biệt hóa thành cú pháp BDD Gherkin.)*
 
 - **Option B (Expand Negative & Edge Cases) / (Mở Rộng Kịch Bản Ngoại Lệ)**:

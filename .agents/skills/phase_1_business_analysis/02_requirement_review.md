@@ -6,7 +6,7 @@ description: Skill S02 for reviewing requirements against INVEST principles, fin
 # SKILL S02: REQUIREMENT REVIEW & GAP ANALYSIS
 # (SKILL S02: RÀ SOÁT YÊU CẦU & PHÂN TÍCH LỖ HỔNG)
 
-See full detailed instructions at: **[02_requirement_review/SKILL.md](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/02_requirement_review/SKILL.md)**
+Authoritative instructions: [`02_requirement_review/SKILL.md`](02_requirement_review/SKILL.md).
 
 ## Summary / Tóm tắt:
 This skill acts as a **Senior Agile QA Lead**, performing a critical "Shift-Left" quality check by reviewing the analyzed requirements against INVEST principles (Independent, Negotiable, Valuable, Estimable, Small, Testable). It identifies missing logic, gaps, contradiction in business rules, and formulates clarification questions for Product Owners. It pauses at an approval gate to propose progression options (Option A, B, C, STOP).

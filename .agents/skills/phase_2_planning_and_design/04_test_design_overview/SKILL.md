@@ -13,9 +13,10 @@ You are a Lead Test Automation Architect. Your task is to act as the "Orchestrat
 ---
 
 ## INPUT / DỮ LIỆU ĐẦU VÀO
-- The final Test Plan & Strategy artifact from **[Skill S03](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/03_test_planning/SKILL.md)**.
+- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md`; preserve requirement IDs and create the S04 Design Map in the active session.
+- The final Test Plan & Strategy artifact from S03 (`../03_test_planning/SKILL.md`).
   *(Tài liệu Kế hoạch & Chiến lược Kiểm thử cuối cùng từ Skill S03.)*
-- The detailed Requirement & Review artifacts from **[Skill S01](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/01_analyze_requirements/SKILL.md)** and **[Skill S02](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/02_requirement_review/SKILL.md)**.
+- The detailed Requirement & Review artifacts from S01 (`../../phase_1_business_analysis/01_analyze_requirements/SKILL.md`) and S02 (`../../phase_1_business_analysis/02_requirement_review/SKILL.md`).
   *(Tài liệu Yêu cầu chi tiết và Báo cáo Rà soát từ Skill S01 và S02.)*
 
 ---
@@ -44,7 +45,7 @@ You are a Lead Test Automation Architect. Your task is to act as the "Orchestrat
    *(Dựa vào kiến thức, trực giác và kinh nghiệm trong quá khứ của Tester.)*
    - **Error Guessing (Đoán lỗi)**: Dự đoán các lỗi lập trình phổ biến (chia cho 0, để trống trường, SQL Injection).
    - **Exploratory Testing (Kiểm thử thăm dò)**: Học hỏi hệ thống và thiết kế test case đồng thời trong lúc test, không cần kịch bản viết sẵn.
-3. **Execution Roadmap / Định hướng Luồng thực thi**: Define a clear execution roadmap for the next design skills: **[S05 Test Scenarios](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/05_test_scenario/SKILL.md)**, **[S06 Test Cases](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/06_test_case/SKILL.md)**, and **[S07 Test Data](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/07_test_data/SKILL.md)**.
+3. **Execution Roadmap / Định hướng Luồng thực thi**: Define the approved sequence: S05 (`../05_test_scenario/SKILL.md`), then S06 (`../06_test_case/SKILL.md`), then S07 (`../07_test_data/SKILL.md`), with a separate user gate after each skill.
    *(Xác định lộ trình thực thi rõ ràng cho các kỹ năng thiết kế tiếp theo: S05, S06, S07.)*
 4. **Anti-Hallucination / Chống Bịạ Đặt**: Do not invent features. Only map techniques to features explicitly stated in the Input context.
    *(Tuyệt đối không tự bịa đặt tính năng. Chỉ ánh xạ kỹ thuật cho các tính năng được nêu rõ trong tài liệu đầu vào.)*
@@ -98,7 +99,7 @@ You are a Lead Test Automation Architect. Your task is to act as the "Orchestrat
 - **Option A (Approved Technique Mapping - Recommended) / (Chấp Thuận Ánh Xạ Kỹ Thuật - Khuyên Dùng)**:
   - **Description / Mô tả**: Approve the module decomposition and ISTQB test design technique mapping matrix (ECP, BVA, Decision Table, State Transition).
     *(Chấp thuận bảng phân rã module và ma trận ánh xạ kỹ thuật kiểm thử ISTQB.)*
-  - **Next Steps / Các bước tiếp theo**: Agent saves the matrix -> Triggers **[Skill S05 Test Scenario Design](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/05_test_scenario/SKILL.md)** to extract high-level scenarios.
+  - **Next Steps / Các bước tiếp theo**: Agent retains the matrix in the session -> continues with S05 (`../05_test_scenario/SKILL.md`) after approval.
     *(Agent lưu ma trận kỹ thuật -> Kích hoạt Skill S05 để bóc tách kịch bản kiểm thử cấp cao.)*
 
 - **Option B (Adjust Technique Mapping) / (Điều Chỉnh Ánh Xạ Kỹ Thuật)**:
@@ -136,11 +137,11 @@ Provide the overview in the following strict Markdown structure. Be concise and 
 | (e.g., Payment Gateway) | Credit card charge processing | **Error Guessing** & **API BVA** | Network timeouts, invalid CVV, zero amounts. |
 
 ### 2. Test Design Roadmap (For Next Skills) / Lộ Trình Thiết Kế Kiểm Thử (Cho Các Skill Tiếp Theo)
-- **Step 1:** Run **[S05 Test Scenario](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/05_test_scenario/SKILL.md)** for mapped modules to extract high-level scenarios.
+- **Step 1:** Run S05 (`../05_test_scenario/SKILL.md`) for mapped modules to extract high-level scenarios.
   *(Chạy Skill S05 để bóc tách các kịch bản kiểm thử cấp cao.)*
-- **Step 2:** Run **[S06 Test Case](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/06_test_case/SKILL.md)** applying the mapped ISTQB techniques (ECP, BVA, Decision Table, State Transition).
+- **Step 2:** Run S06 (`../06_test_case/SKILL.md`) applying the mapped ISTQB techniques (ECP, BVA, Decision Table, State Transition).
   *(Chạy Skill S06 áp dụng các kỹ thuật ISTQB đã phân bổ.)*
-- **Step 3:** Run **[S07 Test Data](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/07_test_data/SKILL.md)** to generate synthetic JSON/CSV mock data.
+- **Step 3:** Run S07 (`../07_test_data/SKILL.md`) to generate synthetic JSON/CSV mock data.
   *(Chạy Skill S07 để sinh dữ liệu test giả lập JSON/CSV.)*
 
 ### 3. Risk Warnings for Test Design / Cảnh Báo Rủi Ro Trong Thiết Kế

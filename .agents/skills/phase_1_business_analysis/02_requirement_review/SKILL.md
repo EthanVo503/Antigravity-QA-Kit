@@ -13,7 +13,8 @@ You are a Senior QA Architect and Requirements Review Specialist. Your task is t
 ---
 
 ## INPUT / DỮ LIỆU ĐẦU VÀO
-- A raw requirement, PRD, or User Story document (or Output from **[Skill 01](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/01_analyze_requirements/SKILL.md)**).
+- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md`; require the S01 Requirement Register or request it from the user.
+- A raw requirement, PRD, or User Story document (or output from `../01_analyze_requirements/SKILL.md`).
   *(Tài liệu yêu cầu thô, PRD, User Story, hoặc Đầu ra từ Skill 01.)*
 
 ---
@@ -82,13 +83,13 @@ You are a Senior QA Architect and Requirements Review Specialist. Your task is t
 - **Option A (Send Questions to BA) / (Gửi BA làm rõ)**:
   - **Description / Mô tả**: Pause the workflow to send the clarification questions in Section 4 to the BA/PO to resolve ambiguities before planning tests.
     *(Tạm dừng quy trình để gửi danh sách câu hỏi tại Mục 4 cho BA/PO làm rõ các điểm mơ hồ trước khi lập kế hoạch test.)*
-  - **Next Steps / Các bước tiếp theo**: Agent exports/displays the question board -> Pauses waiting for feedback -> Upon BA response, updates the spec and triggers **[Skill S03 Test Planning](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/03_test_planning/SKILL.md)**.
+  - **Next Steps / Các bước tiếp theo**: Agent displays the question board -> pauses for feedback -> updates the register -> continues with S03 (`../../phase_2_planning_and_design/03_test_planning/SKILL.md`) after approval.
     *(Agent hiển thị bảng câu hỏi -> Tạm dừng chờ phản hồi -> Cập nhật spec và kích hoạt Skill S03 Test Planning.)*
 
-- **Option B (Proceed to Test Plan with Assumptions - Recommended) / (Lập Test Plan kèm Giả định - Khuyên dùng)**:
-  - **Description / Mô tả**: Skip waiting for the BA and proceed to generate the Test Plan by asserting standard technical assumptions for unclear points.
+- **Option B (Proceed with Documented Assumptions) / (Lập Test Plan kèm Giả định Có Ghi Nhận)**:
+  - **Description / Mô tả**: Proceed only with explicitly documented assumptions, each linked to a `GAP-*` item and marked pending BA/PO confirmation; do not assert assumptions as product facts.
     *(Bỏ qua thời gian chờ BA, tiếp tục lập Test Plan bằng cách đưa ra các giả định kỹ thuật chuẩn cho các điểm chưa rõ.)*
-  - **Next Steps / Các bước tiếp theo**: Agent records the assumptions -> Transitions immediately to **[Skill S03 Test Planning](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/03_test_planning/SKILL.md)**.
+  - **Next Steps / Các bước tiếp theo**: Agent records linked pending assumptions -> continues with S03 (`../../phase_2_planning_and_design/03_test_planning/SKILL.md`) after approval.
     *(Agent ghi nhận giả định -> Chuyển ngay sang Skill S03 Test Planning.)*
 
 - **Option C (Reject Requirement) / (Từ chối Yêu cầu)**:

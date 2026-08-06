@@ -6,7 +6,7 @@ description: Skill S04 for Test Design Master Overview & Orchestration, mapping 
 # SKILL S04: TEST DESIGN MASTER OVERVIEW & ORCHESTRATION
 # (SKILL S04: TỔNG QUAN & ĐIỀU PHỐI THIẾT KẾ KIỂM THỬ MASTERS)
 
-See full detailed instructions at: **[04_test_design_overview/SKILL.md](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/04_test_design_overview/SKILL.md)**
+Authoritative instructions: [`04_test_design_overview/SKILL.md`](04_test_design_overview/SKILL.md).
 
 ## Summary / Tóm tắt:
 This skill acts as a **Lead Test Automation Architect** (Orchestrator). It does not write test cases directly, but decomposes the Test Plan into testable sub-modules and maps them strictly to ISTQB Test Design Techniques (ECP, BVA, Decision Table, State Transition). It sets the design roadmap for skills S05, S06, S07, and halts for user approval regarding the technique mapping strategy.

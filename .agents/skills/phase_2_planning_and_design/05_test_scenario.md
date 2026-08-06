@@ -6,7 +6,7 @@ description: Skill S05 for High-Level Test Scenario Design, calculating total sc
 # SKILL S05: TEST SCENARIO DESIGN
 # (SKILL S05: THIẾT KẾ KỊCH BẢN KIỂM THỬ CẤP CAO)
 
-See full detailed instructions at: **[05_test_scenario/SKILL.md](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/05_test_scenario/SKILL.md)**
+Authoritative instructions: [`05_test_scenario/SKILL.md`](05_test_scenario/SKILL.md).
 
 ## Summary / Tóm tắt:
 This skill acts as a **QA Architect** to identify high-level Test Scenarios ensuring 100% requirements coverage. It outputs concrete scenario metrics (Total counts, P1-P4 priorities, Path types) and defines high-level execution steps in pure business language. It stops for an approval gate to allow for scenario suite adjustments, negative path expansions, or immediate workflow exit.

@@ -13,9 +13,10 @@ You are a Lead QA Architect and Test Manager. Your objective is to define a high
 ---
 
 ## INPUT / DỮ LIỆU ĐẦU VÀO
+- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md`; require the S01 Requirement Register and S02 Review Register before planning.
 1. The Finalized Requirement / User Story.
    *(Tài liệu Yêu cầu / User Story đã chốt.)*
-2. The analyzed requirement outputs from **[Skill S01](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/01_analyze_requirements/SKILL.md)** (Analysis) and **[Skill S02](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/02_requirement_review/SKILL.md)** (Review & Clarifications).
+2. The analyzed requirement outputs from S01 (`../../phase_1_business_analysis/01_analyze_requirements/SKILL.md`) and S02 (`../../phase_1_business_analysis/02_requirement_review/SKILL.md`).
    *(Kết quả phân tích yêu cầu từ Skill S01 và báo cáo rà soát/làm rõ từ Skill S02.)*
 
 ---
@@ -92,20 +93,20 @@ You are a Lead QA Architect and Test Manager. Your objective is to define a high
 - **Option A1 (API-First & Screenplay Pattern Automation - Recommended) / (Ưu tiên API & Screenplay - Khuyên dùng)**:
   - **Description / Mô tả**: Optimize speed and stability by prioritizing API integration tests combined with Screenplay Pattern UI automation (Java + Playwright).
     *(Tối ưu tốc độ và độ ổn định bằng cách ưu tiên test API tích hợp kết hợp với test UI qua Screenplay Pattern (Java + Playwright).)*
-  - **Next Steps / Các bước tiếp theo**: Agent records API-First strategy -> Triggers **[Skill S04 Test Design Master Overview](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/04_test_design_overview/SKILL.md)** to divide sub-modules and prepare Screenplay code generation for Phase 3.
+  - **Next Steps / Các bước tiếp theo**: Agent records the strategy -> continues with S04 (`../04_test_design_overview/SKILL.md`) after approval.
     *(Agent ghi nhận chiến lược API-First -> Kích hoạt Skill S04 để phân chia sub-module và chuẩn bị sinh code Screenplay ở Phase 3.)*
 
 - **Option A2 (UI-Heavy End-to-End Automation Focus) / (Tập trung Tự động hóa Giao diện E2E)**:
   - **Description / Mô tả**: Focus heavily on End-to-End User Interface workflows via Playwright Java.
     *(Tập trung chủ yếu vào các luồng kiểm thử giao diện người dùng E2E thông qua Playwright Java.)*
-  - **Next Steps / Các bước tiếp theo**: Agent adjusts the Test Pyramid ratio toward E2E UI -> Transitions to **[Skill S04 Test Design Overview](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/04_test_design_overview/SKILL.md)**.
+  - **Next Steps / Các bước tiếp theo**: Agent adjusts the Test Pyramid ratio -> continues with S04 (`../04_test_design_overview/SKILL.md`) after approval.
     *(Agent điều chỉnh tỷ lệ Test Pyramid nghiêng về E2E UI -> Chuyển tiếp sang Skill S04.)*
 
 #### 📋 MANUAL TESTING TRACK OPTIONS (CÁC LỰA CHỌN KIỂM THỬ THỦ CÔNG):
 - **Option M1 (Comprehensive Manual Test Suite) / (Bộ Kịch Bản Kiểm Thử Thủ Công Toàn Diện)**:
   - **Description / Mô tả**: Set up a comprehensive Manual Test Plan (covering Happy Path, Negative Path, Edge Cases, NFRs) for manual execution by QA teams.
     *(Thiết lập Kế hoạch Kiểm thử Thủ công toàn diện (Bao phủ Happy Path, Negative Path, Edge Cases, NFRs) cho đội ngũ QA thực thi.)*
-  - **Next Steps / Các bước tiếp theo**: Agent records Manual mode -> Transitions to **[Skill S04 Test Design Overview](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/04_test_design_overview/SKILL.md)** to design scenarios and data up to S07, then stops workflow.
+  - **Next Steps / Các bước tiếp theo**: Agent records Manual mode -> continues with S04 (`../04_test_design_overview/SKILL.md`) through the approved S07 boundary.
     *(Agent ghi nhận chế độ Manual -> Chuyển sang Skill S04 để thiết kế kịch bản và dữ liệu test cho đến S07 rồi dừng quy trình.)*
 
 - **Option M2 (Manual Smoke Test & Critical Path Only) / (Chỉ Kiểm Thử Khói & Luồng Chính Thủ Công)**:

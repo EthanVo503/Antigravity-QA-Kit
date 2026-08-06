@@ -1,12 +1,12 @@
 ---
 name: qa_agent_workflow
-description: Interactive human-in-the-loop workflow for dual-track QA engineering (Manual Track: Phase 1 & 2 vs Automation Track: Phase 1 to 5) with step-by-step user approvals, decision options, optional multi-format file exports (Markdown, HTML, Excel, CSV), output language selection (VI/EN/Bilingual), and post-completion workspace cleanup.
+description: Interactive human-in-the-loop QA workflow for manual and automation-ready planning through S01--S07, with one approval gate per skill, traceable session artifacts, optional exports, and a clearly separated future automation hand-off.
 ---
 
 # HUMAN-IN-THE-LOOP QA WORKFLOW (MANUAL & AUTOMATION TRACKS)
 # (QUY TRÌNH KIỂM THỬ THỦ CÔNG & TỰ ĐỘNG CÓ XÁC NHẬN TỪNG BƯỚC)
 
-This document defines the end-to-end collaborative workflow between the **Test Architect / User** and the **AI Agent (Antigravity)** supporting both **Manual Testing** (Phase 1 & 2) and **Automation Testing** (Phase 1 to 5).
+This document defines the implemented collaborative workflow between the **Test Architect /User** and the **AI Agent (Antigravity)** through S01--S07. Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md` before starting.
 *(Tài liệu này định nghĩa luồng công việc hợp tác toàn diện hỗ trợ cả luồng **Kiểm thử Thủ công** (Giai đoạn 1 & 2) và **Kiểm thử Tự động** (Giai đoạn 1 đến 5).)*
 
 ---
@@ -21,28 +21,15 @@ sequenceDiagram
     participant CI as CI/CD Pipeline
 
     Note over Architect, CI: Phase 1 & 2: Requirements, Planning & Design (Giai đoạn 1 & 2)
-    Architect->>Agent: 1. Provide User Story & Select Execution Track (Manual vs Automation)
-    Agent-->>Architect: 2. Execute Phase 1 (S01, S02) & Phase 2 Design (S03 to S07)
+    Architect->>Agent: 1. Provide User Story
+    Agent-->>Architect: 2. Execute one approved skill at a time (S01 -> S07)
 
     alt Manual Testing Track (Luồng Kiểm thử Thủ công - Phase 1 & 2 Only)
         Agent-->>Architect: 3. Deliver Complete Manual Test Suite (Scenarios, Test Cases, Synthetic Data)
         Note over Architect, Agent: Process Completed for Manual QA Execution (Kết thúc quy trình thủ công)
-    else Automation Testing Track (Luồng Kiểm thử Tự động - Phase 1 to 5 Full End-to-End)
-        Note over Architect, CI: Phase 3: Specification-Driven Development - SDD (Phát triển Code)
-        Architect->>Agent: 4. Request Screenplay Code Generation (Tasks, Locators)
-        Agent-->>Architect: 5. Propose Code Options & Folder Layout
-        Architect->>Repo: 6. Confirm (Approve) & Run Local Verification
-
-        Note over Architect, CI: Phase 4 & 5: CI/CD Execution & Maintenance (CI/CD & Bảo trì)
-        Architect->>Repo: 7. Git Commit & Push
-        Repo->>CI: 8. Trigger Automation Test Run
-        alt If Test Fails (Nếu Test Thất bại)
-            CI-->>Agent: 9. Send Error Log & Trace Report
-            Agent-->>Architect: 10. Analyze Root Cause & Offer Fix Options
-            Architect->>Repo: 11. Approve Fix & Merge
-        else If Test Passes (Nếu Test Thành công)
-            CI-->>Architect: 9. Deliver Green Allure/HTML Report
-        end
+    else Automation-ready Planning Track
+        Note over Architect, Agent: Phase 3--5 skills are not installed
+        Agent-->>Architect: 4. Deliver approved S01--S07 artifacts and a Phase 3 hand-off package
     end
 ```
 
@@ -57,8 +44,8 @@ sequenceDiagram
 >      *(Thực thi Giai đoạn 1 và Giai đoạn 2.)*
 >    - Process ends cleanly after S07 Test Data generation. Output provides structured test plans, test scenarios, detailed BDD test cases, and synthetic test data for Manual QA execution.
 >      *(Quy trình kết thúc sau khi tạo dữ liệu S07. Kết quả trả về kế hoạch, kịch bản, test case BDD chi tiết và dữ liệu test giả lập để QA test thủ công.)*
-> 2. **Track 2: Automation Testing Track (Luồng Kiểm thử Tự động)**:
->    - Executes **Phase 1 & Phase 2**, and automatically continues into **Phase 3 (Java Screenplay Code Generation)**, **Phase 4 (CI/CD Integration)**, and **Phase 5 (Self-Healing Maintenance)**.
+> 2. **Track 2: Automation-ready Planning Track**:
+>    - Executes Phase 1 and Phase 2 through S07, then delivers a Phase 3 hand-off package. It does not execute Phases 3--5 because no executable skills for those phases are installed.
 >      *(Thực thi Giai đoạn 1 & 2, sau đó tự động chuyển sang Giai đoạn 3 (Sinh Code Java Screenplay), Giai đoạn 4 (CI/CD), và Giai đoạn 5 (Tự phục hồi).)*
 
 ---
@@ -108,9 +95,9 @@ sequenceDiagram
 >   *(Toàn bộ nội dung bằng tiếng Anh.)*
 > - **`Vietnamese (VI)`**: All output content in Vietnamese.
 >   *(Toàn bộ nội dung bằng tiếng Việt.)*
-> - **`Bilingual (EN + VI)`** *(Default)*: Each section rendered in both languages (English first, Vietnamese below in italics).
+> - **`Bilingual (EN + VI)`**: Each section rendered in both languages (English first, Vietnamese below in italics).
 >   *(Mặc định: Mỗi phần được hiển thị bằng cả hai ngôn ngữ - tiếng Anh trước, tiếng Việt in nghiêng bên dưới.)*
-> - Language selection applies uniformly to all output formats. For HTML exports, a sticky 3-button Language Switcher is built into the page.
+> - **`English (EN)` is the default.** For HTML exports, the selected language sets the initial view; the file still contains both languages for the sticky 3-button Language Switcher.
 >   *(Lựa chọn ngôn ngữ áp dụng đồng nhất cho mọi định dạng. Báo cáo HTML sẽ có nút chuyển đổi trực tiếp trên trang.)*
 
 ---
@@ -121,49 +108,49 @@ sequenceDiagram
 ### PHASE 1 & 2: REQUIREMENTS, PLANNING & DESIGN (MANUAL & AUTOMATION)
 ### (GIAI ĐOẠN 1 & 2: YÊU CẦU, KẾ HOẠCH & THIẾT KẾ (THỦ CÔNG & TỰ ĐỘNG))
 
-#### Step 1 & 2: Requirements Analysis & Test Plan Generation (S01, S02, S03)
-- **Agent Action**: Analyzes User Story, checks `.agents/rules/`, and renders output directly in chat.
+#### S01, S02, and S03: one approved skill per turn
+- **Agent Action**: Analyze the User Story, check `.agents/rules/`, maintain the shared session artifact, render one skill output, and stop at its gate.
   *(Phân tích User Story, kiểm tra các bộ quy tắc trong `.agents/rules/`, và xuất kết quả trực tiếp ra chat.)*
 - **Approval Gate Options presented / Lựa chọn hiển thị ở Cổng chờ**:
   - **Option A (Manual Testing Track)**: Execute Phase 1 & Phase 2 (S01 to S07) for Manual QA execution.
     *(Luồng Kiểm thử Thủ công: Chạy từ S01 đến S07 rồi dừng.)*
-  - **Option B (Automation Testing Track - Recommended)**: Execute full Phase 1 to Phase 5 end-to-end pipeline.
+  - **Option B (Automation-ready Planning Track)**: Execute S01 to S07 and produce a Phase 3 hand-off package.
     *(Luồng Kiểm thử Tự động (Khuyên dùng): Chạy trọn vẹn từ Giai đoạn 1 đến 5.)*
 - **[GATE ACTIVE]**: Wait for track selection and scope approval before proceeding.
   *(Chờ người dùng chọn luồng và chốt phạm vi trước khi chạy tiếp.)*
 
-#### Step 3 & 4: Test Design, Scenarios, Test Cases & Synthetic Data (S04 to S07)
-- **Agent Action**: Executes S04 (Master Overview), S05 (Scenarios), S06 (BDD Test Cases), and S07 (Synthetic Data).
+#### S04 to S07: one approved skill per turn
+- **Agent Action**: Execute S04, S05, S06, and S07 only after approval at each preceding skill gate.
   *(Thực thi việc thiết kế tổng quan, kịch bản, test case BDD chi tiết và sinh dữ liệu test.)*
 - **Completion Check / Kiểm tra khi Hoàn thành**:
   - *If Manual Track Selected*: Delivers complete Manual Test Suite and finishes process.
     *(Nếu chọn Luồng Thủ công: Bàn giao bộ tài liệu và kết thúc quy trình.)*
-  - *If Automation Track Selected*: Prompts for Phase 3 Code Generation.
+  - *If Automation-ready Planning Track Selected*: Deliver the Phase 3 hand-off package and stop.
     *(Nếu chọn Luồng Tự động: Chuyển sang Giai đoạn 3 và bắt đầu sinh Code.)*
 
 ---
 
-### PHASE 3: SPECIFICATION-DRIVEN DEVELOPMENT (AUTOMATION TRACK ONLY)
+### PHASE 3: FUTURE IMPLEMENTATION HAND-OFF (NOT INSTALLED)
 ### (GIAI ĐOẠN 3: PHÁT TRIỂN DỰA TRÊN ĐẶC TẢ (CHỈ DÀNH CHO LUỒNG TỰ ĐỘNG))
 
-#### Step 5 & 6: Java Screenplay Code Proposal (Tasks, Locators, Actions)
-- **Agent Action**: Proposes Screenplay Java classes (Playwright Java) based on selected Test Plan & Test Cases.
+#### Status
+- **Agent Action**: Do not generate Phase 3 code from this workflow. State that an executable Phase 3 skill is required and hand over approved S01--S07 artifacts.
   *(Đề xuất bộ mã nguồn Java Screenplay dựa trên Kế hoạch và Kịch bản Test đã duyệt.)*
 - **Approval Gate Options presented / Lựa chọn hiển thị ở Cổng chờ**:
-  - **Option A (Screenplay Pattern - Recommended)**: Separate `ui/LoginPage.java` (Locators) and `tasks/LoginToSystem.java` (Business Task).
+  - **Option A**: End with the Phase 3 hand-off package.
     *(Cấu trúc Screenplay (Khuyên dùng): Tách biệt file chứa UI Locators và file chứa logic Tasks nghiệp vụ.)*
-  - **Option B (Page Object Model - Alternative)**: Single Page Object class combining locators and methods.
+  - **Option B**: Request or install an executable Phase 3 skill before beginning implementation.
     *(Cấu trúc POM (Thay thế): Dùng chung 1 class Page Object chứa cả locator và hàm xử lý.)*
-- **[GATE ACTIVE]**: Display proposal and code diff. Wait for user confirmation before writing code.
+- **[GATE ACTIVE]**: Do not create code from this workflow.
   *(Hiển thị đề xuất code và chờ người dùng xác nhận trước khi thực sự ghi file vào dự án.)*
 
 ---
 
-### PHASE 4 & 5: CI/CD EXECUTION & MAINTENANCE (AUTOMATION TRACK ONLY)
+### PHASE 4 & 5: NOT IMPLEMENTED AS SKILLS
 ### (GIAI ĐOẠN 4 & 5: CI/CD & BẢO TRÌ (CHỈ DÀNH CHO LUỒNG TỰ ĐỘNG))
 
-#### Step 10 & 11: Error Analysis & Self-Healing Fix Proposal
-- **Agent Action**: Inspects stack traces and failure screenshots from CI/CD.
+#### Future CI/CD and maintenance work
+- **Agent Action**: Do not imply that CI/CD integration or self-healing will run from this workflow. Add executable skills first, then define their gates and artifact inputs.
   *(Phân tích log lỗi (stack traces) và ảnh chụp màn hình khi test thất bại từ CI/CD.)*
 - **Approval Gate Options presented / Lựa chọn hiển thị ở Cổng chờ**:
   - **Option A (Update Locator)**: Target dynamic element via new CSS/Data-TestId attribute.

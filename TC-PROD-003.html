@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detailed BDD Test Cases - PROD-003</title>
+<style>
+/* REQUIRED CSS PATTERN FOR HTML REPORTS */
+:root {
+  --bg: #0d1117; --bg-card: #161b22; --bg-card2: #1c2128; --bg-hover: #21262d;
+  --border: #30363d; --border-light: #21262d;
+  --text-primary: #e6edf3; --text-secondary: #8b949e; --text-muted: #656d76;
+  --accent-blue: #388bfd; --accent-purple: #a5a0ff; --accent-green: #3fb950;
+  --accent-yellow: #d29922; --accent-orange: #f0883e; --accent-red: #f85149;
+  --accent-teal: #39d353;
+  --p1: #f85149; --p2: #f0883e; --p3: #d29922; --p4: #8b949e;
+  --pass-bg: rgba(63,185,80,.12); --pass-border: rgba(63,185,80,.3);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
+
+/* ===== BILINGUAL CONTENT RULES ===== */
+.t-vi { display: inline; }
+.t-en { display: block; font-size: .88em; font-style: italic; color: var(--text-muted); margin-top: 2px; border-left: 2px solid var(--border); padding-left: 8px; }
+.t-en-inline { display: inline; font-style: italic; color: var(--text-muted); font-size: .9em; }
+.t-sep { display: none; }
+
+body.mode-vi .t-en, body.mode-vi .t-en-inline, body.mode-vi .t-sep { display: none; }
+body.mode-en .t-vi, body.mode-en .t-sep { display: none; }
+body.mode-en .t-en { display: block; font-style: normal; color: var(--text-primary); border-left: none; padding-left: 0; margin-top: 0; }
+body.mode-en .t-en-inline { display: inline; font-style: normal; color: var(--text-primary); font-size: 1em; }
+body.mode-bilingual .t-vi { display: inline; }
+body.mode-bilingual .t-en { display: block; }
+
+/* ===== UI COMPONENTS ===== */
+.lang-bar { position: sticky; top: 0; z-index: 1000; background: rgba(13,17,23,.96); border-bottom: 1px solid rgba(56,139,253,.25); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; padding: 8px 48px; gap: 16px; }
+.lang-bar-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+.lang-btns { display: flex; gap: 4px; }
+.lang-btn { background: var(--bg-card2); border: 1px solid var(--border); color: var(--text-secondary); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; cursor: pointer; transition: all .2s; }
+.lang-btn:hover, .lang-btn.active { border-color: var(--accent-blue); color: var(--accent-blue); }
+.lang-btn.active { background: linear-gradient(135deg, #388bfd22, #a5a0ff22); }
+.page-header { background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a1f2e 100%); border-bottom: 1px solid var(--border); padding: 28px 48px; position: relative; overflow: hidden; }
+.header-title { font-size: 30px; font-weight: 800; background: linear-gradient(135deg, #e6edf3, #388bfd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.container { max-width: 1400px; margin: 0 auto; padding: 28px 48px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; border-top: 3px solid var(--kpi-color, #388bfd); }
+.coverage-banner { background: linear-gradient(135deg, rgba(63,185,80,.1), rgba(63,185,80,.05)); border: 1px solid rgba(63,185,80,.3); border-radius: 12px; padding: 18px 24px; display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; margin-top: 36px; }
+.tc-list { display: flex; flex-direction: column; gap: 14px; }
+.tc-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.tc-header { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: var(--bg-card2); border-bottom: 1px solid var(--border); cursor: pointer; }
+.tc-body { display: none; padding: 18px; }
+.tc-card.open .tc-body { display: block; }
+.badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.badge-p1 { background: rgba(248,81,73,.2); color: var(--p1); border: 1px solid rgba(248,81,73,.3); }
+.badge-p2 { background: rgba(240,136,62,.2); color: var(--p2); border: 1px solid rgba(240,136,62,.3); }
+.badge-p3 { background: rgba(210,153,34,.2); color: var(--p3); border: 1px solid rgba(210,153,34,.3); }
+.matrix-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+.matrix-table th { background: var(--bg-card2); color: var(--text-secondary); padding: 9px 12px; text-align: left; border: 1px solid var(--border); }
+.matrix-table td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text-secondary); }
+.table-responsive { overflow-x: auto; }
+</style>
+</head>
+<body class="mode-bilingual">
+
+<div class="lang-bar">
+    <div class="lang-bar-label">Language / Ngôn ngữ</div>
+    <div class="lang-btns">
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn active" onclick="setLang('bilingual')">Bilingual</button>
+    </div>
+</div>
+
+<div class="page-header">
+    <div class="header-title">Detailed BDD Test Cases - PROD-003</div>
+</div>
+
+<div class="container">
+    <div class="kpi-grid">
+        <div class="kpi-card" style="--kpi-color: var(--accent-blue);">
+            <h3 style="font-size: 24px;">14</h3>
+            <span style="color: var(--text-secondary); font-size: 12px;">Total Test Cases</span>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--p1);">
+            <h3 style="font-size: 24px;">5</h3>
+            <span style="color: var(--text-secondary); font-size: 12px;">P1 Critical</span>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--p2);">
+            <h3 style="font-size: 24px;">7</h3>
+            <span style="color: var(--text-secondary); font-size: 12px;">P2 High</span>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--p3);">
+            <h3 style="font-size: 24px;">2</h3>
+            <span style="color: var(--text-secondary); font-size: 12px;">P3 Medium</span>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>Test Case Specification Matrix</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th>TC ID</th>
+                    <th>Scenario ID</th>
+                    <th>Priority Level</th>
+                    <th>Technique Used</th>
+                    <th>Test Case Title</th>
+                    <th>Pre-condition (Given)</th>
+                    <th>Gherkin Steps (When / Then)</th>
+                    <th>Interaction Touchpoints</th>
+                    <th>Concrete Test Data</th>
+                    <th>Expected Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- TC-001 -->
+                <tr>
+                    <td>TC-001</td>
+                    <td>TS-001</td>
+                    <td><span class="badge badge-p1">P1 - Critical</span></td>
+                    <td>ECP</td>
+                    <td>
+                        <span class="t-en">Verify cart displays correct items and total price</span>
+                        <span class="t-vi">Kiểm tra giỏ hàng hiển thị đúng sản phẩm và tổng tiền</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User has added "Laptop" to cart</span>
+                        <span class="t-vi">Người dùng đã thêm "Laptop" vào giỏ hàng</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User has added "Laptop" (Price: 1000) to cart<br>
+                            <strong>When</strong> User navigates to Cart page<br>
+                            <strong>Then</strong> System displays "Laptop" with quantity 1<br>
+                            <strong>And</strong> Subtotal/Total is $1000.00
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng đã thêm "Laptop" (Giá: 1000) vào giỏ<br>
+                            <strong>When</strong> Người dùng vào trang Giỏ hàng<br>
+                            <strong>Then</strong> Hệ thống hiển thị "Laptop" với số lượng 1<br>
+                            <strong>And</strong> Tổng tiền là $1000.00
+                        </span>
+                    </td>
+                    <td><code>Icon: Cart</code><br><code>Text: ProductName</code><br><code>Text: TotalPrice</code></td>
+                    <td><code>product</code>: "Laptop"<br><code>price</code>: 1000</td>
+                    <td>
+                        <span class="t-en">Cart correctly lists the item and the $1000.00 total</span>
+                        <span class="t-vi">Giỏ hàng liệt kê đúng món hàng và tổng tiền $1000.00</span>
+                    </td>
+                </tr>
+                <!-- TC-002 -->
+                <tr>
+                    <td>TC-002</td>
+                    <td>TS-002</td>
+                    <td><span class="badge badge-p1">P1 - Critical</span></td>
+                    <td>BVA, ECP</td>
+                    <td>
+                        <span class="t-en">Update quantity with valid value and verify recalculation</span>
+                        <span class="t-vi">Cập nhật số lượng hợp lệ và kiểm tra tính lại tổng tiền</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page with 1 "Laptop"</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng có 1 "Laptop"</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page with 1 "Laptop" ($1000)<br>
+                            <strong>When</strong> User updates quantity to 2<br>
+                            <strong>Then</strong> System recalculates total price to $2000.00
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng ở trang Giỏ hàng có 1 "Laptop" ($1000)<br>
+                            <strong>When</strong> Người dùng sửa số lượng thành 2<br>
+                            <strong>Then</strong> Hệ thống tính lại tổng tiền thành $2000.00
+                        </span>
+                    </td>
+                    <td><code>Input: Quantity</code><br><code>Text: TotalPrice</code></td>
+                    <td><code>qty</code>: 2</td>
+                    <td>
+                        <span class="t-en">Total price updates to $2000.00 instantly</span>
+                        <span class="t-vi">Tổng tiền lập tức cập nhật thành $2000.00</span>
+                    </td>
+                </tr>
+                <!-- TC-003 -->
+                <tr>
+                    <td>TC-003</td>
+                    <td>TS-003</td>
+                    <td><span class="badge badge-p1">P1 - Critical</span></td>
+                    <td>State Transition</td>
+                    <td>
+                        <span class="t-en">Remove product and verify total price recalculation</span>
+                        <span class="t-vi">Xóa sản phẩm và kiểm tra tính lại tổng tiền</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page with "Laptop" and "Mouse"</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng có "Laptop" và "Mouse"</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> Cart contains "Laptop" ($1000) and "Mouse" ($50)<br>
+                            <strong>When</strong> User clicks Remove on "Mouse"<br>
+                            <strong>And</strong> confirms the removal<br>
+                            <strong>Then</strong> "Mouse" is removed from the cart<br>
+                            <strong>And</strong> Total price is updated to $1000.00
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Giỏ hàng chứa "Laptop" ($1000) và "Mouse" ($50)<br>
+                            <strong>When</strong> Người dùng bấm Xóa ở "Mouse"<br>
+                            <strong>And</strong> xác nhận xóa<br>
+                            <strong>Then</strong> "Mouse" biến mất khỏi giỏ hàng<br>
+                            <strong>And</strong> Tổng tiền cập nhật thành $1000.00
+                        </span>
+                    </td>
+                    <td><code>Button: Remove</code><br><code>Button: Confirm</code><br><code>Text: TotalPrice</code></td>
+                    <td><code>remove_item</code>: "Mouse"</td>
+                    <td>
+                        <span class="t-en">Item removed and total is recalculated</span>
+                        <span class="t-vi">Sản phẩm bị xóa và tổng tiền được tính lại</span>
+                    </td>
+                </tr>
+                <!-- TC-004 -->
+                <tr>
+                    <td>TC-004</td>
+                    <td>TS-004</td>
+                    <td><span class="badge badge-p1">P1 - Critical</span></td>
+                    <td>State Transition</td>
+                    <td>
+                        <span class="t-en">Proceed to checkout with valid cart</span>
+                        <span class="t-vi">Bấm thanh toán với giỏ hàng hợp lệ</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page with items</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng có sản phẩm</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page with items<br>
+                            <strong>When</strong> User clicks "Proceed to Checkout"<br>
+                            <strong>Then</strong> System redirects user to Checkout page
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng ở trang Giỏ hàng đang có sản phẩm<br>
+                            <strong>When</strong> Người dùng bấm nút "Tiến hành Thanh toán"<br>
+                            <strong>Then</strong> Hệ thống chuyển hướng người dùng sang trang Checkout
+                        </span>
+                    </td>
+                    <td><code>Button: Checkout</code></td>
+                    <td><code>cart_status</code>: Not Empty</td>
+                    <td>
+                        <span class="t-en">Redirected to Checkout page</span>
+                        <span class="t-vi">Chuyển hướng thành công sang trang Checkout</span>
+                    </td>
+                </tr>
+                <!-- TC-005 -->
+                <tr>
+                    <td>TC-005</td>
+                    <td>TS-005</td>
+                    <td><span class="badge badge-p2">P2 - High</span></td>
+                    <td>BVA</td>
+                    <td>
+                        <span class="t-en">Attempt to update quantity to 0</span>
+                        <span class="t-vi">Cố gắng cập nhật số lượng thành 0</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page with 1 item</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng có 1 sản phẩm</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page with 1 "Laptop"<br>
+                            <strong>When</strong> User inputs 0 into the quantity field<br>
+                            <strong>Then</strong> System displays validation error "Quantity must be > 0"
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng ở trang Giỏ hàng có 1 "Laptop"<br>
+                            <strong>When</strong> Người dùng nhập số 0 vào trường số lượng<br>
+                            <strong>Then</strong> Hệ thống báo lỗi xác thực "Số lượng phải > 0"
+                        </span>
+                    </td>
+                    <td><code>Input: Quantity</code><br><code>Text: ErrorMsg</code></td>
+                    <td><code>qty</code>: 0</td>
+                    <td>
+                        <span class="t-en">Error shown or item prompts for removal</span>
+                        <span class="t-vi">Báo lỗi hoặc có thông báo hỏi xóa sản phẩm</span>
+                    </td>
+                </tr>
+                <!-- TC-006 -->
+                <tr>
+                    <td>TC-006</td>
+                    <td>TS-006</td>
+                    <td><span class="badge badge-p2">P2 - High</span></td>
+                    <td>BVA</td>
+                    <td>
+                        <span class="t-en">Attempt to update quantity to negative number</span>
+                        <span class="t-vi">Cố gắng cập nhật số lượng thành số âm</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page<br>
+                            <strong>When</strong> User inputs -1 into the quantity field<br>
+                            <strong>Then</strong> System displays validation error "Quantity must be > 0"
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng ở trang Giỏ hàng<br>
+                            <strong>When</strong> Người dùng nhập số -1 vào trường số lượng<br>
+                            <strong>Then</strong> Hệ thống báo lỗi "Số lượng phải > 0"
+                        </span>
+                    </td>
+                    <td><code>Input: Quantity</code><br><code>Text: ErrorMsg</code></td>
+                    <td><code>qty</code>: -1</td>
+                    <td>
+                        <span class="t-en">Negative numbers are rejected</span>
+                        <span class="t-vi">Từ chối số âm</span>
+                    </td>
+                </tr>
+                <!-- TC-007 -->
+                <tr>
+                    <td>TC-007</td>
+                    <td>TS-007</td>
+                    <td><span class="badge badge-p2">P2 - High</span></td>
+                    <td>ECP</td>
+                    <td>
+                        <span class="t-en">Attempt to update quantity to non-numeric chars</span>
+                        <span class="t-vi">Cố gắng cập nhật số lượng thành chữ hoặc ký tự</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page<br>
+                            <strong>When</strong> User inputs "abc" into the quantity field<br>
+                            <strong>Then</strong> Input is blocked or validation error is shown
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng ở trang Giỏ hàng<br>
+                            <strong>When</strong> Người dùng nhập "abc" vào trường số lượng<br>
+                            <strong>Then</strong> Ô input bị chặn không cho gõ chữ hoặc báo lỗi
+                        </span>
+                    </td>
+                    <td><code>Input: Quantity</code></td>
+                    <td><code>qty</code>: "abc"</td>
+                    <td>
+                        <span class="t-en">Input blocked or error displayed</span>
+                        <span class="t-vi">Input chặn ký tự không phải số</span>
+                    </td>
+                </tr>
+                <!-- TC-008 -->
+                <tr>
+                    <td>TC-008</td>
+                    <td>TS-008</td>
+                    <td><span class="badge badge-p2">P2 - High</span></td>
+                    <td>BVA</td>
+                    <td>
+                        <span class="t-en">Attempt to update quantity exceeding max limit (100)</span>
+                        <span class="t-vi">Cố gắng cập nhật số lượng vượt quá giới hạn (100)</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page<br>
+                            <strong>When</strong> User inputs 100 into the quantity field<br>
+                            <strong>Then</strong> System displays validation error "Maximum quantity allowed is 99"
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng ở trang Giỏ hàng<br>
+                            <strong>When</strong> Người dùng nhập số 100 vào trường số lượng<br>
+                            <strong>Then</strong> Hệ thống báo lỗi "Số lượng tối đa cho phép là 99"
+                        </span>
+                    </td>
+                    <td><code>Input: Quantity</code></td>
+                    <td><code>qty</code>: 100</td>
+                    <td>
+                        <span class="t-en">Exceeding quantity rejected</span>
+                        <span class="t-vi">Số lượng quá giới hạn bị từ chối</span>
+                    </td>
+                </tr>
+                <!-- TC-009 -->
+                <tr>
+                    <td>TC-009</td>
+                    <td>TS-009</td>
+                    <td><span class="badge badge-p2">P2 - High</span></td>
+                    <td>State Transition</td>
+                    <td>
+                        <span class="t-en">Verify Empty Cart UI when removing the last item</span>
+                        <span class="t-vi">Kiểm tra UI Giỏ hàng Trống khi xóa item cuối cùng</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page with exactly 1 item</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng chỉ có đúng 1 item</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page with 1 item<br>
+                            <strong>When</strong> User clicks Remove on the item<br>
+                            <strong>Then</strong> System displays "Your cart is empty" message<br>
+                            <strong>And</strong> "Proceed to Checkout" button is hidden
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng có 1 sản phẩm trong giỏ<br>
+                            <strong>When</strong> Người dùng bấm Xóa sản phẩm đó<br>
+                            <strong>Then</strong> Màn hình hiện thông báo "Giỏ hàng của bạn đang trống"<br>
+                            <strong>And</strong> Nút Thanh toán bị ẩn đi
+                        </span>
+                    </td>
+                    <td><code>Button: Remove</code><br><code>Text: EmptyMsg</code></td>
+                    <td><code>item_count</code>: 1</td>
+                    <td>
+                        <span class="t-en">Empty cart state is correctly displayed</span>
+                        <span class="t-vi">Trạng thái giỏ hàng trống hiển thị đúng</span>
+                    </td>
+                </tr>
+                <!-- TC-010 -->
+                <tr>
+                    <td>TC-010</td>
+                    <td>TS-010</td>
+                    <td><span class="badge badge-p2">P2 - High</span></td>
+                    <td>Edge Case</td>
+                    <td>
+                        <span class="t-en">Proceed to checkout with an empty cart</span>
+                        <span class="t-vi">Bấm thanh toán khi giỏ hàng trống</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page with no items</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng không có item nào</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page with no items<br>
+                            <strong>When</strong> User attempts to find or click "Proceed to Checkout"<br>
+                            <strong>Then</strong> Button is disabled or hidden
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng ở trang Giỏ hàng trống<br>
+                            <strong>When</strong> Người dùng cố tìm hoặc bấm nút "Thanh toán"<br>
+                            <strong>Then</strong> Nút này bị ẩn hoặc bị vô hiệu hóa (disabled)
+                        </span>
+                    </td>
+                    <td><code>Button: Checkout</code></td>
+                    <td><code>cart_status</code>: Empty</td>
+                    <td>
+                        <span class="t-en">Cannot checkout empty cart</span>
+                        <span class="t-vi">Không thể thanh toán giỏ hàng trống</span>
+                    </td>
+                </tr>
+                <!-- TC-011 -->
+                <tr>
+                    <td>TC-011</td>
+                    <td>TS-011</td>
+                    <td><span class="badge badge-p3">P3 - Medium</span></td>
+                    <td>Perf NFR</td>
+                    <td>
+                        <span class="t-en">Verify Debounce when rapid clicking quantity buttons</span>
+                        <span class="t-vi">Kiểm tra Debounce khi click nhanh nút tăng số lượng</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page<br>
+                            <strong>When</strong> User rapidly clicks the '+' button 10 times<br>
+                            <strong>Then</strong> Quantity increments<br>
+                            <strong>And</strong> API request is sent only once after clicking stops
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng ở trang Giỏ hàng<br>
+                            <strong>When</strong> Người dùng click liên tục nút '+' 10 lần thật nhanh<br>
+                            <strong>Then</strong> Số lượng tăng lên<br>
+                            <strong>And</strong> API cập nhật chỉ được gửi 1 lần sau khi dừng click (debounce)
+                        </span>
+                    </td>
+                    <td><code>Button: PlusQty</code><br><code>API: UpdateCart</code></td>
+                    <td><code>clicks</code>: 10</td>
+                    <td>
+                        <span class="t-en">API is not spammed, total updates correctly</span>
+                        <span class="t-vi">Không spam API, tổng tiền tính lại đúng</span>
+                    </td>
+                </tr>
+                <!-- TC-012 -->
+                <tr>
+                    <td>TC-012</td>
+                    <td>TS-012</td>
+                    <td><span class="badge badge-p1">P1 - Critical</span></td>
+                    <td>Edge Case</td>
+                    <td>
+                        <span class="t-en">Product goes out of stock exactly during checkout</span>
+                        <span class="t-vi">Sản phẩm bị hết hàng ngay lúc bấm thanh toán</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User is on Cart page with 1 "Laptop"</span>
+                        <span class="t-vi">Người dùng ở trang Giỏ hàng có 1 "Laptop"</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User is on Cart page with "Laptop"<br>
+                            <strong>And</strong> "Laptop" inventory drops to 0 in backend<br>
+                            <strong>When</strong> User clicks "Proceed to Checkout"<br>
+                            <strong>Then</strong> System displays error "Laptop is out of stock" and blocks checkout
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng có "Laptop" trong giỏ<br>
+                            <strong>And</strong> Kho backend của "Laptop" đột ngột về 0<br>
+                            <strong>When</strong> Người dùng bấm "Thanh toán"<br>
+                            <strong>Then</strong> Hệ thống báo lỗi "Sản phẩm đã hết hàng" và chặn checkout
+                        </span>
+                    </td>
+                    <td><code>Button: Checkout</code><br><code>API: Checkout</code></td>
+                    <td><code>stock</code>: 0</td>
+                    <td>
+                        <span class="t-en">Checkout blocked due to stock race condition</span>
+                        <span class="t-vi">Bị chặn thanh toán do tranh chấp tồn kho</span>
+                    </td>
+                </tr>
+                <!-- TC-013 -->
+                <tr>
+                    <td>TC-013</td>
+                    <td>TS-013</td>
+                    <td><span class="badge badge-p3">P3 - Medium</span></td>
+                    <td>State Transition</td>
+                    <td>
+                        <span class="t-en">Cart state preservation on session timeout</span>
+                        <span class="t-vi">Giỏ hàng được bảo lưu khi hết hạn phiên làm việc</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User adds "Laptop" to cart</span>
+                        <span class="t-vi">Người dùng thêm "Laptop" vào giỏ hàng</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User adds "Laptop" to cart<br>
+                            <strong>When</strong> User waits for 24 hours or logs out and logs in<br>
+                            <strong>Then</strong> "Laptop" remains in the cart
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> Người dùng thêm "Laptop" vào giỏ hàng<br>
+                            <strong>When</strong> Người dùng đợi 24h hoặc đăng xuất rồi đăng nhập lại<br>
+                            <strong>Then</strong> "Laptop" vẫn còn trong giỏ hàng
+                        </span>
+                    </td>
+                    <td><code>Session</code></td>
+                    <td><code>time</code>: 24h</td>
+                    <td>
+                        <span class="t-en">Cart is persisted</span>
+                        <span class="t-vi">Giỏ hàng được lưu trữ thành công</span>
+                    </td>
+                </tr>
+                <!-- TC-014 -->
+                <tr>
+                    <td>TC-014</td>
+                    <td>TS-014</td>
+                    <td><span class="badge badge-p2">P2 - High</span></td>
+                    <td>Security NFR</td>
+                    <td>
+                        <span class="t-en">IDOR API attempt to update another user's cart</span>
+                        <span class="t-vi">Khai thác lỗi IDOR API để sửa giỏ hàng của user khác</span>
+                    </td>
+                    <td>
+                        <span class="t-en">User A is logged in with Session Token A</span>
+                        <span class="t-vi">User A đang đăng nhập với Session Token A</span>
+                    </td>
+                    <td>
+                        <span class="t-en">
+                            <strong>Given</strong> User A is logged in<br>
+                            <strong>When</strong> User A sends PUT request to update User B's Cart Item ID<br>
+                            <strong>Then</strong> API returns 403 Forbidden or 401 Unauthorized
+                        </span>
+                        <span class="t-vi">
+                            <strong>Given</strong> User A đang đăng nhập<br>
+                            <strong>When</strong> User A dùng API sửa số lượng gửi Request ID là CartItem của User B<br>
+                            <strong>Then</strong> API trả về lỗi 403 Forbidden hoặc 401 Unauthorized
+                        </span>
+                    </td>
+                    <td><code>API: PUT /cart</code></td>
+                    <td><code>target</code>: UserBCart</td>
+                    <td>
+                        <span class="t-en">Unauthorized modification is blocked</span>
+                        <span class="t-vi">Chặn sửa đổi trái phép thành công</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function setLang(mode) {
+    document.body.className = 'mode-' + mode;
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

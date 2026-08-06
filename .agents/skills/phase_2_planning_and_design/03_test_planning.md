@@ -6,7 +6,7 @@ description: Skill S03 for high-level Test Planning & Strategy Definition, defin
 # SKILL S03: TEST PLANNING & STRATEGY DEFINITION
 # (SKILL S03: LẬP KẾ HOẠCH & ĐỊNH HƯỚNG CHIẾN LƯỢC KIỂM THỬ)
 
-See full detailed instructions at: **[03_test_planning/SKILL.md](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/03_test_planning/SKILL.md)**
+Authoritative instructions: [`03_test_planning/SKILL.md`](03_test_planning/SKILL.md).
 
 ## Summary / Tóm tắt:
 This skill acts as a **Lead QA Architect and Test Manager**, responsible for defining the high-level Test Plan. It outlines In-Scope / Out-of-Scope boundaries, the Test Pyramid (API vs UI), environment strategy, risk mitigation matrix, and entry/exit criteria. Crucially, it forces an explicit choice between **Automation Track options (A1, A2)** and **Manual Track options (M1, M2)** at the approval gate, along with language and format export options.

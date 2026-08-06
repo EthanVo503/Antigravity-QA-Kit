@@ -13,11 +13,12 @@ You are a QA Automation Data Engineer. Your task is to generate concrete, struct
 ---
 
 ## INPUT / DỮ LIỆU ĐẦU VÀO
-1. Detailed BDD Test Cases from **[Skill S06](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/06_test_case/SKILL.md)**.
+- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md`; require the S06 Test-case Register and create the S07 Test-data Register in the active session.
+1. Detailed BDD Test Cases from S06 (`../06_test_case/SKILL.md`).
    *(Test Case BDD chi tiết từ Skill S06.)*
-2. High-Level Test Scenarios & Execution Steps from **[Skill S05](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/05_test_scenario/SKILL.md)**.
+2. High-Level Test Scenarios & Execution Steps from S05 (`../05_test_scenario/SKILL.md`).
    *(Các Kịch bản Kiểm thử cấp cao từ Skill S05.)*
-3. Test Design Master Overview & ISTQB Technique Matrix from **[Skill S04](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/04_test_design_overview/SKILL.md)**.
+3. Test Design Master Overview & ISTQB Technique Matrix from S04 (`../04_test_design_overview/SKILL.md`).
    *(Bản Tổng quan Thiết kế & Ma trận Kỹ thuật ISTQB từ Skill S04.)*
 
 ---
@@ -88,10 +89,10 @@ You are a QA Automation Data Engineer. Your task is to generate concrete, struct
 
 ### Strategy Options Matrix / Ma Trận Lựa Chọn Chiến Lược:
 
-- **Option A (Approved Test Data Architecture - Recommended) / (Chấp Thuận Cấu Trúc Dữ Liệu - Khuyên Dùng)**:
+- **Option A (Approved Test Data Architecture) / (Chấp Thuận Cấu Trúc Dữ Liệu)**:
   - **Description / Mô tả**: Approve the synthetic test data structure and JSON mock payloads.
     *(Chấp thuận cấu trúc dữ liệu test giả lập và các khối JSON Mock Payloads.)*
-  - **Next Steps / Các bước tiếp theo**: Agent saves test data files -> Transitions to **Phase 3 (Specification-Driven Development - Java Screenplay Code Generation)** to create Tasks, Locators, and Questions.
+  - **Next Steps / Các bước tiếp theo**: Agent retains the approved test-data artifact in the session and delivers a Phase 3 hand-off package. Do not transition to code generation until an executable Phase 3 skill exists.
     *(Agent lưu các file dữ liệu test -> Chuyển tiếp sang Phase 3 (Phát triển Code Screenplay Java) để tạo các lớp Tasks, Locators, Questions.)*
 
 - **Option B (Expand Security & Edge Payloads) / (Mở Rộng Tải Bảo Mật & Ngoại Lệ)**:

@@ -75,6 +75,7 @@ body.mode-bilingual .t-en { display: block; }
 
 ## 3. SUPPORTED EXPORT FORMATS / CÁC ĐỊNH DẠNG HỖ TRỢ
 - **HTML (`.html`)**: Must use the CSS above, include the Javascript Language Switcher, and wrap tables in `<div class="table-responsive">`.
-- **CSV (`.csv`) / Excel (`.xlsx` via CSV format)**: Must use standard RFC-4180 CSV formatting. All columns must be present. Values containing commas or newlines MUST be enclosed in double quotes (`"`).
+- **CSV (`.csv`)**: Must use standard RFC-4180 CSV formatting. All columns must be present. Values containing commas or newlines MUST be enclosed in double quotes (`"`).
+- **Excel (`.xlsx`)**: Must be a genuine XLSX workbook with all required columns and rows; do not rename a CSV file to `.xlsx`.
 - **Markdown (`.md`)**: Must use standard GitHub Flavored Markdown tables.
 - **JSON (`.json`)**: Must output valid, well-formed JSON arrays/objects.

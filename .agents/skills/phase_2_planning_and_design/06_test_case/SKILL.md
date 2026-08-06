@@ -13,11 +13,12 @@ You are a Senior QA Engineer. Your task is to expand Test Scenarios (from S05) i
 ---
 
 ## INPUT / DỮ LIỆU ĐẦU VÀO
-1. High-Level Test Scenarios & Execution Steps from **[Skill S05](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/05_test_scenario/SKILL.md)**.
+- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md`; require the S05 Scenario Register and retain links to its `TS-*` IDs.
+1. High-Level Test Scenarios & Execution Steps from S05 (`../05_test_scenario/SKILL.md`).
    *(Các Kịch bản Kiểm thử cấp cao từ Skill S05.)*
-2. Test Design Master Overview & ISTQB Technique Matrix from **[Skill S04](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/04_test_design_overview/SKILL.md)**.
+2. Test Design Master Overview & ISTQB Technique Matrix from S04 (`../04_test_design_overview/SKILL.md`).
    *(Bản Tổng quan Thiết kế & Ma trận Kỹ thuật ISTQB từ Skill S04.)*
-3. Analyzed Requirement & Review details from **[Skill S01](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/01_analyze_requirements/SKILL.md)** and **[Skill S02](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_1_business_analysis/02_requirement_review/SKILL.md)**.
+3. Analyzed Requirement & Review details from S01 (`../../phase_1_business_analysis/01_analyze_requirements/SKILL.md`) and S02 (`../../phase_1_business_analysis/02_requirement_review/SKILL.md`).
    *(Tài liệu Yêu cầu chi tiết và Báo cáo Rà soát từ Skill S01 và S02.)*
 
 ---
@@ -91,7 +92,7 @@ For every Scenario (from S05), generate explicit Test Cases applying these rules
 - **Option A (Approved Test Case Suite - Recommended) / (Chấp Thuận Bộ Test Case - Khuyên Dùng)**:
   - **Description / Mô tả**: Approve the Detailed BDD Test Cases following standard Gherkin syntax and semantic interaction touchpoints.
     *(Chấp thuận bộ Test Case BDD chi tiết theo cú pháp Gherkin chuẩn và ánh xạ điểm tương tác ngữ nghĩa.)*
-  - **Next Steps / Các bước tiếp theo**: Agent saves the S06 Test Cases -> Immediately triggers **[Skill S07 Test Data Generation](file:///d:/Document/AI%20Learning/Antigravity-QA-Kit/.agents/skills/phase_2_planning_and_design/07_test_data/SKILL.md)** to generate mock JSON payloads.
+  - **Next Steps / Các bước tiếp theo**: Agent retains the S06 Test Cases in the session -> continues with S07 (`../07_test_data/SKILL.md`) after approval.
     *(Agent lưu bộ Test Case S06 -> Kích hoạt Skill S07 để khởi tạo dữ liệu giả lập và mock JSON payloads.)*
 
 - **Option B (Expand Boundary & Decision Table Cases) / (Mở Rộng Test Case Biên & Bảng Quyết Định)**:
