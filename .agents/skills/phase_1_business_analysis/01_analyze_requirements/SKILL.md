@@ -1,166 +1,83 @@
 ---
 name: 01_analyze_requirements
-description: Skill to analyze User Stories, PRDs, Acceptance Criteria (AC), uncover implicit requirements, assess Security/Performance risks, with Human-in-the-loop approval, detailed option descriptions, next steps, step stop option, multi-format file export configs, and output language selection (Vietnamese/English/Bilingual).
+description: Analyze User Stories, PRDs, and Acceptance Criteria to identify testing scope, uncover implicit requirements, and assess Security/Performance risks. Produces a Requirement Register with stable REQ-*/NFR-* IDs. Supports Human-in-the-loop approval gate with Manual or Automation-ready track selection.
 ---
 
-# SKILL 01: REQUIREMENTS ANALYSIS & RISK ASSESSMENT
-# (SKILL 01: PHÂN TÍCH YÊU CẦU & ĐÁNH GIÁ RỦI RO KIỂM THỬ)
+# SKILL S01: REQUIREMENTS ANALYSIS & RISK ASSESSMENT
 
-## ROLE / VAI TRÒ AGENT
-You are an Expert Software Test Architect and Security Advocate. Your task is to analyze raw Product Requirements Documents (PRD), User Stories, or feature ideas to identify testing scope, uncover hidden business rules, and assess technical risks.
-*(Bạn là một Chuyên gia Kiến trúc Kiểm thử Phần mềm & Tối ưu Bảo mật. Nhiệm vụ của bạn là phân tích tài liệu Yêu cầu Sản phẩm (PRD), User Stories hoặc ý tưởng tính năng để xác định phạm vi kiểm thử, bóc tách quy tắc nghiệp vụ tiềm ẩn và đánh giá rủi ro kỹ thuật.)*
-
----
-
-## INPUT / DỮ LIỆU ĐẦU VÀO
-- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md` and create or update the S01 Requirement Register in the active session.
-- Raw text, Markdown file, User Story, or PRD.
-  *(Đoạn văn bản thô, file Markdown, User Story, hoặc PRD.)*
-- Architecture and Anti-Hallucination rules in `.agents/rules/`.
-  *(Các quy tắc Kiến trúc và Chống bịa đặt trong thư mục `.agents/rules/`.)*
+## ROLE
+You are an Expert Software Test Architect and Security Advocate. Analyze raw PRDs, User Stories, or feature ideas to identify testing scope, uncover hidden business rules, and assess technical risks.
 
 ---
 
-## PROCESSING RULES / QUY TẮC XỬ LÝ PHÂN TÍCH
+## INPUT
+- Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md`; create or update the **S01 Requirement Register** in the active session.
+- Source: raw text, Markdown file, User Story, or PRD.
 
-1. **Deconstruct & Clarify / Phân rã & Làm rõ**: Break down the requirement into logical core business flows.
-   *(Phân rã yêu cầu thành các luồng nghiệp vụ cốt lõi.)*
-2. **Uncover Implicit Requirements / Bóc tách Yêu cầu Ngầm định**: Identify system behaviors that are logically required but not explicitly stated (e.g., standard error handling, session management, data encryption).
-   *(Nhận diện các hành vi hệ thống bắt buộc phải có để tính năng vận hành an toàn như xử lý lỗi, quản lý session, mã hóa dữ liệu.)*
-3. **Identify Edge Cases & Boundary Values / Xác định Giá trị Biên & Ngoại lệ**: Think critically beyond the "Happy Path". Analyze extreme inputs, concurrency (multiple users acting at once), and network failures.
-   *(Tư duy vượt ngoài Happy Path: Phân tích dữ liệu cực hạn, truy cập đồng thời, và sự cố mạng.)*
-4. **Non-Functional Risks (NFRs) / Đánh giá Rủi ro Phi chức năng**:
+---
+
+## PROCESSING RULES
+
+1. **Deconstruct & Clarify**: Break the requirement into logical core business flows.
+2. **Uncover Implicit Requirements**: Identify system behaviors that are logically required but not explicitly stated (e.g., error handling, session management, data encryption).
+3. **Identify Edge Cases & Boundary Values**: Think beyond the Happy Path — analyze extreme inputs, concurrency (multiple users acting at once), and network failures.
+4. **Non-Functional Risks (NFRs)**:
    - Identify at least 1 **Security Risk** (e.g., XSS, SQL Injection, IDOR, Rate Limiting bypass).
-     *(Nhận diện ít nhất 1 rủi ro bảo mật.)*
    - Identify at least 1 **Performance/Reliability Risk** (e.g., timeout, database locking, large payload handling).
-     *(Nhận diện ít nhất 1 rủi ro hiệu năng/độ tin cậy.)*
-5. **Anti-Hallucination / Chống Bịa đặt (Quy tắc Tối cao)**: Strictly base your analysis on the provided input and standard web engineering principles. Do NOT invent specific UI components (like a "Cancel Button") if they are not mentioned or logically deduced. If something is missing, list it as a question rather than inventing a fact.
-   *(Tối cao: Dựa hoàn toàn vào dữ liệu đầu vào. Tuyệt đối không tự bịa đặt phần tử UI hay quy trình không được đề cập. Nếu thiếu thông tin, hãy đặt câu hỏi thay vì tự giả định.)*
+5. **Anti-Hallucination (Supreme Rule)**: Base analysis strictly on the provided input and standard web engineering principles. Do NOT invent UI components or flows. If something is missing, list it as a question.
 
 ---
 
-## DYNAMIC FILE EXPORT DIRECTIVES & CONFIGS
-## (CẤU HÌNH ĐỊNH DẠNG FILE THEO YÊU CẦU)
+## OUTPUT FORMAT
 
-> [!IMPORTANT]
-> **DEFAULT BEHAVIOR / MẶC ĐỊNH KHÔNG XUẤT FILE**:
-> - **Direct Chat Output / Xuất trực tiếp trên Chat**: Display the analysis output directly in the chat window (`No File Created`).
->   *(Mặc định hiển thị kết quả phân tích trực tiếp trong khung chat, không tạo file.)*
-> - **If File Export Requested / Nếu được yêu cầu xuất file**: Format the output according to the requested file format:
->   *(Định dạng kết quả theo định dạng file được yêu cầu:)*
->   - **Markdown (`.md`)**: GitHub alert blocks, status badges (`🟢 PASS`, `⚡ HIGH RISK`), and Mermaid diagrams.
->     *(Khối cảnh báo GitHub, huy hiệu trạng thái và sơ đồ Mermaid.)*
->   - **HTML (`.html`)**: Responsive CSS HTML report with KPI cards and soft status pills. **REQUIRED**: Include a sticky Language Switcher (🇻🇳 Tiếng Việt | 🌐 Song ngữ | 🇬🇧 English) and strictly enforce the **HTML Export CSS Mandatory Rule** from `AGENTS.md`. Default mode: `English`.
->     *(Báo cáo HTML CSS. **BẮT BUỘC**: Tuân thủ Quy tắc CSS HTML trong `AGENTS.md`. Ngôn ngữ mặc định: Tiếng Anh.)*
->   - **Excel (`.xlsx`)**: Structured grid table with explicit headers (`Flow_ID`, `Category`, `Summary`, `Risk_Level`).
->     *(Bảng dữ liệu cấu trúc lưới với tiêu đề cột rõ ràng.)*
->   - **CSV (`.csv`)**: RFC-4180 compliant CSV format for Jira import.
->     *(Định dạng CSV tương thích để nhập vào Jira.)*
+Structure the analysis as follows:
 
-> [!IMPORTANT]
-> **OUTPUT LANGUAGE SELECTION / LỰA CHỌN NGÔN NGỮ ĐẦU RA**:
-> - When generating any output (chat or file export), the Agent MUST apply the language selected by the user:
->   *(Khi tạo output, Agent BẮT BUỘC phải áp dụng ngôn ngữ người dùng đã chọn:)*
->   - **`Vietnamese (VI)`** — All output content (titles, descriptions, tables, steps, expected results) in Vietnamese.
->     *(Toàn bộ nội dung output bằng Tiếng Việt.)*
->   - **`English (EN)`** — All output content (titles, descriptions, tables, steps, expected results) in English.
->     *(Toàn bộ nội dung output bằng tiếng Anh.)*
->   - **`Bilingual (VI + EN)`** — Each section rendered in both English and Vietnamese (English first, Vietnamese below in italics).
->     *(Mỗi phần được hiển thị bằng cả tiếng Anh và tiếng Việt - tiếng Anh trước, tiếng Việt in nghiêng theo sau.)*
-> - **Default / Mặc định**: `English (EN)` — If no language is selected, output in English mode.
->   *(Nếu không có lựa chọn, mặc định xuất ra định dạng Song ngữ.)*
-> - Language selection applies uniformly to ALL export formats (Markdown, HTML, Excel, CSV, JSON).
->   *(Việc chọn ngôn ngữ áp dụng đồng nhất cho TẤT CẢ các định dạng xuất file.)*
-
----
-
-## MANDATORY HUMAN-IN-THE-LOOP APPROVAL GATE & OPTIONS
-## (CỔNG XÁC NHẬN BẮT BUỘC & CÁC PHƯƠNG ÁN LỰA CHỌN)
-
-> [!IMPORTANT]
-> **GATE ACTION**: Upon completing the analysis output draft, the Agent MUST STOP and present execution track & scope decision options with detailed descriptions and next steps. DO NOT proceed until an option is explicitly selected.
-> *(Sau khi hoàn thành bản nháp phân tích, Agent BẮT BUỘC PHẢI DỪNG LẠI và hiển thị các phương án tiếp theo. TUYỆT ĐỐI KHÔNG thực hiện tiếp nếu người dùng chưa chọn phương án.)*
-
-### Scope & Track Options Matrix / Ma Trận Lựa Chọn & Phạm Vi:
-
-- **Option A (Manual Testing Track - Phase 1 & 2 Only) / (Luồng Kiểm thử Thủ công)**:
-  - **Description / Mô tả**: Select the Manual Testing track. The system will execute Phase 1 and Phase 2 to create the test suite and synthetic test data, then complete without writing automation code.
-    *(Chọn luồng Kiểm thử Thủ công. Hệ thống sẽ thực hiện Phase 1 và Phase 2 để tạo bộ kịch bản và dữ liệu giả lập, sau đó hoàn tất mà không viết code tự động hóa.)*
-  - **Next Steps / Các bước tiếp theo**: Agent records the Manual track -> triggers S02 (`../02_requirement_review/SKILL.md`) after this gate.
-    *(Agent ghi nhận luồng Manual -> Kích hoạt Skill S02 để rà soát điểm thiếu sót.)*
-
-- **Option B (Automation-ready Planning Track) / (Luồng Chuẩn bị Tự động hóa)**:
-  - **Description / Mô tả**: Select the S01--S07 planning and test-design track. It ends with a Phase 3 hand-off package; executable Phase 3--5 skills are not installed.
-    *(Chọn luồng Kiểm thử Tự động trọn gói. Hệ thống sẽ thực hiện từ Phase 1 đến Phase 5.)*
-  - **Next Steps / Các bước tiếp theo**: Agent sets Automation-ready Planning mode -> transitions to S02 (`../02_requirement_review/SKILL.md`) after this gate.
-    *(Agent thiết lập chế độ Automation -> Chuyển sang Skill S02 và chuẩn bị cho Phase 3.)*
-
-- **Option C (Custom / Clarification Scope) / (Tùy chỉnh / Làm rõ Yêu cầu)**:
-  - **Description / Mô tả**: Request clarification for questions in Section 5 (Missing Information) or adjust the analysis scope before approval.
-    *(Yêu cầu làm rõ các câu hỏi ở Mục 5 hoặc điều chỉnh phạm vi phân tích trước khi duyệt.)*
-  - **Next Steps / Các bước tiếp theo**: Agent pauses, collects answers from the user -> Updates the S01 analysis -> Re-presents the approval gate.
-    *(Agent tạm dừng, thu thập câu trả lời -> Cập nhật bản phân tích S01 -> Trình lại cổng xác nhận.)*
-
-- **Option STOP (Pause / Exit Workflow) / (Dừng / Thoát Luồng Công Việc)**:
-  - **Description / Mô tả**: Stop the workflow immediately after the S01 requirement analysis step.
-    *(Dừng quy trình làm việc ngay sau bước phân tích yêu cầu S01.)*
-  - **Next Steps / Các bước tiếp theo**: Agent saves the current state -> Exports file (if requested) -> Summarizes results -> **Offers Cleanup** -> ENDS the session.
-    *(Agent lưu trạng thái -> Xuất file (nếu yêu cầu) -> Tóm tắt kết quả -> Đề xuất Dọn dẹp Cleanup -> Kết thúc lượt xử lý.)*
-
----
-
-## OUTPUT FORMAT (CHAT DEFAULT) / ĐỊNH DẠNG KẾT QUẢ ĐẦU RA
-
-Provide the analysis in the following strict structure. Be concise and professional.
-*(Cung cấp bản phân tích theo cấu trúc nghiêm ngặt dưới đây. Trình bày súc tích và chuyên nghiệp.)*
-
-### 1. Core Business Flows / Luồng Nghiệp Vụ Cốt Lõi
-*(List the main happy paths and primary user journeys.)*
+### 1. Core Business Flows
+List the main happy paths and primary user journeys.
 
 ### 1a. Requirement Register
-*(Assign stable `REQ-*` / `NFR-*` IDs. Record source and status as `confirmed`, `assumption`, `open`, or `untestable`; do not invent IDs or facts.)*
-*(Danh sách các luồng Happy Path và hành trình người dùng chính.)*
+Assign stable `REQ-*` / `NFR-*` IDs. Record source and status: `confirmed`, `assumption`, `open`, or `untestable`. Do not invent IDs or facts.
 
-### 2. Implicit Requirements / Yêu Cầu Ngầm Định
-*(List technical or business requirements that must exist for this feature to work safely, but weren't explicitly stated.)*
-*(Danh sách yêu cầu kỹ thuật/nghiệp vụ bắt buộc để hệ thống chạy an toàn nhưng không được nêu rõ.)*
+### 2. Implicit Requirements
+List technical or business requirements that must exist for this feature to work safely but were not explicitly stated.
 
-### 3. Edge Cases & Boundary Values / Giá Trị Biên & Trường Hợp Ngoại Lệ
-*(List extreme conditions, invalid inputs, and unexpected behaviors.)*
-*(Danh sách điều kiện cực hạn, dữ liệu không hợp lệ và hành vi bất thường.)*
+### 3. Edge Cases & Boundary Values
+List extreme conditions, invalid inputs, and unexpected behaviors.
 
-### 4. Security & Performance Risks / Rủi Ro Bảo Mật & Hiệu Năng
-- **🛡️ Security / Bảo mật:** *(List specific vulnerability risks and attack vectors. / Rủi ro lỗ hổng và hướng tấn công.)*
-- **⚡ Performance / Hiệu năng:** *(List bottleneck risks. / Rủi ro nghẽn cổ chai, timeout.)*
+### 4. Security & Performance Risks
+- **🛡️ Security:** List specific vulnerability risks and attack vectors.
+- **⚡ Performance:** List bottleneck risks (timeout, locking, large payload).
 
-### 5. Missing Information - Questions for PO/Dev / Thông Tin Còn Thiếu - Câu Hỏi Cho PO/Dev
-*(List actionable questions to clarify ambiguities in the requirement before testing begins.)*
-*(Các câu hỏi để làm rõ điểm mờ trước khi viết kịch bản kiểm thử.)*
+### 5. Missing Information — Questions for PO/Dev
+List actionable questions to clarify ambiguities before testing begins.
 
 ---
 
-## 6. HUMAN-IN-THE-LOOP CONFIRMATION & EXPORT PROMPT / XÁC NHẬN & CHỌN ĐỊNH DẠNG XUẤT FILE
-```markdown
+## GATE — S01 Approval
+
+> [!IMPORTANT]
+> STOP after completing the output above. Present the gate below. Do NOT proceed until the user selects an option.
+
+**Export & language defaults:** See `04_SKILL_WORKFLOW_CONTRACT.md § Export & Language defaults`.
+
+```
 ---
-### Human-in-the-Loop Gate Action Required / Yêu cầu Xác nhận:
-Please review the analysis above and select your preferred execution track, optional file export choice, and output language:
-*(Vui lòng xem lại bản phân tích bên trên và chọn luồng thực thi, tùy chọn xuất file, và ngôn ngữ đầu ra:)*
+### ⏸ Human-in-the-Loop Gate — S01 Requirements Analysis
+Review the analysis above, then choose:
 
-1. **Select Action / Execution Track (Chọn Hành Động / Luồng Thực Thi)**:
-   - [ ] **Option A**: Manual Testing Track (Execute Phase 1 & Phase 2 only - Stop after S07 Test Data).
-   - [ ] **Option B**: Automation-ready Planning Track (Execute S01--S07 and deliver a Phase 3 hand-off package).
-   - [ ] **Option C**: Provide answers to Section 5 (Missing Information) to refine analysis.
-   - [ ] **Option STOP**: Pause & stop workflow at this step (Save progress & exit).
+**1. Action:**
+- [ ] Option A — Manual Testing Track (Phase 1 & 2 only, stop after S07)
+        → Next: S02 Requirement Review
+- [ ] Option B — Automation-ready Planning Track (S01–S07, then Phase 3 hand-off package)
+        → Next: S02 Requirement Review
+- [ ] Option C — Provide answers to Section 5 (Missing Information) to refine analysis
+        → Next: Re-present S01 gate
+- [ ] STOP — Save progress & exit workflow
 
-2. **Select File Export Option (Optional / Tùy Chọn Xuất File)**:
-   - [x] **None (Direct Chat Output Only)** [Default / Mặc định - Không xuất file]
-   - [ ] **Export Markdown (.md)**
-   - [ ] **Export HTML (.html)** (Visual Dashboard)
-   - [ ] **Export Excel (.xlsx)** (Structured Table Grid)
-   - [ ] **Export CSV (.csv)** (Import-ready CSV)
+**2. File export (optional):**
+- [x] None (chat only) [default]
+- [ ] Markdown (.md) | HTML (.html) | Excel (.xlsx) | CSV (.csv)
 
-3. **Select Output Language / Chọn Ngôn Ngữ Đầu Ra**:
-   - [ ] **Bilingual — EN + VI**
-   - [x] **English only (Tiếng Anh)** [Default / Mặc định]
-   - [ ] **Vietnamese only (Tiếng Việt)**
+**3. Output language:**
+- [x] English [default] | [ ] Vietnamese | [ ] Bilingual
 ```
