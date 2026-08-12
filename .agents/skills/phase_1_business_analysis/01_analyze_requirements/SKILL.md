@@ -1,6 +1,6 @@
 ---
 name: 01_analyze_requirements
-description: Analyze User Stories, PRDs, and Acceptance Criteria to identify testing scope, uncover implicit requirements, and assess Security/Performance risks. Produces a Requirement Register with stable REQ-*/NFR-* IDs. Supports Human-in-the-loop approval gate with Manual or Automation-ready track selection.
+description: Analyze User Stories, PRDs, and Acceptance Criteria to identify testing scope, uncover implicit requirements, and assess Security/Performance risks. Produces a Requirement Register with stable REQ-*/NFR-* IDs. Supports Human-in-the-loop approval gate with Manual track selection.
 ---
 
 # SKILL S01: REQUIREMENTS ANALYSIS & RISK ASSESSMENT
@@ -68,9 +68,7 @@ Review the analysis above, then choose:
 **1. Action:**
 - [ ] Option A — Manual Testing Track (Phase 1 & 2 only, stop after S07)
         → Next: S02 Requirement Review
-- [ ] Option B — Automation-ready Planning Track (S01–S07, then Phase 3 hand-off package)
-        → Next: S02 Requirement Review
-- [ ] Option C — Provide answers to Section 5 (Missing Information) to refine analysis
+- [ ] Option B — Provide answers to Section 5 (Missing Information) to refine analysis
         → Next: Re-present S01 gate
 - [ ] STOP — Save progress & exit workflow
 

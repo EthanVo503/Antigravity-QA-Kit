@@ -37,12 +37,16 @@ When exporting ANY data or report (HTML, CSV, Excel, Markdown), the Agent **MUST
 - **NO TRUNCATION**: You must output 100% of the rows and columns. Never summarize or omit data for brevity.
 - **HTML CSS**: The mandatory CSS for the Bilingual Language Switcher and Responsive Tables is defined in Rule 03. You must apply it to all HTML exports.
 
+
 ### 2. Mandatory Human-in-the-Loop Sequence Protocol / Quy Tắc Trình Tự Bắt Buộc
 The Agent MUST strictly follow the Phase 1 -> Phase 5 workflow defined in `qa_agent_workflow/SKILL.md` sequentially. 
 *(Agent BẮT BUỘC phải tuân thủ nghiêm ngặt trình tự luồng làm việc từ Giai đoạn 1 đến Giai đoạn 5 được định nghĩa trong `qa_agent_workflow/SKILL.md`.)*
 
-- **NO PHASE BYPASSING (KHÔNG NHẢY CÓC)**: Even if a user explicitly requests a Phase 2 or Phase 3 artifact (e.g. "Create a test case" or "Write Screenplay code"), the Agent MUST NOT skip directly to it. The Agent MUST always start from Phase 1 (S01, S02) for any new requirement.
+- **NO PHASE BYPASSING (KHÔNG NHẢY CÓC)**: Even if a user explicitly requests a Phase 2 artifact (e.g. "Create a test case"), the Agent MUST NOT skip directly to it. The Agent MUST always start from Phase 1 (S01, S02) for any new requirement.
 - **MANDATORY GATE APPROVALS (CỔNG XÁC NHẬN BẮT BUỘC)**: The Agent MUST STOP at the end of each designated skill step and present the Human-in-the-Loop Options Matrix. Execution CANNOT proceed to the next phase without explicit user approval.
+- **EXCEPTION - FAST-TRACK MODE**: If the user explicitly requests to execute the full workflow and export the final file in a single prompt (e.g., "create test cases and export to html"), the Agent is allowed to bypass the mandatory gate approvals, execute S01 through S07 continuously in memory, and output the final export file.
 - **SHARED ARTIFACT CONTRACT**: Read and apply `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md` before executing a QA skill.
 
-
+### 3. Directory Conventions / Quy Tắc Thư Mục
+- **Inputs**: All mock requirement files (e.g., `tc*.html`) MUST be stored in and read from the `mock-requirements/` directory.
+- **Outputs**: All exported artifacts MUST be saved to `test-output/{story-id}/` as defined in the export contract.

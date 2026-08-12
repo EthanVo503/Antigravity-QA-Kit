@@ -1,9 +1,9 @@
 ---
 name: qa_agent_workflow
-description: Interactive human-in-the-loop QA workflow for manual and automation-ready planning through S01--S07, with one approval gate per skill, traceable session artifacts, optional exports, and a clearly separated future automation hand-off.
+description: Interactive human-in-the-loop QA workflow for manual testing through S01--S07, with one approval gate per skill, traceable session artifacts, and optional exports.
 ---
 
-# HUMAN-IN-THE-LOOP QA WORKFLOW (MANUAL & AUTOMATION TRACKS)
+# HUMAN-IN-THE-LOOP QA WORKFLOW (MANUAL TESTING)
 
 This document defines the collaborative workflow between the **Test Architect / User** and **AI Agent (Antigravity)** through S01–S07. Read `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md` before starting.
 
@@ -20,23 +20,16 @@ sequenceDiagram
     Architect->>Agent: 1. Provide User Story
     Agent-->>Architect: 2. Execute one approved skill at a time (S01 → S07)
 
-    alt Manual Testing Track (Phase 1 & 2 only)
-        Agent-->>Architect: 3. Deliver Complete Manual Test Suite (Scenarios, Test Cases, Test Data)
-        Note over Architect, Agent: Process completed for Manual QA execution
-    else Automation-ready Planning Track
-        Note over Architect, Agent: Phase 3–5 skills are not installed
-        Agent-->>Architect: 4. Deliver approved S01–S07 artifacts + Phase 3 hand-off package
-    end
+    Agent-->>Architect: 3. Deliver Complete Manual Test Suite (Scenarios, Test Cases, Test Data)
+    Note over Architect, Agent: Process completed for Manual QA execution
 ```
 
 ---
 
-## 2. TRACK SELECTION
+## 2. WORKFLOW SCOPE
 
 > [!IMPORTANT]
-> **Track 1 — Manual Testing Track**: Executes Phase 1 (S01, S02) and Phase 2 (S03–S07). Ends cleanly after S07 with a complete test suite (test plan, scenarios, BDD test cases, synthetic test data) ready for manual QA execution.
->
-> **Track 2 — Automation-ready Planning Track**: Executes Phase 1 and Phase 2 through S07, then delivers a Phase 3 hand-off package (approved specs + traceability + test data). Does not execute Phases 3–5 because no executable skills for those phases are installed.
+> **Manual Testing Workflow**: Executes Phase 1 (S01, S02) and Phase 2 (S03–S07). Ends cleanly after S07 with a complete test suite (test plan, scenarios, BDD test cases, synthetic test data) ready for manual QA execution.
 
 ---
 
@@ -57,23 +50,9 @@ sequenceDiagram
 
 ### Phase 1 & 2 — S01 to S07 (one approved skill per turn)
 
-**S01, S02, S03**: Analyze the User Story, check `.agents/rules/`, maintain session artifacts, render one skill output, and stop at its gate. Track selection (Manual or Automation-ready) is confirmed at the S01 gate.
+**S01, S02, S03**: Analyze the User Story, check `.agents/rules/`, maintain session artifacts, render one skill output, and stop at its gate.
 
-**S04 to S07**: Execute each skill only after approval at the preceding gate. At S07:
-- *Manual Track*: Deliver the complete Manual Test Suite → offer Cleanup → end workflow.
-- *Automation-ready Track*: Deliver the Phase 3 hand-off package (all approved S01–S07 artifacts) → offer Cleanup → end workflow.
-
-### Phase 3 — Future Implementation Hand-off (NOT INSTALLED)
-
-Do not generate Phase 3 code from this workflow. State that an executable Phase 3 skill is required and hand over the approved S01–S07 artifacts.
-
-**Gate options at hand-off:**
-- **Option A**: End with the Phase 3 hand-off package.
-- **Option B**: Request or install an executable Phase 3 skill before beginning implementation.
-
-### Phase 4 & 5 — Not Implemented as Skills
-
-Do not imply that CI/CD integration or self-healing will run from this workflow. Add executable skills first, then define their gates and artifact inputs.
+**S04 to S07**: Execute each skill only after approval at the preceding gate. At S07, deliver the complete Manual Test Suite → offer Cleanup → end workflow.
 
 ---
 
@@ -86,7 +65,7 @@ Do not imply that CI/CD integration or self-healing will run from this workflow.
 
 - **CLEAN-SAFE** *(Recommended)*: Delete temp files, empty directories, compiled `.class` files, and brain temp media > 3 days.
   - Command: `powershell -ExecutionPolicy Bypass -File "scripts\cleanup.ps1" -Mode safe -Verbose`
-  - Scope: Workspace temp + Maven `target/` + `.tempmediaStorage` (> 3 days) + browser scratchpad (> 7 days).
+  - Scope: Workspace temp + `.tempmediaStorage` (> 3 days) + browser scratchpad (> 7 days).
 
 - **CLEAN-DEEP**: Safe cleanup + keep only the 1 latest HTML report per story in `test-output/`.
   - Command: `powershell -ExecutionPolicy Bypass -File "scripts\cleanup.ps1" -Mode deep -Verbose`
@@ -101,8 +80,7 @@ Do not imply that CI/CD integration or self-healing will run from this workflow.
 | Category | Target | Safe | Deep |
 |---|---|---|---|
 | Temp files | `*.tmp`, `*.temp`, `*.bak`, `*.swp`, `*.DS_Store` | ✓ | ✓ |
-| Empty dirs | Empty folders (excl. `.git`, `.agents`, `src`) | ✓ | ✓ |
-| Java artifacts | `target/` directory, `*.class` files | ✓ | ✓ |
+| Empty dirs | Empty folders (excl. `.git`, `.agents`) | ✓ | ✓ |
 | Brain temp media | `.tempmediaStorage` files > 3 days old | ✓ | ✓ |
 | Browser scratchpad | `brain/*/browser/` files > 7 days old | ✓ | ✓ |
 | Old test reports | `test-output/` older HTML reports (keep latest per story) | ✗ | ✓ |

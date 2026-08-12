@@ -5,7 +5,7 @@ This contract applies to every QA skill in `.agents/skills/`.
 ## Execution boundary
 
 - Execute exactly one skill per user-approved gate. Never batch S01--S07.
-- The implemented workflow ends after S07. The Automation-ready track produces approved specifications, traceability, and test data for a later Phase 3 implementation request; it does not claim to generate code, CI/CD, or self-healing until executable Phase 3--5 skills are added.
+- The implemented workflow ends after S07. It produces a complete test suite (test plan, scenarios, BDD test cases, synthetic test data) ready for manual QA execution.
 - Treat missing or unverified information as a question, assumption, or `UNTESTABLE` item. Never convert it into a product fact.
 
 ## Session artifact contract

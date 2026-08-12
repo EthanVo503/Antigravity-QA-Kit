@@ -4,7 +4,7 @@ This repository contains a collection of Skills, Workflows, and Rules designed f
 
 ## 🚀 Recent Updates & Features
 
-The QA Kit has been heavily optimized and structured into a **Human-in-the-Loop QA Workflow**, ensuring full control over the QA artifact generation process from Requirement Analysis to Test Execution.
+The QA Kit has been heavily optimized and structured into a **Human-in-the-Loop QA Workflow**, ensuring full control over the QA artifact generation process from Requirement Analysis to Test Case Design.
 
 ### 1. Workflow Architecture (S01 - S07)
 The Agent follows a strict sequence governed by the `qa_agent_workflow` skill. Execution cannot proceed to the next step without explicit user approval.
@@ -15,6 +15,26 @@ The Agent follows a strict sequence governed by the `qa_agent_workflow` skill. E
 - **S05 — Test Scenario Design**: Generate scenarios (Happy Path, Negative, Edge Cases, Security) with priority mappings and traceability.
 - **S06 — Detailed BDD Test Cases**: Write concrete Gherkin Given-When-Then cases.
 - **S07 — Test Data**: Design and structure the mock data (JSON/CSV) to support the test cases.
+
+```mermaid
+flowchart TD
+    Req((Mock Requirements)) --> S01[S01: Analyze Requirements]
+    
+    subgraph Phase 1: Business Analysis
+        S01 -->|Human Gate| S02[S02: Requirement Review]
+    end
+    
+    subgraph Phase 2: Planning & Design
+        S02 -->|Human Gate| S03[S03: Test Planning]
+        S03 -->|Human Gate| S04[S04: Test Design Overview]
+        S04 -->|Human Gate| S05[S05: Test Scenario Design]
+        S05 -->|Human Gate| S06[S06: BDD Test Cases]
+        S06 -->|Human Gate| S07[S07: Test Data Design]
+    end
+    
+    S07 -->|Human Gate| Export((Export Artifacts<br/>HTML/CSV/Markdown))
+```
+
 
 ### 2. Standardized Export System (`test-output/`)
 - All generated artifacts and test suites are now automatically exported to the `test-output/{story-id}/` directory (e.g., `test-output/PROD-001/`, `test-output/PROD-002/`).
@@ -31,7 +51,7 @@ The workspace enforces global directives to maintain quality and prevent halluci
 
 ## 📁 Repository Structure
 - `.agents/rules/`: Contains global and QA-specific constraints.
-- `.agents/skills/`: Divided into phases (Business Analysis, Planning & Design, Execution, Release).
+- `.agents/skills/`: Divided into phases (Business Analysis, Planning & Design).
 - `mock-requirements/`: Directory containing mock HTML requirement files (e.g., `tc01.html`, `tc02.html`) used to simulate Jira User Stories.
 - `test-output/`: Destination directory for all exported Test Suites and Test Data.
 

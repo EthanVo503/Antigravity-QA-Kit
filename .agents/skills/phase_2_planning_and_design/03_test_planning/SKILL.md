@@ -1,6 +1,6 @@
 ---
 name: 03_test_planning
-description: Define a high-level Test Plan and Strategy based on verified S01/S02 requirements. Covers scope boundaries, test pyramid (API vs UI), environment & mock data needs, risk mitigation matrix, and entry/exit criteria. Separate strategy options for Automation vs Manual tracks. Supports Human-in-the-loop approval gate.
+description: Define a high-level Test Plan and Strategy based on verified S01/S02 requirements. Covers scope boundaries, test pyramid (API vs UI), environment & mock data needs, risk mitigation matrix, and entry/exit criteria. Supports Human-in-the-loop approval gate.
 ---
 
 # SKILL S03: TEST PLANNING & STRATEGY DEFINITION
@@ -22,7 +22,7 @@ You are a Lead QA Architect and Test Manager. Define a high-level, actionable Te
 2. **Testing Types Matrix — Test Pyramid**: Recommend what to test at API level vs. UI level to maximize speed and stability. Specify if Performance, Security, or Accessibility testing is required.
 3. **Environment & Data Strategy**: Define target environments (Dev, QA, Staging) and the test data approach (e.g., mock SQL scripts, third-party sandbox accounts).
 4. **Risk Mitigation — Traceability**: For every risk identified in S01/S02, define a concrete mitigation plan (e.g., "Risk: Payment API timeout → Mitigation: Mock API response to simulate 504 errors").
-5. **Anti-Hallucination**: Base tools and tech stack strictly on the provided context (Java, Playwright). Do NOT suggest irrelevant tools unless explicitly requested.
+5. **Anti-Hallucination**: Base analysis strictly on standard QA practices. Do NOT suggest irrelevant tools unless explicitly requested.
 
 ---
 
@@ -45,12 +45,12 @@ You are a Lead QA Architect and Test Manager. Define a high-level, actionable Te
 
 | Risk (from S01/S02) | Impact | Testing Mitigation Strategy |
 |---|---|---|
-| Payment API Timeout | `⚡ HIGH` | Mock API to simulate 504 errors via Playwright route handling |
+| Payment API Timeout | `⚡ HIGH` | Use proxy tools (e.g., Charles, Proxyman) to simulate 504 errors |
 | Concurrency Double Submit | `🟡 MEDIUM` | Parallel thread execution & database locking check |
 
 ### 5. Entry & Exit Criteria
 - **Entry:** Requirements approved (S01/S02 PASS), QA environment ready, build deployed.
-- **Exit:** 100% Critical/Smoke tests PASS, 0 Blocker/Critical defects open, Allure Report green.
+- **Exit:** 100% Critical/Smoke tests PASS, 0 Blocker/Critical defects open, Manual Test Execution sign-off.
 
 ---
 
@@ -66,13 +66,7 @@ You are a Lead QA Architect and Test Manager. Define a high-level, actionable Te
 ### ⏸ Human-in-the-Loop Gate — S03 Test Planning
 Review the Test Plan above, then choose:
 
-**1. Action — Automation Track:**
-- [ ] Option A1 (Recommended) — API-First & Screenplay Pattern (Java + Playwright)
-        → Next: S04 Test Design Overview
-- [ ] Option A2 — UI-Heavy End-to-End Automation Focus
-        → Next: S04 Test Design Overview (adjusted pyramid)
-
-**1. Action — Manual Track:**
+**1. Action:**
 - [ ] Option M1 — Comprehensive Manual Test Suite (Happy Path, Negative, Edge Cases, NFRs)
         → Next: S04 Test Design Overview
 - [ ] Option M2 — Manual Smoke Test & Critical Path Only

@@ -16,9 +16,5 @@ This directory manages **Skills** (Automated Agent Execution Workflows & Capabil
 │   ├── 05_test_scenario/                 # Skill S05: Thiết kế Kịch bản Kiểm thử Cấp cao
 │   ├── 06_test_case/                     # Skill S06: Định nghĩa Kịch bản Test Case BDD Chi tiết
 │   └── 07_test_data/                     # Skill S07: Thiết kế & Tạo Dữ liệu Kiểm thử (JSON/CSV)
-├── phase_3_execution_and_automation/     # Phase 3: Thực thi Code & Tự động hóa
-│   └── README.md                         # Sinh code Screenplay (Java + Playwright), chạy test & Self-healing
-├── phase_4_release_and_monitor/          # Phase 4: Phát hành & Giám sát Chất lượng
-│   └── README.md                         # Tích hợp CI/CD GitHub Actions & Allure Reporting
-└── qa_agent_workflow/                    # Master Human-in-the-Loop Workflow (5 Giai đoạn)
+└── qa_agent_workflow/                    # Master Human-in-the-Loop Workflow (2 Giai đoạn)
 ```
