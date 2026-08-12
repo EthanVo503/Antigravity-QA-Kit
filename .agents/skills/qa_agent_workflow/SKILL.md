@@ -29,7 +29,7 @@ sequenceDiagram
 ## 2. WORKFLOW SCOPE
 
 > [!IMPORTANT]
-> **Manual Testing Workflow**: Executes Phase 1 (S01, S02) and Phase 2 (S03–S07). Ends cleanly after S07 with a complete test suite (test plan, scenarios, BDD test cases, synthetic test data) ready for manual QA execution.
+> **Manual Testing Workflow**: Executes Phase 1 (S01, S02) and Phase 2 (S03–S06, with S07 being optional). Ends cleanly after S06 (or S07 if chosen) with a complete test suite (test plan, scenarios, BDD test cases, and optionally synthetic test data) ready for manual QA execution.
 
 ---
 
@@ -52,7 +52,7 @@ sequenceDiagram
 
 **S01, S02, S03**: Analyze the User Story, check `.agents/rules/`, maintain session artifacts, render one skill output, and stop at its gate.
 
-**S04 to S07**: Execute each skill only after approval at the preceding gate. At S07, deliver the complete Manual Test Suite → offer Cleanup → end workflow.
+**S04 to S07**: Execute each skill only after approval at the preceding gate. At S06, offer to stop and export, or proceed to optional S07 (Test Data Design). Upon completion, deliver the complete Manual Test Suite → offer Cleanup → end workflow.
 
 ---
 

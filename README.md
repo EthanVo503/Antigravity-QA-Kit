@@ -29,10 +29,11 @@ flowchart TD
         S03 -->|Human Gate| S04[S04: Test Design Overview]
         S04 -->|Human Gate| S05[S05: Test Scenario Design]
         S05 -->|Human Gate| S06[S06: BDD Test Cases]
-        S06 -->|Human Gate| S07[S07: Test Data Design]
+        S06 -.->|Option: Yes| S07[S07: Test Data Design]
     end
     
-    S07 -->|Human Gate| Export((Export Artifacts<br/>HTML/CSV/Markdown))
+    S06 -->|Option: No / Stop| Export((Export Artifacts<br/>HTML/CSV/Markdown))
+    S07 -->|Human Gate| Export
 ```
 
 
