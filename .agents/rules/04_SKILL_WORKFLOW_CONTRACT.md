@@ -32,7 +32,7 @@ These rules apply uniformly to ALL skills. Skills must NOT duplicate them; link 
 
 - **Default**: Output to chat only. Do NOT create files unless the user explicitly requests an export.
 - **Output directory**: All exported files MUST be saved to `test-output/{story-id}/` relative to the workspace root (e.g., `test-output/PROD-001/`). Create the directory if it does not exist. Never save exports directly to the workspace root or any other path.
-- **Naming convention**: `{story-id}_{skill-range}_{type}.{ext}` — e.g., `PROD-001_S01-S07_manual-suite.html`, `PROD-001_S07_test-data.json`.
+- **Naming convention**: `{story-id}_{skill-range}_{type}_{YYYYMMDD_HHMMSS}.{ext}` — e.g., `PROD-001_S01-S07_manual-suite_20260812_222022.html`, `PROD-001_S07_test-data_20260812_222022.json`.
 - **Supported formats**: Markdown (`.md`), HTML (`.html`), Excel (`.xlsx`), CSV (`.csv`), JSON (`.json` — S07 only).
 - **HTML**: Must use the dark-mode CSS + bilingual Language Switcher defined in `03_EXPORT_FORMAT_RULES.md`. Initial view is set by the user's language choice; the file always contains both languages.
 - **CSV**: RFC 4180. Values with commas/newlines must be double-quoted.

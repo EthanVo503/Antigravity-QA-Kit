@@ -67,19 +67,19 @@ You are a Lead QA Architect and Test Manager. Define a high-level, actionable Te
 Review the Test Plan above, then choose:
 
 **1. Action:**
-- [ ] Option M1 — Comprehensive Manual Test Suite (Happy Path, Negative, Edge Cases, NFRs)
+- [ ] Option A — Comprehensive Manual Test Suite (Happy Path, Negative, Edge Cases, NFRs)
         → Next: S04 Test Design Overview
-- [ ] Option M2 — Manual Smoke Test & Critical Path Only
+- [ ] Option B — Manual Smoke Test & Critical Path Only
         → Next: S04 Test Design Overview (narrowed scope)
 
-**1. Control:**
+**2. Control:**
 - [ ] Option C — Request scope or mitigation changes → Re-present S03 gate
 - [ ] STOP — Save progress & exit workflow
 
-**2. File export (optional):**
+**3. File export (optional):**
 - [x] None (chat only) [default]
 - [ ] Markdown (.md) | HTML (.html) | Excel (.xlsx) | CSV (.csv)
 
-**3. Output language:**
+**4. Output language:**
 - [x] English [default] | [ ] Vietnamese | [ ] Bilingual
 ```

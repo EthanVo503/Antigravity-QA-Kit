@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROD-002 Manual Test Suite</title>
+<style>
+/* REQUIRED CSS PATTERN FOR HTML REPORTS */
+:root {
+  --bg: #0d1117; --bg-card: #161b22; --bg-card2: #1c2128; --bg-hover: #21262d;
+  --border: #30363d; --border-light: #21262d;
+  --text-primary: #e6edf3; --text-secondary: #8b949e; --text-muted: #656d76;
+  --accent-blue: #388bfd; --accent-purple: #a5a0ff; --accent-green: #3fb950;
+  --accent-yellow: #d29922; --accent-orange: #f0883e; --accent-red: #f85149;
+  --accent-teal: #39d353;
+  --p1: #f85149; --p2: #f0883e; --p3: #d29922; --p4: #8b949e;
+  --pass-bg: rgba(63,185,80,.12); --pass-border: rgba(63,185,80,.3);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
+
+/* ===== BILINGUAL CONTENT RULES ===== */
+.t-vi { display: inline; }
+.t-en { display: block; font-size: .88em; font-style: italic; color: var(--text-muted); margin-top: 2px; border-left: 2px solid var(--border); padding-left: 8px; }
+.t-en-inline { display: inline; font-style: italic; color: var(--text-muted); font-size: .9em; }
+.t-sep { display: none; }
+
+body.mode-vi .t-en, body.mode-vi .t-en-inline, body.mode-vi .t-sep { display: none; }
+body.mode-en .t-vi, body.mode-en .t-sep { display: none; }
+body.mode-en .t-en { display: block; font-style: normal; color: var(--text-primary); border-left: none; padding-left: 0; margin-top: 0; }
+body.mode-en .t-en-inline { display: inline; font-style: normal; color: var(--text-primary); font-size: 1em; }
+body.mode-bilingual .t-vi { display: inline; }
+body.mode-bilingual .t-en { display: block; }
+
+/* ===== UI COMPONENTS ===== */
+.lang-bar { position: sticky; top: 0; z-index: 1000; background: rgba(13,17,23,.96); border-bottom: 1px solid rgba(56,139,253,.25); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; padding: 8px 48px; gap: 16px; }
+.lang-bar-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+.lang-btns { display: flex; gap: 4px; }
+.lang-btn { background: var(--bg-card2); border: 1px solid var(--border); color: var(--text-secondary); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; cursor: pointer; transition: all .2s; }
+.lang-btn:hover, .lang-btn.active { border-color: var(--accent-blue); color: var(--accent-blue); }
+.lang-btn.active { background: linear-gradient(135deg, #388bfd22, #a5a0ff22); }
+.page-header { background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a1f2e 100%); border-bottom: 1px solid var(--border); padding: 28px 48px; position: relative; overflow: hidden; }
+.header-title { font-size: 30px; font-weight: 800; background: linear-gradient(135deg, #e6edf3, #388bfd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.container { max-width: 1400px; margin: 0 auto; padding: 28px 48px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; border-top: 3px solid var(--kpi-color, #388bfd); }
+.coverage-banner { background: linear-gradient(135deg, rgba(63,185,80,.1), rgba(63,185,80,.05)); border: 1px solid rgba(63,185,80,.3); border-radius: 12px; padding: 18px 24px; display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; margin-top: 36px; }
+.tc-list { display: flex; flex-direction: column; gap: 14px; }
+.tc-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.tc-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--bg-card2); border-bottom: 1px solid var(--border); cursor: pointer; }
+.tc-title-wrapper { display: flex; align-items: center; gap: 10px; }
+.tc-body { display: none; padding: 18px; }
+.tc-card.open .tc-body { display: block; }
+.badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+.badge-p1 { background: rgba(248,81,73,.2); color: var(--p1); border: 1px solid rgba(248,81,73,.3); }
+.badge-p2 { background: rgba(240,136,62,.2); color: var(--p2); border: 1px solid rgba(240,136,62,.3); }
+.badge-p3 { background: rgba(210,153,34,.2); color: var(--p3); border: 1px solid rgba(210,153,34,.3); }
+.matrix-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+.matrix-table th { background: var(--bg-card2); color: var(--text-secondary); padding: 9px 12px; text-align: left; border: 1px solid var(--border); }
+.matrix-table td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text-secondary); }
+
+.gherkin-step { display: flex; margin-bottom: 8px; font-family: Consolas, monospace; font-size: 13px; }
+.gherkin-keyword { font-weight: bold; color: var(--accent-purple); width: 60px; flex-shrink: 0; }
+.gherkin-text { color: var(--text-primary); }
+</style>
+</head>
+<body class="mode-bilingual">
+
+<div class="lang-bar">
+    <div class="lang-bar-label">LANGUAGE / NGÔN NGỮ</div>
+    <div class="lang-btns">
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn active" onclick="setLang('bilingual')">EN/VI</button>
+    </div>
+</div>
+
+<div class="page-header">
+    <div class="header-title">PROD-002 Manual Test Suite</div>
+    <p style="color: var(--text-secondary); margin-top: 10px;">
+        <span class="t-en">Generated from Human-in-the-Loop S01-S06 execution.</span>
+        <span class="t-vi">Được khởi tạo từ quy trình Human-in-the-Loop S01-S06.</span>
+    </p>
+</div>
+
+<div class="container">
+    <div class="kpi-grid">
+        <div class="kpi-card" style="--kpi-color: var(--accent-blue);">
+            <div style="font-size: 24px; font-weight: bold; color: var(--accent-blue);">06</div>
+            <div style="font-size: 12px; font-weight: bold; color: var(--text-secondary);">
+                <span class="t-en">REQUIREMENTS (ACs/NFRs)</span><span class="t-vi">YÊU CẦU (ACs/NFRs)</span>
+            </div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--accent-green);">
+            <div style="font-size: 24px; font-weight: bold; color: var(--accent-green);">10</div>
+            <div style="font-size: 12px; font-weight: bold; color: var(--text-secondary);">
+                <span class="t-en">TEST CASES</span><span class="t-vi">TEST CASES</span>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-header">
+        <span class="t-en">S06: Detailed BDD Test Cases</span>
+        <span class="t-vi">S06: Chi tiết Kịch bản Test Case (BDD)</span>
+    </h2>
+    <div class="tc-list">
+        
+        <!-- TC-01 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p1">P1</span>
+                    <strong style="color: var(--accent-blue);">TC-01</strong>
+                    <span>
+                        <span class="t-en">[TS-001] Verify Keyword Search with valid input (ECP)</span>
+                        <span class="t-vi">[TS-001] Xác minh Tìm kiếm với từ khóa hợp lệ (ECP)</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>REQ-001</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Keyword="Laptop"</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is on the All Products page</span><span class="t-vi">Người dùng đang ở trang Tất cả Sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User enters "Laptop" into the Search Input</span><span class="t-vi">Người dùng nhập "Laptop" vào ô Tìm kiếm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">And</div>
+                    <div class="gherkin-text"><span class="t-en">Clicks the Search Button</span><span class="t-vi">Nhấn nút Tìm kiếm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">System displays products containing "Laptop" in name or description</span><span class="t-vi">Hệ thống hiển thị các sản phẩm chứa từ "Laptop" trong tên hoặc mô tả</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-02 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p3">P3</span>
+                    <strong style="color: var(--accent-blue);">TC-02</strong>
+                    <span>
+                        <span class="t-en">[TS-008] Verify Keyword Search boundary max length (BVA)</span>
+                        <span class="t-vi">[TS-008] Xác minh giới hạn độ dài từ khóa tìm kiếm (BVA 100 chars)</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>NFR-001</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Keyword="a" (100 times)</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is on the All Products page</span><span class="t-vi">Người dùng đang ở trang Tất cả Sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User enters exactly 100 characters into the Search Input</span><span class="t-vi">Người dùng nhập chính xác 100 ký tự vào ô Tìm kiếm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">The input is accepted and search executes successfully</span><span class="t-vi">Đầu vào được chấp nhận và thực thi tìm kiếm thành công</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-03 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p3">P3</span>
+                    <strong style="color: var(--accent-blue);">TC-03</strong>
+                    <span>
+                        <span class="t-en">[TS-008] Verify Keyword Search exceeds max length (BVA)</span>
+                        <span class="t-vi">[TS-008] Xác minh nhập từ khóa vượt quá độ dài tối đa (BVA 101 chars)</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>NFR-001</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Keyword="a" (101 times)</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is on the All Products page</span><span class="t-vi">Người dùng đang ở trang Tất cả Sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User attempts to paste 101 characters into the Search Input</span><span class="t-vi">Người dùng cố gắng dán 101 ký tự vào ô Tìm kiếm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">The input is truncated to 100 characters OR an error is shown</span><span class="t-vi">Đầu vào bị cắt bớt còn 100 ký tự HOẶC hiển thị thông báo lỗi</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-04 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p2">P2</span>
+                    <strong style="color: var(--accent-blue);">TC-04</strong>
+                    <span>
+                        <span class="t-en">[TS-009] Verify XSS Prevention in Search Input</span>
+                        <span class="t-vi">[TS-009] Xác minh ngăn chặn XSS trên ô Tìm kiếm</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>Assumption (Security)</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>&lt;script&gt;alert('XSS')&lt;/script&gt;</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is on the All Products page</span><span class="t-vi">Người dùng đang ở trang Tất cả Sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User enters an XSS payload into the Search Input and submits</span><span class="t-vi">Người dùng nhập payload XSS vào ô Tìm kiếm và Submit</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">The script is not executed</span><span class="t-vi">Mã script KHÔNG bị thực thi</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">And</div>
+                    <div class="gherkin-text"><span class="t-en">The payload is safely escaped on the UI</span><span class="t-vi">Payload được escape an toàn (hiển thị dạng text thường) trên UI</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-05 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p1">P1</span>
+                    <strong style="color: var(--accent-blue);">TC-05</strong>
+                    <span>
+                        <span class="t-en">[TS-002] Verify Price Filter with Valid Min/Max</span>
+                        <span class="t-vi">[TS-002] Xác minh Lọc giá với khoảng Min/Max hợp lệ</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>REQ-002</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Min=10, Max=1000</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is on the All Products page</span><span class="t-vi">Người dùng đang ở trang Tất cả Sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User enters Min Price "10" and Max Price "1000"</span><span class="t-vi">Người dùng nhập Giá Min "10" và Giá Max "1000"</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">And</div>
+                    <div class="gherkin-text"><span class="t-en">Clicks Apply Filter</span><span class="t-vi">Nhấn Áp dụng bộ lọc</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">System displays products priced between 10 and 1000</span><span class="t-vi">Hệ thống hiển thị các sản phẩm có giá từ 10 đến 1000</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-06 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p3">P3</span>
+                    <strong style="color: var(--accent-blue);">TC-06</strong>
+                    <span>
+                        <span class="t-en">[TS-006] Verify Price Filter Error (Min > Max)</span>
+                        <span class="t-vi">[TS-006] Xác minh báo lỗi Lọc giá (Min > Max)</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>REQ-002</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Min=1000, Max=10</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is on the All Products page</span><span class="t-vi">Người dùng đang ở trang Tất cả Sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User enters Min Price "1000" and Max Price "10"</span><span class="t-vi">Người dùng nhập Giá Min "1000" và Giá Max "10"</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">And</div>
+                    <div class="gherkin-text"><span class="t-en">Clicks Apply Filter</span><span class="t-vi">Nhấn Áp dụng bộ lọc</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">System blocks action and shows validation error</span><span class="t-vi">Hệ thống chặn hành động và hiển thị thông báo lỗi (Validation Error)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-07 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p2">P2</span>
+                    <strong style="color: var(--accent-blue);">TC-07</strong>
+                    <span>
+                        <span class="t-en">[TS-003] Verify Category Filter Application</span>
+                        <span class="t-vi">[TS-003] Xác minh áp dụng bộ lọc Danh mục</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>REQ-003, NFR-002</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Category="Electronics"</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is on the All Products page</span><span class="t-vi">Người dùng đang ở trang Tất cả Sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User selects the "Electronics" category</span><span class="t-vi">Người dùng chọn danh mục "Electronics"</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">System displays only products within the Electronics category</span><span class="t-vi">Hệ thống chỉ hiển thị các sản phẩm thuộc danh mục Electronics</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">And</div>
+                    <div class="gherkin-text"><span class="t-en">Other category options are deselected (single choice only)</span><span class="t-vi">Các lựa chọn danh mục khác bị bỏ chọn (chỉ cho phép chọn 1)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-08 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p2">P2</span>
+                    <strong style="color: var(--accent-blue);">TC-08</strong>
+                    <span>
+                        <span class="t-en">[TS-004] Verify Sorting Options (Price Low to High)</span>
+                        <span class="t-vi">[TS-004] Xác minh tính năng Sắp xếp (Giá Thấp đến Cao)</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>REQ-004</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Sort="Price: Low to High"</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">System displays a list of mixed-price products</span><span class="t-vi">Hệ thống đang hiển thị danh sách sản phẩm với các mức giá lộn xộn</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User selects "Price: Low to High" from Sorting Dropdown</span><span class="t-vi">Người dùng chọn "Giá: Thấp đến Cao" từ Dropdown Sắp xếp</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">Products are reordered by ascending price</span><span class="t-vi">Sản phẩm được sắp xếp lại theo giá tăng dần</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-09 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p2">P2</span>
+                    <strong style="color: var(--accent-blue);">TC-09</strong>
+                    <span>
+                        <span class="t-en">[TS-005] Verify Empty State UI</span>
+                        <span class="t-vi">[TS-005] Xác minh giao diện Empty State (Không tìm thấy)</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>Assumption (Empty State)</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Keyword="NoMatchItem123"</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is on the All Products page</span><span class="t-vi">Người dùng đang ở trang Tất cả Sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User applies a search/filter combination that matches 0 products</span><span class="t-vi">Người dùng áp dụng tổ hợp tìm kiếm/lọc trả về 0 sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">The product grid is cleared</span><span class="t-vi">Lưới sản phẩm bị làm trống</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">And</div>
+                    <div class="gherkin-text"><span class="t-en">System displays "No products found matching your criteria"</span><span class="t-vi">Hệ thống hiển thị thông báo "Không tìm thấy sản phẩm nào"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TC-10 -->
+        <div class="tc-card">
+            <div class="tc-header" onclick="this.parentElement.classList.toggle('open')">
+                <div class="tc-title-wrapper">
+                    <span class="badge badge-p3">P3</span>
+                    <strong style="color: var(--accent-blue);">TC-10</strong>
+                    <span>
+                        <span class="t-en">[TS-007] Verify Pagination Reset on Filter Change</span>
+                        <span class="t-vi">[TS-007] Xác minh Reset Phân trang khi đổi Bộ lọc</span>
+                    </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">▼</div>
+            </div>
+            <div class="tc-body">
+                <div style="margin-bottom: 12px; font-size: 12px;">
+                    <span style="color: var(--text-muted);">Traceability:</span> <strong>REQ-004, Assumption</strong> | <span style="color: var(--text-muted);">Data:</span> <strong>Sort="Newest" on Page 3</strong>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Given</div>
+                    <div class="gherkin-text"><span class="t-en">User is viewing Page 3 of the product list</span><span class="t-vi">Người dùng đang xem Trang 3 của danh sách sản phẩm</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">When</div>
+                    <div class="gherkin-text"><span class="t-en">User changes the Sort option to "Newest"</span><span class="t-vi">Người dùng đổi tùy chọn Sắp xếp thành "Mới nhất"</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">Then</div>
+                    <div class="gherkin-text"><span class="t-en">System applies the sorting</span><span class="t-vi">Hệ thống áp dụng sắp xếp</span></div>
+                </div>
+                <div class="gherkin-step">
+                    <div class="gherkin-keyword">And</div>
+                    <div class="gherkin-text"><span class="t-en">User is automatically redirected back to Page 1</span><span class="t-vi">Người dùng tự động được chuyển về Trang 1</span></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function setLang(mode) {
+    document.body.className = 'mode-' + mode;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

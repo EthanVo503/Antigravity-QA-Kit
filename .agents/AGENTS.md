@@ -35,6 +35,7 @@ When exporting ANY data or report (HTML, CSV, Excel, Markdown), the Agent **MUST
 *(Khi xuất bất kỳ dữ liệu hay báo cáo nào, Agent **BẮT BUỘC** phải tuân thủ nghiêm ngặt các quy tắc được định nghĩa trong `03_EXPORT_FORMAT_RULES.md`.)*
 
 - **NO TRUNCATION**: You must output 100% of the rows and columns. Never summarize or omit data for brevity.
+- **100% PHASES TABS (CRITICAL)**: When exporting HTML, you MUST include ALL phases (S01 to S07). Do NOT omit S01, S02, S03, S04, S05, or S07 tabs just to focus on S06 Test Cases. The HTML report must be a COMPLETE, untruncated suite.
 - **HTML CSS**: The mandatory CSS for the Bilingual Language Switcher and Responsive Tables is defined in Rule 03. You must apply it to all HTML exports.
 
 
@@ -42,11 +43,13 @@ When exporting ANY data or report (HTML, CSV, Excel, Markdown), the Agent **MUST
 The Agent MUST strictly follow the Phase 1 -> Phase 5 workflow defined in `qa_agent_workflow/SKILL.md` sequentially. 
 *(Agent BẮT BUỘC phải tuân thủ nghiêm ngặt trình tự luồng làm việc từ Giai đoạn 1 đến Giai đoạn 5 được định nghĩa trong `qa_agent_workflow/SKILL.md`.)*
 
-- **NO PHASE BYPASSING (KHÔNG NHẢY CÓC)**: Even if a user explicitly requests a Phase 2 artifact (e.g. "Create a test case"), the Agent MUST NOT skip directly to it. The Agent MUST always start from Phase 1 (S01, S02) for any new requirement.
-- **MANDATORY GATE APPROVALS (CỔNG XÁC NHẬN BẮT BUỘC)**: The Agent MUST STOP at the end of each designated skill step and present the Human-in-the-Loop Options Matrix. Execution CANNOT proceed to the next phase without explicit user approval.
-- **EXCEPTION - FAST-TRACK MODE**: If the user explicitly requests to execute the full workflow and export the final file in a single prompt (e.g., "create test cases and export to html"), the Agent is allowed to bypass the mandatory gate approvals, execute S01 through S07 continuously in memory, and output the final export file.
+- **NO PHASE BYPASSING (KHÔNG NHẢY CÓC)**: Even if a user explicitly requests a Phase 2 artifact (e.g. "Create a test case") or requests an export in a single prompt, the Agent MUST NOT skip directly to it or bypass gates. The Agent MUST always start from Phase 1 (S01, S02) for any new requirement.
+- **MANDATORY GATE APPROVALS (CỔNG XÁC NHẬN BẮT BUỘC)**: The Agent MUST STOP at the end of each designated skill step and present the Human-in-the-Loop Options Matrix. Execution CANNOT proceed to the next phase without explicit user approval, EXCEPT when FAST-TRACK MODE is active.
+- **FAST-TRACK MODE EXCEPTION**: Fast-track or batch execution (running multiple steps sequentially without stopping) is ONLY allowed if the user explicitly requests it (e.g., "Run fast-track mode", "Chạy tự động S01 đến S07"). When activated, the Agent MUST automatically select the option that provides the most detailed and comprehensive result at each gate (e.g., Option A or Option M1) to ensure full coverage of all testing techniques. The Agent will execute all steps to completion and export the final report.
 - **SHARED ARTIFACT CONTRACT**: Read and apply `.agents/rules/04_SKILL_WORKFLOW_CONTRACT.md` before executing a QA skill.
 
 ### 3. Directory Conventions / Quy Tắc Thư Mục
 - **Inputs**: All mock requirement files (e.g., `tc*.html`) MUST be stored in and read from the `mock-requirements/` directory.
 - **Outputs**: All exported artifacts MUST be saved to `test-output/{story-id}/` as defined in the export contract.
+- **Relative Paths Only**: NEVER use absolute paths (e.g., `C:\...` or `D:\...`) in any project documentation, Markdown files, or configurations. All paths MUST be relative to the workspace root.
+- **Export Naming**: All exported file names MUST include a precise timestamp in the format `{YYYYMMDD_HHMMSS}` before the file extension.

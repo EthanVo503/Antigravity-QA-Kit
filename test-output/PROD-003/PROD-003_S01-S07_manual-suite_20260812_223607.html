@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Report - PROD-003 - Shopping Cart</title>
+<style>
+:root{--bg:#0d1117;--bg-card:#161b22;--bg-card2:#1c2128;--bg-hover:#21262d;--border:#30363d;--border-light:#21262d;--text-primary:#e6edf3;--text-secondary:#8b949e;--text-muted:#656d76;--accent-blue:#388bfd;--accent-purple:#a5a0ff;--accent-green:#3fb950;--accent-yellow:#d29922;--accent-orange:#f0883e;--accent-red:#f85149;--accent-teal:#39d353;--p1:#f85149;--p2:#f0883e;--p3:#d29922;--p4:#8b949e;--pass-bg:rgba(63,185,80,.12);--pass-border:rgba(63,185,80,.3);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text-primary);min-height:100vh;line-height:1.6;}
+.t-vi{display:inline;}.t-en{display:block;font-size:.88em;font-style:italic;color:var(--text-muted);margin-top:2px;border-left:2px solid var(--border);padding-left:8px;}.t-sep{display:none;}
+body.mode-en .t-vi,.mode-en .t-sep{display:none;}
+body.mode-en .t-en{display:block;font-style:normal;color:var(--text-primary);border-left:none;padding-left:0;margin-top:0;}
+body.mode-vi .t-en,.mode-vi .t-sep{display:none;}
+body.mode-bilingual .t-vi{display:inline;}body.mode-bilingual .t-en{display:block;}
+.lang-bar{position:sticky;top:0;z-index:1000;background:rgba(13,17,23,.96);border-bottom:1px solid rgba(56,139,253,.25);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:8px 48px;gap:16px;}
+.lang-bar-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);}
+.lang-btns{display:flex;gap:4px;}
+.lang-btn{background:var(--bg-card2);border:1px solid var(--border);color:var(--text-secondary);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;cursor:pointer;transition:all .2s;}
+.lang-btn:hover,.lang-btn.active{border-color:var(--accent-blue);color:var(--accent-blue);}
+.lang-btn.active{background:linear-gradient(135deg,#388bfd22,#a5a0ff22);}
+.page-header{background:linear-gradient(135deg,#0d1117 0%,#161b22 40%,#1a1f2e 100%);border-bottom:1px solid var(--border);padding:36px 48px;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(56,139,253,.08) 0%,transparent 70%);pointer-events:none;}
+.story-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(165,160,255,.12);border:1px solid rgba(165,160,255,.3);color:var(--accent-purple);font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:14px;}
+.header-title{font-size:30px;font-weight:800;background:linear-gradient(135deg,#e6edf3,#a5a0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;}
+.header-subtitle{color:var(--text-secondary);font-size:14px;}
+.header-meta{display:flex;gap:20px;margin-top:18px;flex-wrap:wrap;}
+.header-meta-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);}
+.header-meta-item span{color:var(--text-secondary);font-weight:500;}
+.container{max-width:1400px;margin:0 auto;padding:28px 48px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px;}
+.kpi-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:18px;border-top:3px solid var(--kpi-color,#388bfd);transition:transform .2s;}
+.kpi-card:hover{transform:translateY(-2px);}
+.kpi-label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
+.kpi-value{font-size:28px;font-weight:800;color:var(--text-primary);}
+.kpi-sub{font-size:11px;color:var(--text-muted);margin-top:4px;}
+.coverage-banner{background:var(--pass-bg);border:1px solid var(--pass-border);border-radius:12px;padding:16px 22px;display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.coverage-text{font-size:13px;font-weight:600;color:var(--accent-green);}
+.coverage-sub{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;margin-top:36px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.section-title{font-size:16px;font-weight:700;color:var(--text-primary);}
+.section-count{font-size:12px;color:var(--text-muted);background:var(--bg-card2);border:1px solid var(--border);padding:2px 8px;border-radius:10px;}
+.badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;}
+.badge-p1{background:rgba(248,81,73,.2);color:var(--p1);border:1px solid rgba(248,81,73,.3);}
+.badge-p2{background:rgba(240,136,62,.2);color:var(--p2);border:1px solid rgba(240,136,62,.3);}
+.badge-p3{background:rgba(210,153,34,.2);color:var(--p3);border:1px solid rgba(210,153,34,.3);}
+.badge-p4{background:rgba(139,148,158,.2);color:var(--p4);border:1px solid rgba(139,148,158,.3);}
+.badge-smoke{background:rgba(57,211,83,.15);color:var(--accent-teal);border:1px solid rgba(57,211,83,.25);}
+.badge-reg{background:rgba(56,139,253,.15);color:var(--accent-blue);border:1px solid rgba(56,139,253,.25);}
+.badge-sec{background:rgba(245,80,73,.15);color:#ff7b72;border:1px solid rgba(245,80,73,.25);}
+.badge-assumption{background:rgba(210,153,34,.15);color:var(--accent-yellow);border:1px solid rgba(210,153,34,.25);}
+.tag{display:inline-block;font-size:10px;color:var(--accent-purple);background:rgba(165,160,255,.1);border:1px solid rgba(165,160,255,.2);padding:1px 6px;border-radius:3px;margin:1px;font-family:'JetBrains Mono',monospace;}
+.tc-list{display:flex;flex-direction:column;gap:10px;}
+.tc-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s;}
+.tc-card:hover{border-color:rgba(165,160,255,.4);}
+.tc-card.open{border-color:rgba(165,160,255,.5);}
+.tc-header{display:flex;align-items:center;gap:10px;padding:13px 18px;background:var(--bg-card2);border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.tc-id{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--accent-purple);min-width:56px;}
+.tc-title{flex:1;font-size:13px;font-weight:600;color:var(--text-primary);}
+.tc-badges{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.tc-chevron{color:var(--text-muted);font-size:12px;transition:transform .2s;margin-left:auto;}
+.tc-card.open .tc-chevron{transform:rotate(90deg);}
+.tc-body{display:none;padding:18px;border-top:1px solid var(--border-light);}
+.tc-card.open .tc-body{display:block;}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.tc-field-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:6px;}
+.tc-field-value{font-size:12px;color:var(--text-secondary);line-height:1.7;}
+.gherkin-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;}
+.gherkin-given{color:#79c0ff;}.gherkin-when{color:#ffa657;}.gherkin-then{color:#3fb950;}.gherkin-and{color:#a5a0ff;}.gherkin-but{color:#f85149;}
+.tc-touchpoints{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.touchpoint{font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(165,160,255,.1);border:1px solid rgba(165,160,255,.2);color:var(--accent-purple);padding:2px 7px;border-radius:4px;}
+.data-block{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#a5a0ff;word-break:break-all;}
+.expected-block{background:rgba(63,185,80,.06);border:1px solid rgba(63,185,80,.2);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--accent-green);}
+.assumption-note{background:rgba(210,153,34,.08);border:1px solid rgba(210,153,34,.25);border-radius:6px;padding:8px 12px;font-size:11px;color:var(--accent-yellow);margin-top:10px;}
+.table-responsive{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+.matrix-table{width:100%;border-collapse:collapse;font-size:12px;}
+.matrix-table th{background:var(--bg-card2);color:var(--text-secondary);padding:10px 13px;text-align:left;border:1px solid var(--border);font-weight:600;white-space:nowrap;}
+.matrix-table td{padding:9px 13px;border:1px solid var(--border);color:var(--text-secondary);vertical-align:top;}
+.matrix-table tr:hover td{background:var(--bg-hover);}
+.code-inline{font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--bg-card2);padding:1px 5px;border-radius:3px;color:#a5a0ff;}
+.tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:0;}
+.tab-btn{background:none;border:none;color:var(--text-muted);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:10px 18px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;margin-bottom:-1px;}
+.tab-btn:hover{color:var(--text-secondary);}
+.tab-btn.active{color:var(--accent-purple);border-bottom-color:var(--accent-purple);}
+.tab-content{display:none;}.tab-content.active{display:block;}
+.gap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;}
+.gap-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.gap-id{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-yellow);font-weight:600;margin-bottom:6px;}
+.gap-desc{font-size:12px;color:var(--text-secondary);margin-bottom:8px;}
+.footer{text-align:center;color:var(--text-muted);font-size:12px;padding:40px;border-top:1px solid var(--border);margin-top:40px;}
+@media(max-width:768px){.lang-bar{padding:8px 16px;}.page-header,.container{padding:20px 16px;}.tc-grid{grid-template-columns:1fr;}.kpi-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body class="mode-en">
+
+<div class="lang-bar">
+  <div class="lang-bar-label">🌐 Language</div>
+  <div class="lang-btns">
+    <button class="lang-btn" onclick="setLang('vi',this)">🇻🇳 Tiếng Việt</button>
+    <button class="lang-btn active" onclick="setLang('en',this)">🇬🇧 English</button>
+    <button class="lang-btn" onclick="setLang('bilingual',this)">🌐 Bilingual</button>
+  </div>
+</div>
+
+<div class="page-header">
+  <div class="story-badge">🎯 PROD-003</div>
+  <div class="header-title"><span class="t-en">Shopping Cart Management</span><span class="t-vi">Quản lý giỏ hàng</span></div>
+  <div class="header-subtitle"><span class="t-en">Complete QA Manual Test Suite</span><span class="t-vi">Bộ Test Suite Thủ Công (Hoàn chỉnh)</span></div>
+  <div class="header-meta">
+    <div class="header-meta-item">📅 <span>2026-08-12</span></div>
+    <div class="header-meta-item">👤 <span>Generated by QA-Agent</span></div>
+    <div class="header-meta-item">📊 <span>7 Test Cases</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- KPI GRID -->
+<div class="kpi-grid">
+  <div class="kpi-card" style="--kpi-color:var(--accent-blue)">
+    <div class="kpi-label">Total Test Cases</div>
+    <div class="kpi-value">7</div>
+    <div class="kpi-sub">Across 5 scenarios</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:var(--accent-green)">
+    <div class="kpi-label">Test Coverage</div>
+    <div class="kpi-value">100%</div>
+    <div class="kpi-sub">All ACs covered</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:var(--accent-purple)">
+    <div class="kpi-label">P1 Priority</div>
+    <div class="kpi-value">4</div>
+    <div class="kpi-sub">Critical Paths</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('s01',this)">S01: Requirements</button>
+  <button class="tab-btn" onclick="switchTab('s02',this)">S02: Gap Analysis</button>
+  <button class="tab-btn" onclick="switchTab('s03',this)">S03: Test Plan</button>
+  <button class="tab-btn" onclick="switchTab('s05',this)">S05: Scenarios</button>
+  <button class="tab-btn" onclick="switchTab('s06',this)">S06: Test Cases</button>
+  <button class="tab-btn" onclick="switchTab('s07',this)">S07: Test Data</button>
+</div>
+
+<!-- S01 CONTENT -->
+<div id="tab-s01" class="tab-content active">
+  <div class="section-header">
+    <div class="section-title"><span class="t-en">Requirements Breakdown</span><span class="t-vi">Phân tích Yêu cầu</span></div>
+  </div>
+  <div class="table-responsive">
+    <table class="matrix-table">
+      <thead><tr><th>ID</th><th>Acceptance Criteria</th><th>Complexity</th></tr></thead>
+      <tbody>
+        <tr><td>AC-01</td><td>View Cart: Display products, details, and total price.</td><td>Low</td></tr>
+        <tr><td>AC-02</td><td>Update Quantity: Recalculate price on quantity change.</td><td>Medium</td></tr>
+        <tr><td>AC-03</td><td>Remove Product: Remove item and update price.</td><td>Low</td></tr>
+        <tr><td>AC-04</td><td>Proceed to Checkout: Redirect to checkout page.</td><td>High</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S02 CONTENT -->
+<div id="tab-s02" class="tab-content">
+  <div class="section-header">
+    <div class="section-title"><span class="t-en">Gap Analysis</span><span class="t-vi">Phân tích Lỗ hổng</span></div>
+  </div>
+  <div class="gap-grid">
+    <div class="gap-card">
+      <div class="gap-id">GAP-001</div>
+      <div class="gap-desc">What happens if a user sets the quantity to 0? Is it automatically removed from the cart, or is an error shown?</div>
+      <div class="badge badge-assumption">Assumption: Qty=0 triggers item removal</div>
+    </div>
+    <div class="gap-card">
+      <div class="gap-id">GAP-002</div>
+      <div class="gap-desc">Is there a maximum quantity limit per item (e.g., stock availability)?</div>
+      <div class="badge badge-assumption">Assumption: Max qty is 99 or stock limit</div>
+    </div>
+  </div>
+</div>
+
+<!-- S03 CONTENT -->
+<div id="tab-s03" class="tab-content">
+  <div class="section-header">
+    <div class="section-title"><span class="t-en">Test Plan</span><span class="t-vi">Kế hoạch Kiểm thử</span></div>
+  </div>
+  <div class="table-responsive">
+    <table class="matrix-table">
+      <tbody>
+        <tr><th>Scope</th><td>Cart viewing, quantity updates, item removal, price calculation, checkout redirect.</td></tr>
+        <tr><th>Out of Scope</th><td>Wishlists, saved carts, discount codes.</td></tr>
+        <tr><th>Test Types</th><td>UI Testing, Functional Testing, Boundary Testing, State Management.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S05 CONTENT -->
+<div id="tab-s05" class="tab-content">
+  <div class="section-header">
+    <div class="section-title"><span class="t-en">Test Scenarios</span><span class="t-vi">Kịch bản Kiểm thử</span></div>
+  </div>
+  <div class="table-responsive">
+    <table class="matrix-table">
+      <thead><tr><th>ID</th><th>Scenario Name</th><th>AC Mapping</th></tr></thead>
+      <tbody>
+        <tr><td>TS-001</td><td>Verify viewing the shopping cart with added items</td><td>AC-01</td></tr>
+        <tr><td>TS-002</td><td>Verify updating item quantity</td><td>AC-02</td></tr>
+        <tr><td>TS-003</td><td>Verify removing items from the cart</td><td>AC-03</td></tr>
+        <tr><td>TS-004</td><td>Verify total price recalculations</td><td>AC-01, AC-02, AC-03</td></tr>
+        <tr><td>TS-005</td><td>Verify proceeding to checkout</td><td>AC-04</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S06 CONTENT -->
+<div id="tab-s06" class="tab-content">
+  <div class="section-header">
+    <div class="section-title"><span class="t-en">BDD Test Cases</span><span class="t-vi">Kịch bản Test Case (S06)</span></div>
+  </div>
+  
+  <div class="tc-list">
+    
+    <div class="tc-card" id="TC-001">
+      <div class="tc-header" onclick="toggleTC('TC-001')">
+        <span class="tc-id">TC-001</span>
+        <span class="tc-title">View Shopping Cart (Happy Path)</span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1</span>
+          <span class="badge badge-smoke">@Smoke</span>
+        </div>
+        <span class="tc-chevron">▶</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div>
+            <div class="tc-field-label">Pre-condition</div>
+            <div class="tc-field-value">User has active session and at least 1 product added to cart.</div>
+          </div>
+          <div>
+            <div class="tc-field-label">Notes</div>
+            <div class="tc-field-value">Covers AC-01</div>
+          </div>
+        </div>
+        <div class="tc-field-label">Gherkin Steps</div>
+        <div class="gherkin-block">
+          <span class="gherkin-given">Given</span> the user has added "Product A" to the cart<br>
+          <span class="gherkin-when">When</span> the user navigates to the Cart page<br>
+          <span class="gherkin-then">Then</span> the system displays the product details, quantity, and correct total price.
+        </div>
+        <div class="tc-field-label" style="margin-top:12px">Concrete Test Data</div>
+        <div class="data-block">Product: iPhone 15 Pro, Qty: 1, Price: $999.00</div>
+        <div class="tc-field-label" style="margin-top:12px">Expected Result</div>
+        <div class="expected-block">Cart UI renders perfectly, total price equals $999.00</div>
+      </div>
+    </div>
+    
+    <div class="tc-card" id="TC-002">
+      <div class="tc-header" onclick="toggleTC('TC-002')">
+        <span class="tc-id">TC-002</span>
+        <span class="tc-title">Update Quantity - Valid Number</span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1</span>
+          <span class="badge badge-reg">@Functional</span>
+        </div>
+        <span class="tc-chevron">▶</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div>
+            <div class="tc-field-label">Pre-condition</div>
+            <div class="tc-field-value">User is on the Cart page with items.</div>
+          </div>
+          <div>
+            <div class="tc-field-label">Notes</div>
+            <div class="tc-field-value">Covers AC-02, BR-02</div>
+          </div>
+        </div>
+        <div class="tc-field-label">Gherkin Steps</div>
+        <div class="gherkin-block">
+          <span class="gherkin-given">Given</span> the user is viewing the cart<br>
+          <span class="gherkin-when">When</span> the user updates the quantity of "Product A" from 1 to 3<br>
+          <span class="gherkin-then">Then</span> the system updates the item subtotal and overall total price immediately.
+        </div>
+        <div class="tc-field-label" style="margin-top:12px">Concrete Test Data</div>
+        <div class="data-block">Qty changed 1 -> 3. Price: $10.00 -> Expected Total: $30.00</div>
+        <div class="tc-field-label" style="margin-top:12px">Expected Result</div>
+        <div class="expected-block">Total price displays $30.00 without page reload.</div>
+      </div>
+    </div>
+    
+    <div class="tc-card" id="TC-003">
+      <div class="tc-header" onclick="toggleTC('TC-003')">
+        <span class="tc-id">TC-003</span>
+        <span class="tc-title">Update Quantity - Zero or Negative (Invalid)</span>
+        <div class="tc-badges">
+          <span class="badge badge-p2">P2</span>
+          <span class="badge badge-sec">@Boundary</span>
+        </div>
+        <span class="tc-chevron">▶</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div>
+            <div class="tc-field-label">Pre-condition</div>
+            <div class="tc-field-value">User is on the Cart page.</div>
+          </div>
+          <div>
+            <div class="tc-field-label">Notes</div>
+            <div class="tc-field-value">Addresses GAP-001, BR-02</div>
+          </div>
+        </div>
+        <div class="tc-field-label">Gherkin Steps</div>
+        <div class="gherkin-block">
+          <span class="gherkin-given">Given</span> the user is viewing the cart<br>
+          <span class="gherkin-when">When</span> the user updates the quantity to 0 or -1<br>
+          <span class="gherkin-then">Then</span> the system should show a validation error OR automatically remove the item.
+        </div>
+        <div class="tc-field-label" style="margin-top:12px">Concrete Test Data</div>
+        <div class="data-block">Qty input: 0, -5</div>
+        <div class="tc-field-label" style="margin-top:12px">Expected Result</div>
+        <div class="expected-block">Quantity field rejects negative values. If 0, item is removed or error shown.</div>
+      </div>
+    </div>
+
+    <div class="tc-card" id="TC-004">
+      <div class="tc-header" onclick="toggleTC('TC-004')">
+        <span class="tc-id">TC-004</span>
+        <span class="tc-title">Update Quantity - Above Stock Limit</span>
+        <div class="tc-badges">
+          <span class="badge badge-p2">P2</span>
+          <span class="badge badge-reg">@Boundary</span>
+        </div>
+        <span class="tc-chevron">▶</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div>
+            <div class="tc-field-label">Pre-condition</div>
+            <div class="tc-field-value">Product A has only 5 items in stock.</div>
+          </div>
+          <div>
+            <div class="tc-field-label">Notes</div>
+            <div class="tc-field-value">Addresses GAP-002</div>
+          </div>
+        </div>
+        <div class="tc-field-label">Gherkin Steps</div>
+        <div class="gherkin-block">
+          <span class="gherkin-given">Given</span> the user is viewing the cart<br>
+          <span class="gherkin-when">When</span> the user updates the quantity to 6 (exceeding stock)<br>
+          <span class="gherkin-then">Then</span> the system prevents the update and displays an "Out of stock" error.
+        </div>
+        <div class="tc-field-label" style="margin-top:12px">Concrete Test Data</div>
+        <div class="data-block">Max stock: 5. Input qty: 6.</div>
+        <div class="tc-field-label" style="margin-top:12px">Expected Result</div>
+        <div class="expected-block">Error message: "Only 5 items left in stock."</div>
+      </div>
+    </div>
+    
+    <div class="tc-card" id="TC-005">
+      <div class="tc-header" onclick="toggleTC('TC-005')">
+        <span class="tc-id">TC-005</span>
+        <span class="tc-title">Remove Product</span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1</span>
+          <span class="badge badge-smoke">@Smoke</span>
+        </div>
+        <span class="tc-chevron">▶</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div>
+            <div class="tc-field-label">Pre-condition</div>
+            <div class="tc-field-value">Cart contains at least 1 item.</div>
+          </div>
+          <div>
+            <div class="tc-field-label">Notes</div>
+            <div class="tc-field-value">Covers AC-03</div>
+          </div>
+        </div>
+        <div class="tc-field-label">Gherkin Steps</div>
+        <div class="gherkin-block">
+          <span class="gherkin-given">Given</span> the user is viewing the cart<br>
+          <span class="gherkin-when">When</span> the user clicks the "Remove" button on an item<br>
+          <span class="gherkin-then">Then</span> the item is removed from the list<br>
+          <span class="gherkin-and">And</span> the total price is recalculated.
+        </div>
+        <div class="tc-field-label" style="margin-top:12px">Concrete Test Data</div>
+        <div class="data-block">Remove item worth $50.00 from a $150.00 cart.</div>
+        <div class="tc-field-label" style="margin-top:12px">Expected Result</div>
+        <div class="expected-block">Item disappears, new total is $100.00.</div>
+      </div>
+    </div>
+    
+    <div class="tc-card" id="TC-006">
+      <div class="tc-header" onclick="toggleTC('TC-006')">
+        <span class="tc-id">TC-006</span>
+        <span class="tc-title">Verify Multiple Products Total Price</span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1</span>
+          <span class="badge badge-reg">@Functional</span>
+        </div>
+        <span class="tc-chevron">▶</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div>
+            <div class="tc-field-label">Pre-condition</div>
+            <div class="tc-field-value">Cart has 3 different items.</div>
+          </div>
+          <div>
+            <div class="tc-field-label">Notes</div>
+            <div class="tc-field-value">Covers BR-03, BR-04</div>
+          </div>
+        </div>
+        <div class="tc-field-label">Gherkin Steps</div>
+        <div class="gherkin-block">
+          <span class="gherkin-given">Given</span> the user has multiple items in cart<br>
+          <span class="gherkin-when">When</span> the cart page loads<br>
+          <span class="gherkin-then">Then</span> the grand total matches the sum of all (price * qty) for each item.
+        </div>
+        <div class="tc-field-label" style="margin-top:12px">Concrete Test Data</div>
+        <div class="data-block">Item1: 2 x $10 = $20. Item2: 1 x $50 = $50. Item3: 3 x $5 = $15.</div>
+        <div class="tc-field-label" style="margin-top:12px">Expected Result</div>
+        <div class="expected-block">Grand total must equal exactly $85.00.</div>
+      </div>
+    </div>
+    
+    <div class="tc-card" id="TC-007">
+      <div class="tc-header" onclick="toggleTC('TC-007')">
+        <span class="tc-id">TC-007</span>
+        <span class="tc-title">Proceed to Checkout</span>
+        <div class="tc-badges">
+          <span class="badge badge-p1">P1</span>
+          <span class="badge badge-smoke">@Smoke</span>
+        </div>
+        <span class="tc-chevron">▶</span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-grid">
+          <div>
+            <div class="tc-field-label">Pre-condition</div>
+            <div class="tc-field-value">Cart has items and total > 0.</div>
+          </div>
+          <div>
+            <div class="tc-field-label">Notes</div>
+            <div class="tc-field-value">Covers AC-04</div>
+          </div>
+        </div>
+        <div class="tc-field-label">Gherkin Steps</div>
+        <div class="gherkin-block">
+          <span class="gherkin-given">Given</span> the user is on the cart page<br>
+          <span class="gherkin-when">When</span> the user clicks "Proceed to Checkout"<br>
+          <span class="gherkin-then">Then</span> the system redirects to the Checkout page holding the cart context.
+        </div>
+        <div class="tc-field-label" style="margin-top:12px">Concrete Test Data</div>
+        <div class="data-block">Click action on checkout button.</div>
+        <div class="tc-field-label" style="margin-top:12px">Expected Result</div>
+        <div class="expected-block">URL changes to `/checkout`.</div>
+      </div>
+    </div>
+
+  </div> <!-- end tc-list -->
+</div>
+
+<!-- S07 CONTENT -->
+<div id="tab-s07" class="tab-content">
+  <div class="section-header">
+    <div class="section-title"><span class="t-en">Test Data (JSON)</span><span class="t-vi">Dữ liệu Kiểm thử</span></div>
+  </div>
+  <div class="data-block" style="white-space: pre;">
+{
+  "cartId": "CART-9988",
+  "userId": "USER-102",
+  "items": [
+    {
+      "productId": "PROD-A",
+      "name": "Wireless Mouse",
+      "unitPrice": 25.00,
+      "quantity": 2,
+      "subtotal": 50.00
+    },
+    {
+      "productId": "PROD-B",
+      "name": "Mechanical Keyboard",
+      "unitPrice": 120.00,
+      "quantity": 1,
+      "subtotal": 120.00
+    }
+  ],
+  "grandTotal": 170.00,
+  "currency": "USD"
+}
+  </div>
+</div>
+
+</div>
+
+<div class="footer">QA Workflow generated for PROD-003</div>
+
+<script>
+function setLang(lang,btn){document.documentElement.className='mode-'+lang;document.body.className='mode-'+lang;document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+function toggleTC(id){document.getElementById(id).classList.toggle('open');}
+function switchTab(name,btn){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+name).classList.add('active');if(btn)btn.classList.add('active');}
+</script>
+</body>
+</html>
